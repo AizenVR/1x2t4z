@@ -6299,6 +6299,25 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .vsoc-badge{display:inline-flex;vertical-align:-2px;margin-left:4px}
 .vsoc-actrow{display:flex;gap:11px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(142,255,161,.08);font-size:14px}
 </style>
+<style id="virtusOverlayStacking">
+/* Escala de empilhamento: welcome hero fica em 100; todo overlay operavel acima dele.
+   IDs vencem as utilidades Tailwind (z-50/z-[65] etc.) sem precisar recompilar. */
+#welcomeOverlay{z-index:100}
+#virtusMenuOverlay{z-index:110}
+#virtusMenuDrawer{z-index:111}
+#cartOverlay{z-index:112}
+#cartDrawer{z-index:113}
+#virtusOptionModal,#productModal{z-index:115}
+#profileModal{z-index:116}
+#adminModal{z-index:120}
+#planSubscribeModal{z-index:124}
+#aiChatModal{z-index:126}
+#virtusSocialApp{z-index:130}
+.vsoc-modal{z-index:140}
+#vsocStoryViewer{z-index:150}
+#toast{z-index:190}
+#skeletonOverlay{z-index:200}
+</style>
 <div id="virtusSocialApp" aria-hidden="true">
   <header class="vsoc-top">
     <div class="vsoc-logo">Virtus <b>Social</b></div>
