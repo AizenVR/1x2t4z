@@ -2598,6 +2598,41 @@
 @media(max-width:560px){.plans-current{align-items:flex-start}.plans-current-actions{width:100%}.plans-current-actions .ps-ghostBtn{flex:1;justify-content:center}.plan-price strong{font-size:38px}.plan-modal-card{padding:21px}}
 @media(prefers-reduced-motion:reduce){.plan-card{animation:none}.plan-btn{transition:none}}
 </style>
+<style id="virtusCargoIcons">
+/* Icones animados no inicio dos cargos/selos */
+.role-anim-icon{flex:0 0 auto;vertical-align:-2px;transform-origin:center;animation:cargoIconPulse 2.6s ease-in-out infinite;filter:drop-shadow(0 0 4px currentColor)}
+.role-anim-icon .cargo-spark{transform-origin:center;animation:cargoSpark 1.8s ease-in-out infinite}
+.role-anim-icon .cargo-check{stroke-dasharray:14;stroke-dashoffset:14;animation:cargoCheckDraw 2.8s ease-in-out infinite}
+.role-anim-influencer,.role-anim-social-criador{animation:cargoIconSpinPulse 3.4s ease-in-out infinite}
+.role-anim-plan-revendedor-pro,.role-anim-social-criador-pro,.role-anim-social-verificado{animation:cargoIconShine 2.2s ease-in-out infinite}
+.ps-badge svg,.ps-roleChip svg,.plan-badge svg,.vsoc-rolechip svg,.vsoc-planpill svg,.am-roleBadge svg,.vm-member-role svg{flex:0 0 auto}
+.vsoc-rolechip svg{width:15px;height:15px}
+.vsoc-planpill{display:inline-flex;align-items:center;gap:4px}
+.vm-member-role{display:inline-flex;align-items:center;gap:5px;justify-content:center}
+.am-roleBadge,.ps-badge,.ps-roleChip{display:inline-flex;align-items:center;gap:5px}
+@keyframes cargoIconPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.14) rotate(-3deg)}}
+@keyframes cargoIconSpinPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(14deg)}}
+@keyframes cargoIconShine{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px currentColor)}50%{transform:scale(1.15);filter:drop-shadow(0 0 8px currentColor)}}
+@keyframes cargoSpark{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes cargoCheckDraw{0%{stroke-dashoffset:14}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:14}}
+@media(prefers-reduced-motion:reduce){.role-anim-icon,.role-anim-icon .cargo-spark,.role-anim-icon .cargo-check{animation:none}.role-anim-icon .cargo-check{stroke-dashoffset:0}}
+</style>
+<script>
+window.virtusCargoIcon=function(kind,size){size=size||14;var paths={
+'owner':'<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle class="cargo-spark" cx="12" cy="2.6" r="1.3" fill="currentColor"/>',
+'admin':'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="cargo-check" d="m9 12 2 2 4-4.4" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'verificado':'<path d="M12 2.8 14.4 4.7l3 .1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-3 .1L12 21.2l-2.4-1.7-3-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 3-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="cargo-check" d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'influencer':'<path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="cargo-spark" cx="19.5" cy="4.5" r="1.2" fill="currentColor"/>',
+'criador':'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="cargo-spark" cx="19" cy="17" r="1.4" fill="currentColor"/>',
+'criador-pro':'<path d="M4 18 6 8l6 4 6-4 2 10H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="cargo-check" d="m9.3 14.6 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'cliente':'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path class="cargo-check" d="m8.2 12.4 2.5 2.5 5.1-5.4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'revendedor':'<path d="M4 10v9h16v-9M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.4 1.2 2.9 2.9 0 0 1-7.2 0A2.8 2.8 0 0 1 3 6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="cargo-check" d="m9.3 15.2 2 2 3.6-3.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'revendedor-pro':'<path d="M7 3h10l4 6-9 12L3 9l4-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9h18M7 3l5 6 5-6M12 9v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle class="cargo-spark" cx="18.5" cy="4" r="1.3" fill="currentColor"/>',
+'gratuito':'<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.6-3.4 4.3-5 7.5-5s5.9 1.6 7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+'user':'<circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.7-3.7 3.5-5.8 7.2-5.8s6.5 2.1 7.2 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+var k=String(kind||'user');var body=paths[k]||paths.user;
+return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+body+'</svg>';};
+</script>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
     <!-- ==================== SKELETON DE CARREGAMENTO ==================== -->
@@ -4084,9 +4119,9 @@
                 if (!nameEl) return;
                 nameEl.textContent = profile.name || 'Membro Virtus';
                 idEl.textContent = 'ID ' + (profile.userId || '');
-                const roles = { owner: ['Owner', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
+                const roles = { owner: ['Fundador', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
                 const role = roles[profile.role] || roles.user;
-                roleEl.textContent = role[0]; roleEl.style.color = role[1];
+                roleEl.innerHTML = window.virtusCargoIcon(profile.role || 'user', 14) + role[0]; roleEl.style.color = role[1];
                 const planEl = $('menuMemberPlan');
                 if (planEl) planEl.innerHTML = window.virtusPlanBadgeHtml ? window.virtusPlanBadgeHtml(profile.plan) : '';
                 let photo = profile.photoUrl || '';
@@ -4989,7 +5024,7 @@
 
             // ===== PROFILE SHELL BRIDGE =====
             const PROFILE_ROLE_META = {
-                owner: { label: 'Owner', color: '#ff3b4e' },
+                owner: { label: 'Fundador', color: '#ff3b4e' },
                 user: { label: 'Usuário', color: '#a7b0ab' },
                 verificado: { label: 'Verificado', color: '#67ff86' },
                 influencer: { label: 'Influencer', color: '#ffd166' },
@@ -5051,7 +5086,7 @@
                 const initial = $('profileBubbleInitial');
 
                 if (nameEl) nameEl.textContent = name;
-                if (roleEl) roleEl.textContent = meta.label;
+                if (roleEl) roleEl.innerHTML = window.virtusCargoIcon(roleKey, 13) + ' ' + meta.label;
                 if (initial) initial.textContent = (name.trim().charAt(0) || 'V').toUpperCase();
                 if (btn) {
                     btn.style.setProperty('--profile-role-color', meta.color);
@@ -5117,7 +5152,7 @@
             const PROFILES_KEY = 'virtus_profiles_v1';
             const CURRENT_PROFILE_KEY = 'virtus_current_profile';
             const PROFILE_ROLES = {
-                owner: { label: 'Owner', description: 'Dono da Virtus', tone: '#ff3b4e', rgb: '255, 59, 78' },
+                owner: { label: 'Fundador', description: 'Fundador da Virtus', tone: '#ff3b4e', rgb: '255, 59, 78' },
                 user: { label: 'Usuário', description: 'Conta padrão da Virtus', tone: '#a7b0ab', rgb: '167, 176, 171' },
                 verificado: { label: 'Verificado', description: 'Identidade confirmada', tone: '#67ff86', rgb: '103, 255, 134' },
                 influencer: { label: 'Influencer', description: 'Criador de conteúdo', tone: '#ffd166', rgb: '255, 209, 102' },
@@ -5178,7 +5213,8 @@
             }
             function planIconHtml(planId, size) {
                 size = size || 28;
-                const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
+                if (size <= 16) return window.virtusCargoIcon(planId, size);
+                const open = '<svg class="role-anim-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
                 if (planId === 'revendedor') {
                     return open + '<path d="M4 10v9h16v-9M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.4 1.2 2.9 2.9 0 0 1-7.2 0A2.8 2.8 0 0 1 3 6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.3 15.2 2 2 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 }
@@ -5265,7 +5301,8 @@
             function socialPlanRank(planId) { return { gratuito: 1, criador: 2, 'criador-pro': 3, verificado: 4 }[planId] || 1; }
             function socialPlanIconHtml(planId, size) {
                 size = size || 28;
-                const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
+                if (size <= 16) return window.virtusCargoIcon(planId, size);
+                const open = '<svg class="role-anim-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
                 if (planId === 'criador') return open + '<rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>';
                 if (planId === 'criador-pro') return open + '<path d="M4 18 6 8l6 4 6-4 2 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.3 14.6 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 if (planId === 'verificado') return open + '<path d="M12 2.5 14.4 4.7l3.2-.4 1 3.1 2.9 1.4-1.3 3 1.3 3-2.9 1.4-1 3.1-3.2-.4L12 21.5l-2.4-2.2-3.2.4-1-3.1-2.9-1.4 1.3-3-1.3-3 2.9-1.4 1-3.1 3.2.4L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12.2 2.1 2.1 4-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5409,6 +5446,7 @@
             // ----- ícones originais (RoleGlyph + Icon do ProfileScreen.jsx) -----
             function roleGlyph(role, size) {
                 size = size || 16;
+                return window.virtusCargoIcon(role, size);
                 const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
                 if (role === 'owner' || role === 'admin') return open + '<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
                 if ((role === 'verificado' || role === 'owner')) return open + '<path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5593,7 +5631,7 @@
                     + '<div class="ps-block"><span class="ps-sectionLabel">Bio</span>'
                     + '<p class="ps-bioText">' + esc(profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.') + '</p></div>'
                     + '<div class="ps-metaGrid">'
-                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
+                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + roleGlyph(profile.role, 14) + ' ' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Plano atual</span><strong>' + esc(profilePlan(profile) ? profilePlan(profile).name : 'Sem plano ativo') + '</strong><small>' + esc(profilePlan(profile) ? profilePlan(profile).level + ' · ' + profilePlan(profile).price + ' ' + profilePlan(profile).period : 'Plano 1 Cliente grátis por login') + '</small></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong><small class="ps-statusText"><i></i>Conta ativa</small></div>'
                     + '</div>'
@@ -6011,7 +6049,7 @@
                 const summary = current
                     ? 'Você está no <strong style="color:#f4f7f3">' + esc(current.level) + ' · ' + esc(current.name) + '</strong> (' + esc(current.price) + ' ' + esc(current.period) + '). '
                         + (profile.role === 'owner'
-                            ? 'Como Owner, o Plano 2 · Nível 2 (Revendedor PRO) fica liberado na plataforma.'
+                            ? 'Como Fundador, o Plano 2 · Nível 2 (Revendedor PRO) fica liberado na plataforma.'
                             : 'O selo do plano aparece no teu perfil, na prévia pública e no menu.')
                     : 'Teu plano é o <strong style="color:#f4f7f3">Plano 1 — Cliente grátis</strong> por login: carrinho, favoritos e cálculo de frete.';
                 showProfileSystem(
@@ -6287,7 +6325,7 @@
                         + (photo ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
                         + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
                         + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
-                        + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + esc(meta.label) + '</span>'
+                        + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12) + esc(meta.label) + '</span>'
                         + profilePlanBadgeHtml(p, true) + socialPlanBadgeHtml(p, true) + '</div>'
                         + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
                         + '<span class="am-userMeta">ID ' + esc(p.userId) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
@@ -6825,10 +6863,10 @@ function socialPlanOf(p){if(!p)return 'gratuito';if(p.userId==='virtus'||p.role=
 function socialRank(p){return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[socialPlanOf(p)]||1;}
 function isGifMedia(u){u=String(u||'');return /^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u);}
 function canCreateContent(){return socialRank(me())>=2;}
-function socialPill(p){var sp=socialPlanOf(p);if(sp==='gratuito')return '';var info={'criador':['Criador de Conteúdo','✦ Criador'],'criador-pro':['Criador de Conteúdo Pro autenticado','♛ Criador Pro'],'verificado':['Verificado autenticado','✓ Verificado']}[sp];return '<span class="vsoc-planpill vsoc-planpill-'+sp+'" title="Plano Social '+info[0]+'">'+info[1]+'</span>';}
+function socialPill(p){var sp=socialPlanOf(p);if(sp==='gratuito')return '';var info={'criador':['Criador de Conteúdo','Criador'],'criador-pro':['Criador de Conteúdo Pro autenticado','Criador Pro'],'verificado':['Verificado autenticado','Verificado']}[sp];return '<span class="vsoc-planpill vsoc-planpill-'+sp+'" title="Plano Social '+info[0]+'">'+window.virtusCargoIcon(sp,13)+info[1]+'</span>';}
 function photo(p){var u=(p&&socialRank(p)>=3&&p.socialAvatarGif)?p.socialAvatarGif:((p&&p.photoUrl)||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)u=window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;}
 function username(p){return String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';}
-function roleInfo(p){var r={owner:['Owner','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
+function roleInfo(p){var r={owner:['Fundador','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
 function planOf(p){if(!p)return null;if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'revendedor-pro';var m={comprador:'cliente',reels:'cliente',pro:'revendedor-pro'};var pl=m[p.plan]||p.plan;return ['cliente','revendedor','revendedor-pro'].indexOf(pl)>-1?pl:null;}
 function seal(p){if(!p)return '';var out='';if(p.role==='owner'||p.role==='verificado'||p.role==='admin'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro')out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg></span>';
  var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);out+=socialPill(p);return out;}
@@ -6912,9 +6950,9 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  var socialName=(window.VIRTUS_SOCIAL_PLANS&&window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'Gratuito';
  var mkt=planOf(p);var mktName={cliente:'Cliente',revendedor:'Revendedor ML','revendedor-pro':'Revendedor PRO'}[mkt]||'';
  var since=p.createdAt?new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'';
- var roles='<span class="vsoc-rolechip" style="color:'+ri[1]+'"><i></i>'+esc(ri[0])+'</span>'
-  +'<span class="vsoc-rolechip" style="color:#ff9ec7"><i></i>Social · '+esc(socialName)+'</span>'
-  +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86"><i></i>Marketplace · '+esc(mktName)+'</span>':'');
+ var roles='<span class="vsoc-rolechip" style="color:'+ri[1]+'">'+window.virtusCargoIcon(p.role||'user',15)+esc(ri[0])+'</span>'
+  +'<span class="vsoc-rolechip" style="color:#ff9ec7">'+window.virtusCargoIcon(socialPlanOf(p),15)+'Social · '+esc(socialName)+'</span>'
+  +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86">'+window.virtusCargoIcon(mkt,15)+'Marketplace · '+esc(mktName)+'</span>':'');
  var html='<div class="vsoc-profile" style="--vsoc-accent:'+accent+'"><div class="vsoc-pcard">'
  +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(banner)+'" alt="">':'')
  +(own?'<button type="button" class="vsoc-plansbtn" onclick="window.vsocGo(\'planos\')">✦ Planos do Social</button>':'')+'</div>'
