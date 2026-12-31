@@ -7234,10 +7234,6 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .vsoc-nav button.active .vsoc-navava{transform:translateY(-2px) scale(1.08)}
 .vsoc-navava img,.vsoc-navava .vsoc-initial{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#111a14;color:#67ff86;font-weight:900;font-size:13px}
 .vsoc-navbadge{position:absolute;top:0;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ff7d3c);color:#fff;font-size:9.5px;font-weight:900;line-height:17px;text-align:center;animation:vsocBadgePop .35s ease both,vsocBadgePulse 1.8s ease-in-out .4s infinite}
-.vsoc-fab{position:absolute;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;font-size:30px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 14px 34px rgba(16,184,60,.4);transition:transform .18s,box-shadow .18s;display:grid;place-items:center}
-.vsoc-fab:hover,.vsoc-fab:focus-visible{transform:translateY(-2px) scale(1.05);box-shadow:0 18px 40px rgba(16,184,60,.5);outline:none}
-.vsoc-fab:active{transform:scale(.92)}
-.vsoc-fab[hidden]{display:none}
 .vsoc-notes{display:flex;gap:16px;overflow-x:auto;padding:52px 4px 16px;scrollbar-width:none}
 .vsoc-notes::-webkit-scrollbar{display:none}
 .vsoc-note{background:none;border:0;color:#f4f7f3;cursor:pointer;text-align:center;width:76px;flex:0 0 auto;font-size:11px;position:relative;padding-top:4px}
@@ -7262,7 +7258,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .vsoc-bubble.own{align-self:flex-end;background:linear-gradient(135deg,#14532d,#10b83c);border-color:transparent;border-radius:18px 18px 6px 18px;color:#f2fff5}
 .vsoc-bubble small{display:block;margin-top:3px;font-size:10px;opacity:.65;font-weight:800}
 .vsoc-threadform{display:flex;gap:9px;padding:10px 12px calc(84px + env(safe-area-inset-bottom));border-top:1px solid rgba(142,255,161,.12);background:rgba(9,13,10,.97)}
-@media(prefers-reduced-motion:reduce){.vsoc-actbadge,.vsoc-navbadge,.vsoc-notebubble,.vsoc-unread,.vsoc-bubble{animation:none}.vsoc-nav button,.vsoc-nav button svg,.vsoc-navava,.vsoc-fab,.vsoc-backbtn{transition:none}}
+@media(prefers-reduced-motion:reduce){.vsoc-actbadge,.vsoc-navbadge,.vsoc-notebubble,.vsoc-unread,.vsoc-bubble{animation:none}.vsoc-nav button,.vsoc-nav button svg,.vsoc-navava,.vsoc-backbtn{transition:none}}
 .vsoc-search{width:100%;background:#0c120e;border:1px solid rgba(142,255,161,.2);color:#f4f7f3;border-radius:14px;padding:12px 14px;font-size:15px;outline:none;margin-bottom:14px}
 .vsoc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .vsoc-tile{aspect-ratio:1;background:#0c120e;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden}
@@ -7394,6 +7390,55 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 @media(max-width:520px){.vsoc-pbanner{height:138px}.vsoc-pava-wrap,.vsoc-pava{width:96px;height:96px}.vsoc-pbody{margin-top:-44px;padding:0 14px 14px}.vsoc-pname{font-size:21px}.vsoc-pmeta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vsoc-pcard,.vsoc-pfloat,.vsoc-pstats,.vsoc-phigh,.vsoc-profile .vsoc-grid,.vsoc-pbanner,.vsoc-status.on{animation:none}}
 </style>
+<style id="virtusCreateMenuClean">
+/* Criar estilo Instagram + menu lateral clean/animado */
+.vsoc-createbtn svg{transition:transform .2s,color .2s}
+.vsoc-createbtn:hover svg,.vsoc-createbtn:focus-visible svg{color:#67ff86;transform:scale(1.1)}
+.vsoc-create-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(142,255,161,.14)}
+.vsoc-create-head h3{margin:0;font-size:17px}
+.vsoc-create-back,.vsoc-create-next{background:none;border:0;cursor:pointer;font:900 15px inherit;padding:6px 2px;color:#f4f7f3}
+.vsoc-create-next{color:#67ff86}
+.vsoc-create-next:disabled{color:#5c6b61;cursor:default}
+.vsoc-create-grab{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.28);margin:0 auto 14px}
+.vsoc-create-list{display:flex;flex-direction:column}
+.vsoc-create-row{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid rgba(142,255,161,.08);color:#f4f7f3;padding:14px 4px;cursor:pointer;text-align:left;font:inherit}
+.vsoc-create-row:last-child{border-bottom:0}
+.vsoc-create-row:active{background:rgba(103,255,134,.07)}
+.vsoc-create-ico{display:grid;place-items:center;width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1.5px solid rgba(244,247,243,.85);color:#f4f7f3}
+.vsoc-create-ico svg{width:23px;height:23px}
+.vsoc-create-row strong{display:block;font-size:16px}
+.vsoc-create-row small{display:block;color:#89928d;font-size:12.5px;margin-top:2px}
+.vsoc-create-lock{margin-left:auto;color:#ffb35c;font-size:11px;font-weight:900;white-space:nowrap}
+.vsoc-create-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:52vh;margin:0 auto 14px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#14241a,#070b08 70%);border:1px solid rgba(142,255,161,.2);display:grid;place-items:center}
+.vsoc-create-stage.vertical{aspect-ratio:9/14;width:min(100%,340px);max-height:56vh}
+.vsoc-create-stage img,.vsoc-create-stage video{width:100%;height:100%;object-fit:cover;display:none}
+.vsoc-create-empty{text-align:center;color:#aebbb2;padding:24px;font-size:14px;line-height:1.5}
+.vsoc-create-empty b{display:block;color:#f4f7f3;font-size:17px;margin-bottom:5px}
+.vsoc-create-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.vsoc-create-actions label{display:flex;align-items:center;justify-content:center;gap:7px;background:#101a12;border:1px solid rgba(103,255,134,.35);color:#67ff86;border-radius:13px;padding:12px 8px;font-weight:900;cursor:pointer;font-size:14px}
+.vsoc-create-actions label:active{transform:scale(.98)}
+.vsoc-create-detail{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.vsoc-create-thumb{width:64px;height:64px;flex:0 0 auto;border-radius:10px;object-fit:cover;background:#000}
+.vsoc-create-detail textarea{flex:1;min-height:64px;resize:vertical}
+.vsoc-create-opt{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid rgba(142,255,161,.1)}
+.vsoc-create-opt span{flex:0 0 auto;color:#cfe0d4;font-weight:800;font-size:14px}
+.vsoc-create-opt input{flex:1;min-width:0;background:none;border:0;outline:none;color:#f4f7f3;font:inherit;font-size:14px;text-align:right}
+.vsoc-create-opt input::placeholder{color:#69766d}
+/* Botao Social leve/clean, estilo Assistente IA */
+.vm-item-social{background:linear-gradient(90deg,rgba(103,255,134,.10),rgba(255,255,255,.028))!important;border-color:rgba(103,255,134,.35)!important;color:#67ff86}
+.vm-item-social .vm-label{color:#eaffef}
+.vm-item-social .vm-ico{border-color:rgba(103,255,134,.32)!important;background:rgba(103,255,134,.09)!important;color:#67ff86!important}
+.vm-item-social i{color:#67ff86!important}
+.vm-item-social:hover i,.vm-item-social:active i{color:#67ff86!important}
+/* Fundo animado suave do menu lateral */
+#virtusMenuDrawer{isolation:isolate;overflow:hidden}
+#virtusMenuDrawer::before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(42% 34% at 18% 12%,rgba(103,255,134,.20),transparent 70%),radial-gradient(38% 30% at 88% 42%,rgba(16,184,60,.14),transparent 70%),radial-gradient(46% 36% at 30% 92%,rgba(103,255,134,.12),transparent 72%);animation:vmBgBreathe 9s ease-in-out infinite alternate}
+#virtusMenuDrawer::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(142,255,161,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(142,255,161,.045) 1px,transparent 1px),radial-gradient(circle,rgba(190,255,205,.5) 1px,transparent 1.6px);background-size:34px 34px,34px 34px,92px 92px;animation:vmBgDrift 26s linear infinite;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+#virtusMenuDrawer>*{position:relative;z-index:1}
+@keyframes vmBgBreathe{from{transform:translate3d(-2%,-1%,0) scale(1);opacity:.75}to{transform:translate3d(2%,2%,0) scale(1.08);opacity:1}}
+@keyframes vmBgDrift{from{background-position:0 0,0 0,0 0}to{background-position:0 34px,34px 0,46px -92px}}
+@media(prefers-reduced-motion:reduce){#virtusMenuDrawer::before,#virtusMenuDrawer::after,.vsoc-createbtn svg{animation:none;transition:none}}
+</style>
 <style id="virtusOverlayStacking">
 /* Escala de empilhamento: welcome hero fica em 100; todo overlay operavel acima dele.
    IDs vencem as utilidades Tailwind (z-50/z-[65] etc.) sem precisar recompilar. */
@@ -7495,6 +7540,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
     <button type="button" class="vsoc-iconbtn" id="vsocMenuBtn" title="Menu do Virtus Social" aria-label="Abrir menu do Virtus Social" aria-haspopup="true" aria-expanded="false" onclick="window.vsocAbrirGaveta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="vsoc-logo">Virtus <b>Social</b></div>
     <div class="vsoc-topactions">
+      <button type="button" class="vsoc-iconbtn vsoc-createbtn" title="Criar" aria-label="Criar publicação, reel, story ou destaque" onclick="window.vsocAbrirCriar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg></button>
       <button type="button" class="vsoc-iconbtn vsoc-heartbtn" id="vsocActivityBtn" title="Atividade" aria-label="Notificações e atividade: curtidas, comentários e seguidores" onclick="window.vsocGo('atividade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg><span class="vsoc-actbadge" id="vsocActivityBadge" hidden></span></button>
       <button type="button" class="vsoc-iconbtn vsoc-plansbtn-top" id="vsocPlansBtn" title="Planos &amp; Selos do Social" aria-label="Planos e selos do Virtus Social" onclick="window.vsocGo('planos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="m9.3 9.8-2.3-6h4.2L12.4 7M14.7 9.8l2.3-6h-4.2"/><path d="m9.8 14.7 1.6 1.6 3-3.2"/></svg></button>
     </div>
@@ -7508,7 +7554,6 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
     </aside>
   </div>
   <main class="vsoc-main" id="vsocMain"></main>
-  <button type="button" class="vsoc-fab" id="vsocCreateFab" title="Criar" aria-label="Criar post, reel, story ou destaque" onclick="window.vsocAbrirCriar()">+</button>
   <nav class="vsoc-nav" id="vsocNav" aria-label="Navegação do Virtus Social">
     <button type="button" data-vsoc-nav="inicio" title="Início" aria-label="Início" onclick="window.vsocGo('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h3.5v-6h3v6H17a1 1 0 0 0 1-1V9.5"/></svg></button>
     <button type="button" data-vsoc-nav="reels" title="Reels" aria-label="Reels" onclick="window.vsocGo('reels')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m10 8.8 5.5 3.2-5.5 3.2Z" fill="currentColor" stroke="none"/></svg></button>
@@ -7524,7 +7569,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 (function(){
 'use strict';
 var KEY='virtus_social_v1';
-var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null;
+var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', createStep='tipo', createDraft={caption:'',people:'',location:'',url:''}, pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
@@ -7664,7 +7709,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  +(own?'<button type="button" class="'+(profileTab==='salvos'?'active':'')+'" onclick="window.vsocTab(\'salvos\')">🔖 Salvos</button>':'')
  +'</div>';
  var items=profileTab==='reels'?reels:(profileTab==='salvos'&&own?saved:posts);
- if(!items.length)html+='<div class="vsoc-empty" style="margin-top:16px"><h3>'+(profileTab==='salvos'?'Nada salvo ainda':profileTab==='reels'?'Nenhum reel ainda':'Nada publicado ainda')+'</h3><p>'+(own?'Toca no + para publicar e preencher o teu perfil social.':'Quando publicar, aparece aqui.')+'</p>'+(own?'<button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar()">+ Criar</button>':'')+'</div>';
+ if(!items.length)html+='<div class="vsoc-empty" style="margin-top:16px"><h3>'+(profileTab==='salvos'?'Nada salvo ainda':profileTab==='reels'?'Nenhum reel ainda':'Nada publicado ainda')+'</h3><p>'+(own?'Toca em Criar para publicar e preencher o teu perfil social.':'Quando publicar, aparece aqui.')+'</p>'+(own?'<button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar()">+ Criar</button>':'')+'</div>';
  else html+='<div class="vsoc-grid">'+items.map(function(x){return '<button type="button" class="vsoc-tile" onclick="window.vsocAbrirItem(\''+esc(x.id)+'\')">'+mediaHtml(x)+(x.mediaType==='video'?'<i>▷</i>':'')+'<span class="vsoc-tilemeta">♥ '+likesOf(d,x.id).length+(x.boost?' <span class="vsoc-boostbadge">⚡ Boost</span>':'')+'</span></button>';}).join('')+'</div>';
  $('vsocMain').innerHTML=html+'</div></div>';}
 var vsocGradSeq=0;
@@ -7799,7 +7844,7 @@ function syncBadges(){syncActivityBadge();var n=totalUnreadChats();
  [['vsocNavChatBadge']].forEach(function(x){var b=$(x[0]);if(!b)return;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='chats'||view==='chat';});
  var pb=$('vsocPlansBtn');if(pb)pb.classList.toggle('active',view==='planos');
  var av=$('vsocNavAvatar');if(av){var u=photo(me());av.innerHTML=u?'<img src="'+esc(u)+'" alt="">':'<span class="vsoc-initial">'+esc(String(me().name||'V').trim().charAt(0).toUpperCase())+'</span>';}
- var fab=$('vsocCreateFab');if(fab)fab.hidden=(view==='chat'||view==='reels');}
+}
 function renderActivity(){var d=data(),my=meId();var rows=[];
  d.activity.filter(function(a){return a.to===my&&a.from!==my;}).slice().reverse().forEach(function(a){var p=profile(a.from);if(!p)return;
   var txt=a.type==='like'?'curtiu a tua publicação':a.type==='comment'?'comentou: “'+a.text+'”':a.type==='follow'?'começou a seguir-te':'interagiu contigo';
@@ -7925,26 +7970,67 @@ window.vsocStoryNav=function(dir){if(!storyCtx)return;storyCtx.index+=dir;showSt
 window.vsocFecharStory=function(){storyCtx=null;clearTimeout(storyTimer);var v=$('vsocStoryViewer');v.classList.remove('open');v.innerHTML='';render();};
 /* ===== Criar ===== */
 function canReel(){return canCreateContent();} /* Plano Social: Gratuito so Story; Criador+ posta Reels/Posts */
-window.vsocAbrirCriar=function(type){createType=type||'post';pendingMedia=null;renderCreate();$('vsocCreateModal').classList.add('open');};
-function renderCreate(){var types=[['post','▦ Post'],['reel','▷ Reel'],['story','◉ Story'],['destaque','✦ Destaque']];
- var html='<h3>Criar no Virtus Social</h3><div class="vsoc-typetabs">'+types.map(function(t){return '<button type="button" class="'+(createType===t[0]?'active':'')+'" onclick="window.vsocCreateType(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
- if((createType==='reel'||createType==='post')&&!canCreateContent())html+='<div class="vsoc-locked"><div style="font-size:40px">✦</div><h3>'+(createType==='reel'?'Publicar Reels':'Publicar Posts')+' é do Plano Criador</h3><p>No Plano Gratuito podes interagir nos reels, ajustar a For You e postar Story. O Plano Criador de Conteúdo libera Reels, Posts, selo de Criador e banner em imagem (R$ 1,99).</p><button type="button" class="vsoc-cta" onclick="window.vsocIrPlanos()">✦ Ver planos do Social</button><div><button type="button" class="vsoc-ghost" onclick="window.vsocCreateType(\'story\')">+ Postar Story grátis</button></div></div>';
- else if(createType==='destaque'){var d=data();var mine=d.stories.filter(function(s){return s.authorId===meId();});
-  html+='<input class="vsoc-field" id="vsocHlTitle" placeholder="Título do destaque (ex.: Ofertas)" maxlength="24">'
-  +(mine.length?'<p class="vsoc-sub">Escolhe os teus stories ativos que entram no destaque:</p>'+mine.map(function(s){return '<label class="vsoc-member" style="cursor:pointer"><input type="checkbox" class="vsoc-hl-check" value="'+esc(s.id)+'" checked><img src="'+esc(s.mediaType==='image'?s.media:'')+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px;background:#000" alt=""><span>'+esc(s.text||'Story')+' · '+timeAgo(s.createdAt)+'</span></label>';}).join('')
-   :'<p class="vsoc-sub">Ainda não tens stories ativos. Cria um story primeiro — o destaque guarda-o para sempre no perfil.</p><button type="button" class="vsoc-cta" onclick="window.vsocCreateType(\'story\')">+ Criar story</button>')
-  +'<button type="button" class="vsoc-publish" style="margin-top:12px" onclick="window.vsocPublicar()">Criar destaque</button>';}
- else{html+='<img class="vsoc-preview" id="vsocPreviewImg" alt=""><video class="vsoc-preview" id="vsocPreviewVid" controls playsinline></video>'
-  +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#67ff86">📁 Enviar foto ou vídeo<input type="file" id="vsocFile" accept="image/*,video/*" style="display:none" onchange="window.vsocFile(this)"></label>'
-  +'<input class="vsoc-field" id="vsocUrl" placeholder="…ou cola a URL da foto/vídeo" oninput="window.vsocUrl(this.value)">'
-  +'<textarea class="vsoc-field" id="vsocCaption" rows="3" maxlength="500" placeholder="'+(createType==='story'?'Texto do story (opcional)':'Legenda…')+'"></textarea>'
-  +'<p class="vsoc-sub">Fotos grandes são comprimidas para caber no navegador. Vídeos muito grandes podem não caber — nesse caso usa uma URL.</p>'
-  +'<button type="button" class="vsoc-publish" onclick="window.vsocPublicar()">Publicar '+(createType==='post'?'post':createType)+'</button>';}
- html+='<button type="button" class="vsoc-ghost" onclick="document.getElementById(\'vsocCreateModal\').classList.remove(\'open\')">Cancelar</button>';
- $('vsocCreateSheet').innerHTML=html;}
-window.vsocCreateType=function(t){createType=t;pendingMedia=null;renderCreate();};
+window.vsocAbrirCriar=function(type){pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};
+ if(type){createType=type;createStep=(type==='destaque'?'detalhes':'midia');}else{createStep='tipo';}
+ renderCreate();$('vsocCreateModal').classList.add('open');};
+function createTitle(){return createType==='post'?'Nova publicação':createType==='reel'?'Novo reel':createType==='story'?'Novo story':'Novo destaque';}
+function createHead(nextLabel,nextFn){return '<div class="vsoc-create-head"><button type="button" class="vsoc-create-back" aria-label="Voltar" onclick="window.vsocCreateBack()">‹</button><h3>'+createTitle()+'</h3>'
+ +(nextLabel?'<button type="button" class="vsoc-create-next" onclick="'+nextFn+'">'+nextLabel+'</button>':'<span style="width:34px"></span>')+'</div>';}
+function saveCreateDraft(){var c=$('vsocCaption'),p=$('vsocPeople'),l=$('vsocLocation'),u=$('vsocUrl');
+ if(c)createDraft.caption=c.value;if(p)createDraft.people=p.value;if(l)createDraft.location=l.value;if(u)createDraft.url=u.value;}
+window.vsocCreateBack=function(){saveCreateDraft();
+ if(createStep==='detalhes'&&createType!=='destaque')createStep='midia';
+ else if(createStep==='midia'||createStep==='detalhes')createStep='tipo';
+ else{$('vsocCreateModal').classList.remove('open');return;}
+ renderCreate();};
+window.vsocCreateNext=function(){saveCreateDraft();
+ if(!pendingMedia){toast('Escolhe uma foto/vídeo ou cola uma URL primeiro.');return;}
+ createStep='detalhes';renderCreate();};
+function renderCreate(){
+ if(createStep==='tipo'){
+  var rows=[['post','Publicação','Foto ou vídeo no feed','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="9" cy="9" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/>'],
+   ['reel','Reel','Vídeo vertical para viralizar','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m10 8.8 5.5 3.2-5.5 3.2Z"/>'],
+   ['story','Story','Some em 24 horas','<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2"/>'],
+   ['destaque','Destaque','Guarda stories no perfil','<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>']];
+  $('vsocCreateSheet').innerHTML='<div class="vsoc-create-grab"></div><h3 style="text-align:center">Criar</h3><div class="vsoc-create-list">'
+   +rows.map(function(r){var locked=(r[0]==='post'||r[0]==='reel')&&!canCreateContent();
+    return '<button type="button" class="vsoc-create-row" onclick="window.vsocCreateType(\''+r[0]+'\')"><span class="vsoc-create-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+r[3]+'</svg></span><span><strong>'+r[1]+'</strong><small>'+r[2]+'</small></span>'+(locked?'<span class="vsoc-create-lock">Plano Criador</span>':'')+'</button>';}).join('')
+   +'</div><button type="button" class="vsoc-ghost" onclick="document.getElementById(\'vsocCreateModal\').classList.remove(\'open\')">Cancelar</button>';
+  return;}
+ if((createType==='reel'||createType==='post')&&!canCreateContent()){
+  $('vsocCreateSheet').innerHTML=createHead('','')
+   +'<div class="vsoc-locked"><div style="font-size:40px">✦</div><h3>'+(createType==='reel'?'Publicar Reels':'Publicar Posts')+' é do Plano Criador</h3><p>No Plano Gratuito podes interagir nos reels, ajustar a For You e postar Story. O Plano Criador de Conteúdo libera Reels, Posts, selo de Criador e banner em imagem (R$ 1,99).</p><button type="button" class="vsoc-cta" onclick="window.vsocIrPlanos()">✦ Ver planos do Social</button><div><button type="button" class="vsoc-ghost" onclick="window.vsocCreateType(\'story\')">+ Postar Story grátis</button></div></div>';
+  return;}
+ if(createType==='destaque'){var d=data();var mine=d.stories.filter(function(s){return s.authorId===meId();});
+  $('vsocCreateSheet').innerHTML=createHead('Criar','window.vsocPublicar()')
+   +'<input class="vsoc-field" id="vsocHlTitle" placeholder="Título do destaque (ex.: Ofertas)" maxlength="24">'
+   +(mine.length?'<p class="vsoc-sub">Escolhe os teus stories ativos que entram no destaque:</p>'+mine.map(function(s){return '<label class="vsoc-member" style="cursor:pointer"><input type="checkbox" class="vsoc-hl-check" value="'+esc(s.id)+'" checked><img src="'+esc(s.mediaType==='image'?s.media:'')+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px;background:#000" alt=""><span>'+esc(s.text||'Story')+' · '+timeAgo(s.createdAt)+'</span></label>';}).join('')
+    :'<p class="vsoc-sub">Ainda não tens stories ativos. Cria um story primeiro — o destaque guarda-o para sempre no perfil.</p><button type="button" class="vsoc-cta" onclick="window.vsocCreateType(\'story\')">+ Criar story</button>');
+  return;}
+ if(createStep==='midia'){
+  var vertical=(createType==='reel'||createType==='story');
+  $('vsocCreateSheet').innerHTML=createHead('Avançar','window.vsocCreateNext()')
+   +'<div class="vsoc-create-stage'+(vertical?' vertical':'')+'"><div class="vsoc-create-empty" id="vsocCreateEmpty"><b>'+(vertical?'Formato vertical':'Formato quadrado')+'</b>Escolhe da galeria, tira uma foto ou cola uma URL.</div>'
+   +'<img id="vsocPreviewImg" alt=""><video id="vsocPreviewVid" controls playsinline></video></div>'
+   +'<div class="vsoc-create-actions"><label>Galeria<input type="file" accept="image/*,video/*" style="display:none" onchange="window.vsocFile(this)"></label>'
+   +'<label>Câmera<input type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="window.vsocFile(this)"></label></div>'
+   +'<input class="vsoc-field" id="vsocUrl" placeholder="…ou cola a URL da foto/vídeo" value="'+esc(createDraft.url)+'" oninput="window.vsocUrl(this.value)">'
+   +'<p class="vsoc-sub">Fotos grandes são comprimidas para caber no navegador. Vídeo até 3 MB — maior que isso, usa uma URL.</p>';
+  showPreview();return;}
+ /* detalhes */
+ var thumb=pendingMedia?(pendingMedia.type==='video'
+  ?'<video class="vsoc-create-thumb" src="'+esc(pendingMedia.src)+'" muted playsinline></video>'
+  :'<img class="vsoc-create-thumb" src="'+esc(pendingMedia.src)+'" alt="">'):'';
+ $('vsocCreateSheet').innerHTML=createHead('Compartilhar','window.vsocPublicar()')
+  +'<div class="vsoc-create-detail">'+thumb+'<textarea class="vsoc-field" id="vsocCaption" rows="3" maxlength="500" placeholder="'+(createType==='story'?'Texto do story (opcional)':'Escreve uma legenda…')+'">'+esc(createDraft.caption)+'</textarea></div>'
+  +'<div class="vsoc-create-opt"><span>Marcar pessoas</span><input id="vsocPeople" maxlength="120" placeholder="@membro" value="'+esc(createDraft.people)+'"></div>'
+  +'<div class="vsoc-create-opt"><span>Adicionar localização</span><input id="vsocLocation" maxlength="80" placeholder="Cidade, lugar…" value="'+esc(createDraft.location)+'"></div>'
+  +'<button type="button" class="vsoc-publish" style="margin-top:16px" onclick="window.vsocPublicar()">Compartilhar</button>';}
+window.vsocCreateType=function(t){createType=t;pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};createStep=(t==='destaque'?'detalhes':'midia');renderCreate();};
 window.vsocIrPlanos=function(){$('vsocCreateModal').classList.remove('open');view='planos';render();$('vsocMain').scrollTop=0;};
-function showPreview(){var img=$('vsocPreviewImg'),vid=$('vsocPreviewVid');if(!pendingMedia){img.style.display='none';vid.style.display='none';return;}
+function showPreview(){var img=$('vsocPreviewImg'),vid=$('vsocPreviewVid'),empty=$('vsocCreateEmpty');if(!img||!vid)return;
+ if(!pendingMedia){img.style.display='none';vid.style.display='none';if(empty)empty.style.display='block';return;}
+ if(empty)empty.style.display='none';
  if(pendingMedia.type==='video'){vid.src=pendingMedia.src;vid.style.display='block';img.style.display='none';}
  else{img.src=pendingMedia.src;img.style.display='block';vid.style.display='none';}}
 window.vsocUrl=function(url){url=(url||'').trim();if(!url){pendingMedia=null;showPreview();return;}
@@ -7970,11 +8056,11 @@ window.vsocPublicar=function(){var d=data();
   if(!save(d))return;$('vsocCreateModal').classList.remove('open');toast('Destaque «'+title+'» criado no teu perfil.');profileId=meId();view='perfil';render();return;}
  if((createType==='reel'||createType==='post')&&!canCreateContent()){toast('No Plano Gratuito só Story. O Plano Criador libera Posts e Reels.');window.vsocIrPlanos();return;}
  if(!pendingMedia){toast('Escolhe uma foto/vídeo ou cola uma URL primeiro.');return;}
- var caption=(($('vsocCaption')||{}).value||'').trim();
- var item={id:uid(createType),authorId:meId(),media:pendingMedia.src,mediaType:pendingMedia.type,caption:caption,text:caption,createdAt:Date.now()};
+ saveCreateDraft();var caption=(createDraft.caption||'').trim();
+ var item={id:uid(createType),authorId:meId(),media:pendingMedia.src,mediaType:pendingMedia.type,caption:caption,text:caption,people:(createDraft.people||'').trim(),location:(createDraft.location||'').trim(),createdAt:Date.now()};
  if(createType==='post')d.posts.unshift(item);else if(createType==='reel')d.reels.unshift(item);else d.stories.push(item);
  if(!save(d))return;
- $('vsocCreateModal').classList.remove('open');pendingMedia=null;
+ $('vsocCreateModal').classList.remove('open');pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};
  toast(createType==='story'?'Story publicado por 24h.':createType==='reel'?'Reel publicado.':'Post publicado.');
  view=createType==='reel'?'reels':'inicio';render();};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var w=$('vsocDrawerWrap');if(w&&w.classList.contains('open'))window.vsocFecharGaveta();else if(storyCtx)window.vsocFecharStory();else if($('virtusSocialApp').classList.contains('open'))window.fecharVirtusSocial();}});
