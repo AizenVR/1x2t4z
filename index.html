@@ -6751,13 +6751,21 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 <style id="virtusSocialCss">
 #virtusSocialApp{position:fixed;inset:0;z-index:80;background:#050706;color:#f4f7f3;display:none;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif}
 #virtusSocialApp.open{display:flex}
-.vsoc-top{position:relative;z-index:6;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(142,255,161,.14);background:linear-gradient(180deg,rgba(13,20,15,.98),rgba(7,11,8,.97));box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.vsoc-top{position:relative;z-index:6;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(142,255,161,.14);background:linear-gradient(180deg,rgba(13,20,15,.98),rgba(7,11,8,.97));box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .vsoc-logo{justify-self:center;text-align:center;font-size:22px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}.vsoc-logo b{background:linear-gradient(90deg,#67ff86,#ff8ad8,#ffb35c);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsocSheen 6s ease infinite}
 .vsoc-iconbtn{justify-self:start;display:grid;place-items:center;background:rgba(12,18,14,.9);border:1px solid rgba(142,255,161,.18);color:#f4f7f3;border-radius:50%;width:42px;height:42px;cursor:pointer;position:relative;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
 .vsoc-iconbtn:hover,.vsoc-iconbtn:focus-visible{transform:translateY(-1px);border-color:rgba(103,255,134,.65);background:#101a12;box-shadow:0 0 0 3px rgba(103,255,134,.10),0 8px 22px rgba(0,0,0,.3);outline:none}
 .vsoc-iconbtn:active{transform:scale(.94)}
 .vsoc-iconbtn svg{width:23px;height:23px;display:block}
-.vsoc-heartbtn{justify-self:end}
+.vsoc-topactions{justify-self:end;display:flex;align-items:center;gap:7px}
+.vsoc-topactions .vsoc-iconbtn{width:40px;height:40px}
+.vsoc-chatbtn svg,.vsoc-plansbtn-top svg{transition:transform .2s,color .2s}
+.vsoc-chatbtn:hover svg,.vsoc-chatbtn:focus-visible svg{color:#67ff86;transform:scale(1.1) rotate(-4deg)}
+.vsoc-plansbtn-top:hover svg,.vsoc-plansbtn-top:focus-visible svg{color:#ffb35c;transform:scale(1.1)}
+.vsoc-chatbtn.active{border-color:rgba(103,255,134,.65);color:#67ff86;background:rgba(103,255,134,.10)}
+.vsoc-plansbtn-top.active{border-color:rgba(255,179,92,.7);color:#ffb35c;background:rgba(255,179,92,.10)}
+@keyframes vsocBadgePulse{0%,100%{box-shadow:0 4px 14px rgba(255,77,109,.45),0 0 0 0 rgba(255,77,109,.45)}50%{box-shadow:0 4px 14px rgba(255,77,109,.45),0 0 0 6px rgba(255,77,109,0)}}
+.vsoc-actbadge{animation:vsocBadgePop .35s ease both,vsocBadgePulse 1.8s ease-in-out .4s infinite}
 .vsoc-heartbtn svg{transition:transform .2s,color .2s}
 .vsoc-heartbtn:hover svg,.vsoc-heartbtn:focus-visible svg{color:#ff6b8a;transform:scale(1.12)}
 .vsoc-heartbtn.active{border-color:rgba(255,77,109,.65);color:#ff6b8a;background:rgba(255,77,109,.10)}
@@ -6820,6 +6828,43 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .vsoc-nav button{background:none;border:0;color:#89928d;cursor:pointer;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px}
 .vsoc-nav button span{font-size:21px;line-height:1}.vsoc-nav button.active{color:#67ff86}
 .vsoc-nav .vsoc-create span{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.vsoc-nav button{position:relative;min-width:52px;min-height:44px;padding:4px 0;transition:color .18s,transform .18s}
+.vsoc-nav button svg{width:27px;height:27px;display:block;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.vsoc-nav button:active svg{transform:scale(.86)}
+.vsoc-nav button.active svg{transform:translateY(-2px) scale(1.08)}
+.vsoc-nav button.active::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;border-radius:50%;background:#67ff86;transform:translateX(-50%);box-shadow:0 0 8px rgba(103,255,134,.9)}
+.vsoc-navava{width:29px;height:29px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#67ff86,#ff4d8d,#ffb35c);display:block;transition:transform .2s}
+.vsoc-nav button.active .vsoc-navava{transform:translateY(-2px) scale(1.08)}
+.vsoc-navava img,.vsoc-navava .vsoc-initial{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#111a14;color:#67ff86;font-weight:900;font-size:13px}
+.vsoc-navbadge{position:absolute;top:0;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ff7d3c);color:#fff;font-size:9.5px;font-weight:900;line-height:17px;text-align:center;animation:vsocBadgePop .35s ease both,vsocBadgePulse 1.8s ease-in-out .4s infinite}
+.vsoc-fab{position:absolute;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;font-size:30px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 14px 34px rgba(16,184,60,.4);transition:transform .18s,box-shadow .18s;display:grid;place-items:center}
+.vsoc-fab:hover,.vsoc-fab:focus-visible{transform:translateY(-2px) scale(1.05);box-shadow:0 18px 40px rgba(16,184,60,.5);outline:none}
+.vsoc-fab:active{transform:scale(.92)}
+.vsoc-fab[hidden]{display:none}
+.vsoc-notes{display:flex;gap:16px;overflow-x:auto;padding:52px 4px 16px;scrollbar-width:none}
+.vsoc-notes::-webkit-scrollbar{display:none}
+.vsoc-note{background:none;border:0;color:#f4f7f3;cursor:pointer;text-align:center;width:76px;flex:0 0 auto;font-size:11px;position:relative;padding-top:4px}
+.vsoc-notebubble{position:absolute;left:50%;bottom:calc(100% - 22px);transform:translateX(-50%);max-width:104px;background:#17211a;border:1px solid rgba(142,255,161,.28);color:#f4f7f3;border-radius:15px;padding:6px 9px;font-size:10.5px;font-weight:800;line-height:1.25;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:normal;word-break:break-word;z-index:2;animation:vsocNoteFloat 3.2s ease-in-out infinite}
+.vsoc-notebubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#17211a;border-right:1px solid rgba(142,255,161,.28);border-bottom:1px solid rgba(142,255,161,.28);transform:translateX(-50%) rotate(45deg)}
+.vsoc-notebubble.empty{color:#93a69a;font-weight:700}
+@keyframes vsocNoteFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+.vsoc-note .vsoc-ring{width:62px;height:62px}
+.vsoc-chatrow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(142,255,161,.08);color:#f4f7f3;padding:11px 4px;cursor:pointer;font-family:inherit;transition:background .15s}
+.vsoc-chatrow:hover,.vsoc-chatrow:focus-visible{background:rgba(103,255,134,.05);outline:none}
+.vsoc-chatrow .vsoc-ava{width:52px;height:52px}
+.vsoc-chatprev{color:#89928d;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsoc-chatprev.unread{color:#f4f7f3;font-weight:900}
+.vsoc-unread{flex:0 0 auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;font-size:10.5px;font-weight:900;line-height:20px;text-align:center;animation:vsocBadgePop .35s ease both}
+.vsoc-thread{display:flex;flex-direction:column;height:100%;max-width:620px;margin:0 auto}
+.vsoc-threadhead{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(142,255,161,.14);background:rgba(9,13,10,.96)}
+.vsoc-backbtn{background:rgba(255,255,255,.05);border:1px solid rgba(142,255,161,.22);color:#f4f7f3;border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;flex:0 0 auto;transition:transform .15s,border-color .15s}
+.vsoc-backbtn:hover{border-color:rgba(103,255,134,.65);transform:translateX(-2px)}
+.vsoc-threadmsgs{flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.vsoc-bubble{align-self:flex-start;background:#17211a;border:1px solid rgba(142,255,161,.12);border-radius:18px 18px 18px 6px;padding:9px 13px;max-width:80%;font-size:14.5px;line-height:1.4;word-break:break-word;animation:vsocBadgePop .25s ease both}
+.vsoc-bubble.own{align-self:flex-end;background:linear-gradient(135deg,#14532d,#10b83c);border-color:transparent;border-radius:18px 18px 6px 18px;color:#f2fff5}
+.vsoc-bubble small{display:block;margin-top:3px;font-size:10px;opacity:.65;font-weight:800}
+.vsoc-threadform{display:flex;gap:9px;padding:10px 12px calc(84px + env(safe-area-inset-bottom));border-top:1px solid rgba(142,255,161,.12);background:rgba(9,13,10,.97)}
+@media(prefers-reduced-motion:reduce){.vsoc-actbadge,.vsoc-navbadge,.vsoc-notebubble,.vsoc-unread,.vsoc-bubble{animation:none}.vsoc-nav button,.vsoc-nav button svg,.vsoc-navava,.vsoc-fab,.vsoc-backbtn{transition:none}}
 .vsoc-search{width:100%;background:#0c120e;border:1px solid rgba(142,255,161,.2);color:#f4f7f3;border-radius:14px;padding:12px 14px;font-size:15px;outline:none;margin-bottom:14px}
 .vsoc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .vsoc-tile{aspect-ratio:1;background:#0c120e;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden}
@@ -6974,7 +7019,11 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
   <header class="vsoc-top">
     <button type="button" class="vsoc-iconbtn" id="vsocMenuBtn" title="Menu do Virtus Social" aria-label="Abrir menu do Virtus Social" aria-haspopup="true" aria-expanded="false" onclick="window.vsocAbrirGaveta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="vsoc-logo">Virtus <b>Social</b></div>
-    <button type="button" class="vsoc-iconbtn vsoc-heartbtn" id="vsocActivityBtn" title="Atividade" aria-label="Atividade: curtidas, comentários e seguidores" onclick="window.vsocGo('atividade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg><span class="vsoc-actbadge" id="vsocActivityBadge" hidden></span></button>
+    <div class="vsoc-topactions">
+      <button type="button" class="vsoc-iconbtn vsoc-chatbtn" id="vsocChatsBtn" title="Chats" aria-label="Chats e mensagens" onclick="window.vsocGo('chats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg><span class="vsoc-actbadge" id="vsocChatBadge" hidden></span></button>
+      <button type="button" class="vsoc-iconbtn vsoc-heartbtn" id="vsocActivityBtn" title="Atividade" aria-label="Notificações e atividade: curtidas, comentários e seguidores" onclick="window.vsocGo('atividade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg><span class="vsoc-actbadge" id="vsocActivityBadge" hidden></span></button>
+      <button type="button" class="vsoc-iconbtn vsoc-plansbtn-top" id="vsocPlansBtn" title="Planos &amp; Selos do Social" aria-label="Planos e selos do Virtus Social" onclick="window.vsocGo('planos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="m9.3 9.8-2.3-6h4.2L12.4 7M14.7 9.8l2.3-6h-4.2"/><path d="m9.8 14.7 1.6 1.6 3-3.2"/></svg></button>
+    </div>
   </header>
   <div class="vsoc-drawerwrap" id="vsocDrawerWrap" aria-hidden="true">
     <div class="vsoc-drawerscrim" onclick="window.vsocFecharGaveta()"></div>
@@ -6985,12 +7034,13 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
     </aside>
   </div>
   <main class="vsoc-main" id="vsocMain"></main>
-  <nav class="vsoc-nav" id="vsocNav">
-    <button type="button" data-vsoc-nav="inicio" onclick="window.vsocGo('inicio')"><span>⌂</span>Início</button>
-    <button type="button" data-vsoc-nav="explorar" onclick="window.vsocGo('explorar')"><span>◎</span>Explorar</button>
-    <button type="button" class="vsoc-create" onclick="window.vsocAbrirCriar()"><span>+</span>Criar</button>
-    <button type="button" data-vsoc-nav="reels" onclick="window.vsocGo('reels')"><span>▷</span>Reels</button>
-    <button type="button" data-vsoc-nav="perfil" onclick="window.vsocGo('perfil')"><span>◉</span>Perfil</button>
+  <button type="button" class="vsoc-fab" id="vsocCreateFab" title="Criar" aria-label="Criar post, reel, story ou destaque" onclick="window.vsocAbrirCriar()">+</button>
+  <nav class="vsoc-nav" id="vsocNav" aria-label="Navegação do Virtus Social">
+    <button type="button" data-vsoc-nav="inicio" title="Início" aria-label="Início" onclick="window.vsocGo('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h3.5v-6h3v6H17a1 1 0 0 0 1-1V9.5"/></svg></button>
+    <button type="button" data-vsoc-nav="reels" title="Reels" aria-label="Reels" onclick="window.vsocGo('reels')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m10 8.8 5.5 3.2-5.5 3.2Z" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" data-vsoc-nav="chats" title="Mensagens" aria-label="Mensagens" onclick="window.vsocGo('chats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 14.8 21.5l-3.8-8.5-8.5-3.8Z"/></svg><span class="vsoc-navbadge" id="vsocNavChatBadge" hidden></span></button>
+    <button type="button" data-vsoc-nav="explorar" title="Explorar" aria-label="Explorar" onclick="window.vsocGo('explorar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+    <button type="button" data-vsoc-nav="perfil" title="Perfil" aria-label="Perfil" onclick="window.vsocGo('perfil')"><span class="vsoc-navava" id="vsocNavAvatar"></span></button>
   </nav>
 </div>
 <div class="vsoc-modal" id="vsocCreateModal"><div class="vsoc-sheet" id="vsocCreateSheet"></div></div>
@@ -7000,7 +7050,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 (function(){
 'use strict';
 var KEY='virtus_social_v1';
-var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null;
+var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
@@ -7022,8 +7072,8 @@ function planOf(p){if(!p)return null;if(p.userId==='virtus'||p.role==='owner'||p
 function seal(p){if(!p)return '';var out='';if(p.role==='owner'||p.role==='verificado'||p.role==='admin'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro')out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg></span>';
  var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);out+=socialPill(p);return out;}
 function avatarHtml(p,cls){var u=photo(p);return '<span class="vsoc-ring '+(cls||'')+'" style="display:block">'+(u?'<img src="'+esc(u)+'" alt="">':'<span class="vsoc-initial">'+esc(String((p&&p.name)||'V').trim().charAt(0).toUpperCase())+'</span>')+'</span>';}
-function data(){var d=loadJSON(KEY,null);if(!d||typeof d!=='object')d={};['posts','reels','stories','highlights','activity'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});['likes','comments','saves','seenStories','messages','forYou','boosts'].forEach(function(k){if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={};});
- var cutoff=Date.now()-24*3600*1000;d.stories=d.stories.filter(function(s){return s.createdAt>cutoff;});return d;}
+function data(){var d=loadJSON(KEY,null);if(!d||typeof d!=='object')d={};['posts','reels','stories','highlights','activity'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});['likes','comments','saves','seenStories','messages','forYou','boosts','notes','chatReads'].forEach(function(k){if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={};});
+ var cutoff=Date.now()-24*3600*1000;d.stories=d.stories.filter(function(s){return s.createdAt>cutoff;});Object.keys(d.notes).forEach(function(k){if(!d.notes[k]||!(d.notes[k].at>cutoff))delete d.notes[k];});return d;}
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true;}catch(e){toast('Não coube no armazenamento do navegador. Apaga mídia antiga ou usa uma URL. Nada foi fingido: não salvou.');return false;}}
 function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function follows(){var f=loadJSON('virtus_follows_v1',{});return f&&typeof f==='object'?f:{};}
@@ -7171,6 +7221,71 @@ window.vsocForYou=function(id,delta){var item=findItem(id);if(!item)return;var d
 window.vsocBoost=function(id){if(socialRank(me())<3){view='planos';render();return;}var d=data();
  if(d.boosts[id])delete d.boosts[id];else d.boosts[id]=Date.now();
  if(save(d)){toast(d.boosts[id]?'⚡ Boost ativo: priorizado na For You local.':'Boost removido.');render();}};
+
+function chatKey(id){return [meId(),id].sort().join('|');}
+function chatMsgs(d,id){return (d||data()).messages[chatKey(id)]||[];}
+function chatUnread(d,id){var read=((d.chatReads[meId()]||{})[id])||0;return chatMsgs(d,id).filter(function(m){return m.from===id&&m.at>read;}).length;}
+function totalUnreadChats(){var d=data();return profiles().filter(function(p){return p.userId!==meId();}).reduce(function(s,p){return s+chatUnread(d,p.userId);},0);}
+function markChatRead(id){var d=data();if(!d.chatReads[meId()])d.chatReads[meId()]={};d.chatReads[meId()][id]=Date.now();save(d);}
+function noteOf(d,id){var n=(d||data()).notes[id];return n&&n.text&&n.at>Date.now()-24*3600*1000?n:null;}
+function notesRow(){var d=data(),mine=noteOf(d,meId());
+ var html='<div class="vsoc-notes" aria-label="Notas"><button type="button" class="vsoc-note" onclick="window.vsocNota(\''+esc(meId())+'\')">'
+  +'<span class="vsoc-notebubble'+(mine?'':' empty')+'">'+esc(mine?mine.text:'Compartilhar uma ideia…')+'</span>'
+  +'<span class="vsoc-ring none" style="display:block">'+(photo(me())?'<img src="'+esc(photo(me()))+'" alt="">':'<span class="vsoc-initial">'+esc(String(me().name||'V').charAt(0).toUpperCase())+'</span>')+'<span class="vsoc-plus">+</span></span>Sua nota</button>';
+ profiles().filter(function(p){return p.userId!==meId()&&noteOf(d,p.userId);}).forEach(function(p){var n=noteOf(d,p.userId);
+  html+='<button type="button" class="vsoc-note" onclick="window.vsocNota(\''+esc(p.userId)+'\')"><span class="vsoc-notebubble">'+esc(n.text)+'</span>'+avatarHtml(p)+esc(username(p))+'</button>';});
+ return html+'</div>';}
+window.vsocNota=function(id){var d=data(),n=noteOf(d,id);
+ if(id===meId()){openSheet('<h3>Sua nota</h3><p class="vsoc-sub">Fica visível por 24h no topo das Mensagens, estilo Instagram.</p>'
+  +'<input class="vsoc-field" id="vsocNoteInput" maxlength="60" placeholder="Compartilhar uma ideia…" value="'+esc(n?n.text:'')+'" onkeydown="if(event.key===\'Enter\')window.vsocSalvarNota()">'
+  +'<button type="button" class="vsoc-publish" onclick="window.vsocSalvarNota()">Publicar nota</button>'
+  +(n?'<button type="button" class="vsoc-ghost" onclick="window.vsocApagarNota()">Apagar nota</button>':'')
+  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Cancelar</button>');
+  var inp=$('vsocNoteInput');if(inp)inp.focus();return;}
+ var p=profile(id);if(!p||!n)return;
+ openSheet('<h3>@'+esc(username(p))+'</h3><p class="vsoc-sub">Nota · '+timeAgo(n.at)+'</p>'
+  +'<div class="vsoc-bubble" style="margin:14px 0;font-size:16px">'+esc(n.text)+'</div>'
+  +'<div class="vsoc-commentform"><input class="vsoc-field" id="vsocNoteReply" placeholder="Responder à nota…" style="margin:0" onkeydown="if(event.key===\'Enter\')window.vsocResponderNota(\''+esc(id)+'\')"><button type="button" class="vsoc-send" onclick="window.vsocResponderNota(\''+esc(id)+'\')">Enviar</button></div>'
+  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet();window.vsocAbrirChat(\''+esc(id)+'\')">Abrir conversa</button>'
+  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
+window.vsocSalvarNota=function(){var inp=$('vsocNoteInput');var text=(inp.value||'').trim().slice(0,60);if(!text){toast('Escreve alguma coisa na nota.');return;}
+ var d=data();d.notes[meId()]={text:text,at:Date.now()};if(save(d)){window.vsocFecharSheet();toast('Nota publicada por 24h.');render();}};
+window.vsocApagarNota=function(){var d=data();delete d.notes[meId()];if(save(d)){window.vsocFecharSheet();toast('Nota apagada.');render();}};
+window.vsocResponderNota=function(id){var inp=$('vsocNoteReply');var text=(inp.value||'').trim();if(!text)return;
+ var d=data(),key=chatKey(id);(d.messages[key]=d.messages[key]||[]).push({from:meId(),text:text.slice(0,500),at:Date.now()});
+ if(save(d)){window.vsocFecharSheet();window.vsocAbrirChat(id);}};
+function renderChats(){var d=data();
+ var members=profiles().filter(function(p){return p.userId!==meId();}).map(function(p){var msgs=chatMsgs(d,p.userId);return {p:p,msgs:msgs,last:msgs.length?msgs[msgs.length-1]:null,unread:chatUnread(d,p.userId)};})
+  .sort(function(a,b){return ((b.last?b.last.at:0)-(a.last?a.last.at:0))||String(a.p.name).localeCompare(String(b.p.name));});
+ var html='<div class="vsoc-wrap"><h3 style="margin:2px 0 2px">Mensagens</h3><p class="vsoc-sub" style="margin:0 0 6px">Conversas guardadas neste navegador · @'+esc(username(me()))+'</p>'+notesRow();
+ if(!members.length)html+='<div class="vsoc-empty"><h3>Nenhum membro ainda</h3><p>Quando houver outros membros neste navegador, as conversas aparecem aqui.</p></div>';
+ else html+=members.map(function(x){var p=x.p;return '<button type="button" class="vsoc-chatrow" onclick="window.vsocAbrirChat(\''+esc(p.userId)+'\')">'
+  +'<span class="vsoc-ava" style="cursor:pointer">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</span>'
+  +'<span style="flex:1;min-width:0"><strong>'+esc(username(p))+'</strong>'+seal(p)
+  +'<span class="vsoc-chatprev'+(x.unread?' unread':'')+'" style="display:block">'+esc(x.last?((x.last.from===meId()?'Tu: ':'')+x.last.text):'Toca para conversar')+'</span></span>'
+  +(x.last?'<span class="vsoc-sub" style="flex:0 0 auto">'+timeAgo(x.last.at)+'</span>':'')
+  +(x.unread?'<span class="vsoc-unread">'+(x.unread>99?'99+':x.unread)+'</span>':'')+'</button>';}).join('');
+ $('vsocMain').innerHTML=html+'</div>';}
+function renderChatThread(){var p=profile(chatId);if(!p){view='chats';renderChats();return;}
+ markChatRead(chatId);var msgs=chatMsgs(data(),chatId);
+ var html='<div class="vsoc-thread"><div class="vsoc-threadhead"><button type="button" class="vsoc-backbtn" aria-label="Voltar às mensagens" onclick="window.vsocGo(\'chats\')">‹</button>'
+  +'<button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(chatId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button>'
+  +'<div style="flex:1;min-width:0"><button type="button" class="vsoc-user" onclick="window.vsocPerfil(\''+esc(chatId)+'\')">'+esc(username(p))+seal(p)+'</button><div class="vsoc-sub">'+esc(p.name)+' · ID '+esc(numId(p))+'</div></div></div>'
+  +'<div class="vsoc-threadmsgs" id="vsocThreadMsgs">'
+  +(msgs.length?msgs.map(function(m){var own=m.from===meId();return '<div class="vsoc-bubble'+(own?' own':'')+'">'+esc(m.text)+'<small>'+timeAgo(m.at)+'</small></div>';}).join('')
+    :'<div class="vsoc-empty"><h3>Começa a conversa</h3><p>Envia a primeira mensagem para @'+esc(username(p))+'.</p></div>')
+  +'</div><div class="vsoc-threadform"><input class="vsoc-field" id="vsocChatInput" placeholder="Mensagem…" style="margin:0" maxlength="500" onkeydown="if(event.key===\'Enter\')window.vsocEnviarChat()"><button type="button" class="vsoc-send" onclick="window.vsocEnviarChat()">Enviar</button></div></div>';
+ $('vsocMain').innerHTML=html;var box=$('vsocThreadMsgs');if(box)box.scrollTop=box.scrollHeight;syncBadges();}
+window.vsocAbrirChat=function(id){window.vsocFecharSheet();chatId=id;view='chat';render();};
+window.vsocEnviarChat=function(){var inp=$('vsocChatInput');var text=(inp.value||'').trim();if(!text||!chatId)return;
+ var d=data(),key=chatKey(chatId);(d.messages[key]=d.messages[key]||[]).push({from:meId(),text:text.slice(0,500),at:Date.now()});
+ if(save(d))renderChatThread();};
+function syncBadges(){syncActivityBadge();var n=totalUnreadChats();
+ [['vsocChatBadge'],['vsocNavChatBadge']].forEach(function(x){var b=$(x[0]);if(!b)return;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='chats'||view==='chat';});
+ var cb=$('vsocChatsBtn');if(cb)cb.classList.toggle('active',view==='chats'||view==='chat');
+ var pb=$('vsocPlansBtn');if(pb)pb.classList.toggle('active',view==='planos');
+ var av=$('vsocNavAvatar');if(av){var u=photo(me());av.innerHTML=u?'<img src="'+esc(u)+'" alt="">':'<span class="vsoc-initial">'+esc(String(me().name||'V').trim().charAt(0).toUpperCase())+'</span>';}
+ var fab=$('vsocCreateFab');if(fab)fab.hidden=(view==='chat'||view==='reels');}
 function renderActivity(){var d=data(),my=meId();var rows=[];
  d.activity.filter(function(a){return a.to===my&&a.from!==my;}).slice().reverse().forEach(function(a){var p=profile(a.from);if(!p)return;
   var txt=a.type==='like'?'curtiu a tua publicação':a.type==='comment'?'comentou: “'+a.text+'”':a.type==='follow'?'começou a seguir-te':'interagiu contigo';
@@ -7178,9 +7293,9 @@ function renderActivity(){var d=data(),my=meId();var rows=[];
  followers(my).forEach(function(id){if(!d.activity.some(function(a){return a.type==='follow'&&a.from===id&&a.to===my;})){var p=profile(id);if(p)rows.push('<div class="vsoc-actrow"><div style="flex:1"><strong>'+esc(username(p))+'</strong> segue-te</div>'+followBtn(id)+'</div>');}});
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><h3 style="margin:2px 0 10px">Atividade</h3>'+(rows.length?rows.join(''):'<div class="vsoc-empty"><div style="font-size:40px">♡</div><h3>Sem atividade ainda</h3><p>Curtidas, comentários e novos seguidores aparecem aqui.</p></div>')+'</div>';}
 function syncActivityBadge(){var b=$('vsocActivityBadge'),btn=$('vsocActivityBtn');if(!b)return;var n=data().activity.filter(function(a){return a.to===meId()&&a.from!==meId();}).length;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='atividade';if(btn)btn.classList.toggle('active',view==='atividade');}
-function render(){syncActivityBadge();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-vsoc-nav')===view||(view==='perfil'&&b.getAttribute('data-vsoc-nav')==='perfil'));});
+function render(){syncBadges();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){var nav=b.getAttribute('data-vsoc-nav');b.classList.toggle('active',nav===view||(view==='chat'&&nav==='chats'));});
  if(reelObserver&&view!=='reels'){reelObserver.disconnect();reelObserver=null;}
- if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else if(view==='planos')renderSocialPlans();else renderFeed();}
+ if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else if(view==='planos')renderSocialPlans();else if(view==='chats')renderChats();else if(view==='chat')renderChatThread();else renderFeed();syncBadges();}
 window.vsocAbrirGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.add('open');w.setAttribute('aria-hidden','false');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','true');};
 window.vsocFecharGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.remove('open');w.setAttribute('aria-hidden','true');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','false');};
 window.vsocGavetaAcao=function(acao){window.vsocFecharGaveta();if(acao==='planos')window.vsocGo('planos');else window.fecharVirtusSocial();};
@@ -7270,13 +7385,8 @@ window.vsocComentar=function(id){var inp=$('vsocCommentInput');var text=(inp.val
 window.vsocListaPessoas=function(id,tipo){var ids=tipo==='seguidores'?followers(id):following(id);
  openSheet('<h3>'+(tipo==='seguidores'?'Seguidores':'Seguindo')+'</h3>'+(ids.length?ids.map(function(x){var p=profile(x);if(!p)return '';return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocFecharSheet();window.vsocPerfil(\''+esc(x)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong>'+seal(p)+'<div class="vsoc-sub">'+esc(p.name)+' · ID '+esc(numId(p))+'</div></div>'+followBtn(x)+'</div>';}).join(''):'<p class="vsoc-sub">Ninguém aqui ainda.</p>')
  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
-window.vsocMensagem=function(id){var d=data();var key=[meId(),id].sort().join('|');var msgs=d.messages[key]||[];var p=profile(id);
- openSheet('<h3>Mensagem · @'+esc(username(p))+'</h3><p class="vsoc-sub">Conversa guardada neste navegador.</p>'
- +'<div style="display:flex;flex-direction:column;gap:7px;margin:12px 0">'+msgs.map(function(m){var own=m.from===meId();return '<div style="align-self:'+(own?'flex-end':'flex-start')+';background:'+(own?'#14532d':'#17211a')+';border-radius:15px;padding:9px 13px;max-width:82%">'+esc(m.text)+'</div>';}).join('')+'</div>'
- +'<div class="vsoc-commentform"><input class="vsoc-field" id="vsocMsgInput" placeholder="Escreve uma mensagem…" style="margin:0" onkeydown="if(event.key===\'Enter\')window.vsocEnviarMsg(\''+esc(id)+'\')"><button type="button" class="vsoc-send" onclick="window.vsocEnviarMsg(\''+esc(id)+'\')">Enviar</button></div>'
- +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
-window.vsocEnviarMsg=function(id){var inp=$('vsocMsgInput');var text=(inp.value||'').trim();if(!text)return;var d=data();var key=[meId(),id].sort().join('|');
- (d.messages[key]=d.messages[key]||[]).push({from:meId(),text:text.slice(0,500),at:Date.now()});if(save(d))window.vsocMensagem(id);};
+window.vsocMensagem=function(id){window.vsocAbrirChat(id);};
+window.vsocEnviarMsg=function(id){chatId=id;var inp=$('vsocMsgInput');var text=inp?(inp.value||'').trim():'';if(!text)return;var d=data(),key=chatKey(id);(d.messages[key]=d.messages[key]||[]).push({from:meId(),text:text.slice(0,500),at:Date.now()});if(save(d))window.vsocAbrirChat(id);};
 /* ===== Stories / Destaques viewer ===== */
 function showStory(){var v=$('vsocStoryViewer');if(!storyCtx){v.classList.remove('open');v.innerHTML='';return;}
  var items=storyCtx.items,i=storyCtx.index;if(i<0)i=0;if(i>=items.length){storyCtx=null;clearTimeout(storyTimer);v.classList.remove('open');v.innerHTML='';render();return;}
