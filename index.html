@@ -2643,6 +2643,90 @@
 @keyframes cargoCheckDraw{0%{stroke-dashoffset:14}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:14}}
 @media(prefers-reduced-motion:reduce){.role-anim-icon,.role-anim-icon .cargo-spark,.role-anim-icon .cargo-check{animation:none}.role-anim-icon .cargo-check{stroke-dashoffset:0}}
 </style>
+<style id="virtusMenuPro">
+/* ===== MENU LATERAL PRO ===== */
+#virtusMenuDrawer{background:linear-gradient(180deg,#07130c 0%,#050706 34%,#040605 100%)!important;border-right:1px solid rgba(103,255,134,.28);box-shadow:24px 0 60px rgba(0,0,0,.65),inset -1px 0 0 rgba(103,255,134,.08)}
+#virtusMenuDrawer>div:first-child{position:relative;background:linear-gradient(90deg,rgba(103,255,134,.10),transparent 65%);border-bottom:1px solid rgba(103,255,134,.16)!important}
+#virtusMenuDrawer>nav{scrollbar-width:thin;scrollbar-color:rgba(103,255,134,.35) transparent;scroll-behavior:smooth}
+#virtusMenuDrawer>nav::-webkit-scrollbar{width:4px}
+#virtusMenuDrawer>nav::-webkit-scrollbar-thumb{background:rgba(103,255,134,.32);border-radius:99px}
+#virtusMenuDrawer>nav::-webkit-scrollbar-track{background:transparent}
+.vm-close{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);color:#c9d4cc;font-size:15px;transition:.22s}
+.vm-close:hover,.vm-close:active{color:#fff;border-color:rgba(103,255,134,.55);background:rgba(103,255,134,.10);transform:rotate(90deg)}
+.vm-member-card{position:relative;overflow:hidden;padding:24px 16px 19px;border:1px solid rgba(103,255,134,.24)!important;border-radius:24px!important;background:radial-gradient(120% 150% at 50% -20%,rgba(103,255,134,.20),rgba(103,255,134,.045) 46%,rgba(255,255,255,.025) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 38px -18px rgba(0,0,0,.85)}
+.vm-member-card::before{content:"";position:absolute;inset:-40% -70%;background:linear-gradient(105deg,transparent 42%,rgba(103,255,134,.14) 50%,transparent 58%);animation:vmSheen 5.5s ease-in-out infinite;pointer-events:none}
+.vm-member-card::after{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,#67ff86,transparent);opacity:.75}
+.vm-member-card>*{position:relative;z-index:1}
+@keyframes vmSheen{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.vm-member-avatar{position:relative;width:84px!important;height:84px!important;border:0!important;overflow:visible!important;background:#0a140d;box-shadow:0 12px 30px -10px rgba(103,255,134,.45)}
+.vm-member-avatar::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#67ff86,#0f9d4c,#67ff86,#ffd166,#67ff86);animation:vmRingSpin 5s linear infinite;z-index:-1}
+.vm-member-avatar::after{content:"";position:absolute;right:2px;bottom:4px;width:15px;height:15px;border-radius:50%;background:#67ff86;border:3px solid #07130c;box-shadow:0 0 0 0 rgba(103,255,134,.55);animation:vmStatusPulse 2.2s ease-out infinite}
+.vm-member-avatar img{border-radius:50%}
+@keyframes vmRingSpin{to{transform:rotate(360deg)}}
+@keyframes vmStatusPulse{0%{box-shadow:0 0 0 0 rgba(103,255,134,.5)}70%{box-shadow:0 0 0 8px rgba(103,255,134,0)}100%{box-shadow:0 0 0 0 rgba(103,255,134,0)}}
+.vm-member-card strong{font-size:19px!important;letter-spacing:-.01em}
+.vm-member-card small{letter-spacing:.08em}
+.vm-items{gap:10px!important}
+.vm-item{position:relative;overflow:hidden;gap:12px;padding:13px 15px!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,.028))!important;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.vm-item::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:99px;background:#67ff86;opacity:0;transform:scaleY(.4);transition:.22s}
+.vm-item:hover,.vm-item:active{transform:translateX(3px);border-color:rgba(103,255,134,.55)!important;box-shadow:0 12px 28px -16px rgba(103,255,134,.55)}
+.vm-item:hover::before,.vm-item:active::before{opacity:1;transform:scaleY(1)}
+.vm-item .vm-ico{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border-radius:13px;border:1px solid rgba(103,255,134,.32);background:rgba(103,255,134,.09);color:#67ff86}
+.vm-item .vm-ico svg{width:20px;height:20px;animation:vmIcoFloat 3.2s ease-in-out infinite}
+.vm-item .vm-label{flex:1}
+.vm-item i{display:inline-flex;align-items:center;gap:3px;transition:transform .22s,color .22s}
+.vm-item:hover i,.vm-item:active i{transform:translateX(4px);color:#67ff86}
+.vm-item-social{background:linear-gradient(90deg,rgba(255,45,120,.34),rgba(255,140,0,.28),rgba(124,58,237,.36))!important;border-color:rgba(255,120,180,.55)!important}
+.vm-item-social .vm-ico{border-color:rgba(255,209,102,.55);background:rgba(0,0,0,.28);color:#ffd166}
+.vm-item-social:hover i,.vm-item-social:active i{color:#ffd166}
+.vm-item-ai .vm-ico{color:#67ff86}
+@keyframes vmIcoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) scale(1.06)}}
+.vm-section{display:flex;align-items:center;gap:10px}
+.vm-section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(103,255,134,.35),transparent)}
+.vm-social-grid button{display:flex;align-items:center;gap:9px;border-radius:15px!important;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.025))!important;transition:transform .2s,border-color .2s,color .2s,box-shadow .2s}
+.vm-social-grid button svg{width:18px;height:18px;flex:0 0 auto;color:#9fb3a5;transition:.2s}
+.vm-social-grid button:hover,.vm-social-grid button:active{transform:translateY(-2px);border-color:rgba(103,255,134,.55)!important;color:#fff;box-shadow:0 10px 22px -14px rgba(103,255,134,.6)}
+.vm-social-grid button:hover svg,.vm-social-grid button:active svg{color:#67ff86;transform:scale(1.14) rotate(-4deg)}
+.vm-section-title{display:flex;align-items:center;gap:9px;margin:20px 2px 4px;color:#ffd166;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.vm-section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,209,102,.45),transparent)}
+.vm-section-title svg{width:16px;height:16px;animation:vmIcoFloat 3s ease-in-out infinite}
+.vm-section-title.green{color:#67ff86}
+.vm-section-title.green::after{background:linear-gradient(90deg,rgba(103,255,134,.45),transparent)}
+.vm-panel{position:relative;align-items:center!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.024))!important;transition:transform .22s,border-color .22s,box-shadow .22s}
+.vm-panel:hover,.vm-panel:active{transform:translateX(3px);border-color:rgba(255,209,102,.5)!important;box-shadow:0 12px 28px -16px rgba(255,209,102,.45)}
+.vm-panel-icon{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,209,102,.34);background:rgba(255,209,102,.08);color:#ffd166}
+.vm-panel-icon svg{width:21px;height:21px;animation:vmIcoFloat 3.4s ease-in-out infinite}
+.vm-panel-text{flex:1;min-width:0}
+.vm-level{flex:0 0 auto;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.10);color:#ffd166;font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.vm-level.free{border-color:rgba(103,255,134,.45);background:rgba(103,255,134,.10);color:#67ff86}
+.vm-lock{display:none;flex:0 0 auto;color:#8a958f}
+.vm-lock svg{width:15px;height:15px}
+.vm-panel.vm-locked{opacity:.62}
+.vm-panel.vm-locked .vm-lock{display:inline-flex}
+.vm-panel.vm-locked .vm-panel-icon{color:#8a958f;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.vm-footer{background:linear-gradient(90deg,rgba(103,255,134,.07),transparent 60%);border-top:1px solid rgba(103,255,134,.16)!important;padding:14px 16px!important}
+.vm-footer button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:11px;border:1px solid rgba(255,90,104,.35);background:rgba(255,90,104,.08);transition:.2s}
+.vm-footer button svg{width:15px;height:15px}
+.vm-footer button:hover,.vm-footer button:active{background:rgba(255,90,104,.18);transform:translateX(2px)}
+#virtusMenuDrawer[aria-hidden="false"] .vm-member-card{animation:vmIn .45s cubic-bezier(.2,.9,.25,1.15) both}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item{animation:vmIn .42s ease both}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(1){animation-delay:.05s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(2){animation-delay:.11s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(3){animation-delay:.17s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(4){animation-delay:.23s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(5){animation-delay:.29s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button{animation:vmIn .4s ease both}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(2){animation-delay:.05s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(3){animation-delay:.1s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(4){animation-delay:.15s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(5){animation-delay:.2s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(6){animation-delay:.25s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(7){animation-delay:.3s}
+#virtusMenuDrawer[aria-hidden="false"] .vm-social-grid button:nth-child(8){animation-delay:.35s}
+@keyframes vmIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#virtusMenuDrawer *,#virtusMenuDrawer *::before,#virtusMenuDrawer *::after{animation:none!important;transition:none!important}}
+</style>
+
 <script>
 window.virtusCargoIcon=function(kind,size){size=size||14;var paths={
 'owner':'<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle class="cargo-spark" cx="12" cy="2.6" r="1.3" fill="currentColor"/>',
@@ -2870,7 +2954,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
                     <button type="button" onclick="window.abrirOpcaoVirtus('emalta')" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-700 hover:border-emeraldNeon/50 text-xs font-bold text-white transition cursor-pointer">
                         🔥 Ver Em Alta
-                    </button>
+                    <span class="vm-level">Nível 2</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            </button>
                 </div>
             </div>
         </main>
@@ -2949,7 +3034,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     <h3 class="text-base font-black text-white">Menu Virtus</h3>
                 </div>
             </div>
-            <button type="button" data-close="virtusMenu" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">✕</button>
+            <button type="button" data-close="virtusMenu" class="vm-close cursor-pointer" aria-label="Fechar menu">✕</button>
         </div>
 
         <nav class="p-3 space-y-2 overflow-y-auto flex-1 scrollbar-thin">
@@ -2962,76 +3047,76 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 <span id="menuMemberPlan"></span>
             </div>
             <nav class="vm-items" aria-label="Menu do membro">
-                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('marketplace')"><span>🛍️ Marketplace</span><i>→</i></button>
-                <button type="button" class="vm-item vm-item-social" onclick="window.menuVirtusAcao('social')"><span>✦ Virtus Social &amp; Reels</span><i>Reels →</i></button>
-                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('planos')"><span>🏅 Planos &amp; Selos</span><i>→</i></button>
-                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('perfil')"><span>👤 Meu Perfil</span><i>→</i></button>
-                <button type="button" class="vm-item vm-item-ai" onclick="window.menuVirtusAcao('ia')"><span>🤖 Assistente IA</span><i>Chat →</i></button>
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('marketplace')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span><span class="vm-label">Marketplace</span><i>→</i></button>
+                <button type="button" class="vm-item vm-item-social" onclick="window.menuVirtusAcao('social')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></span><span class="vm-label">Virtus Social &amp; Reels</span><i>Reels →</i></button>
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('planos')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m9.5 9-2-6h4l1.5 4M14.5 9l2-6h-4"/><path d="m9.6 14.2 1.7 1.7 3.2-3.4"/></svg></span><span class="vm-label">Planos &amp; Selos</span><i>→</i></button>
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('perfil')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.6 4.2-5.4 7.5-5.4s6 1.8 7.5 5.4"/></svg></span><span class="vm-label">Meu Perfil</span><i>→</i></button>
+                <button type="button" class="vm-item vm-item-ai" onclick="window.menuVirtusAcao('ia')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span><span class="vm-label">Assistente IA</span><i>Chat →</i></button>
             </nav>
             <p class="vm-section">REDES SOCIAIS &amp; CONTATO</p>
             <div class="vm-social-grid">
-                <button type="button" onclick="window.menuVirtusSocial('tiktok','TikTok')">TikTok</button>
-                <button type="button" onclick="window.menuVirtusSocial('instagram','Instagram')">Instagram</button>
-                <button type="button" onclick="window.menuVirtusSocial('youtube','YouTube')">YouTube</button>
-                <button type="button" onclick="window.menuVirtusSocial('facebook','Facebook')">Facebook</button>
-                <button type="button" onclick="window.menuVirtusSocial('twitter','X / Twitter')">X / Twitter</button>
-                <button type="button" onclick="window.menuVirtusSocial('telegram','Telegram')">Telegram</button>
-                <button type="button" onclick="window.menuVirtusSocial('email','E-mail')">E-mail</button>
-                <button type="button" onclick="window.menuVirtusSocial('whatsapp','WhatsApp')">WhatsApp</button>
+                <button type="button" onclick="window.menuVirtusSocial('tiktok','TikTok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a4.25 4.25 0 1 1-3.4-4.16"/><path d="M14 4c.4 2.6 2.1 4.4 5 4.8"/></svg><span>TikTok</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('instagram','Instagram')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('youtube','YouTube')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="m10 9.3 5 2.7-5 2.7z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('facebook','Facebook')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5h-2.6A3.9 3.9 0 0 0 9 7.4v2.1H6.5v3.4H9v7.6h3.6v-7.6h2.7l.5-3.4h-3.2V7.7c0-.8.6-1.3 1.4-1.3h1.5z"/></svg><span>Facebook</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('twitter','X / Twitter')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg><span>X / Twitter</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('telegram','Telegram')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3.5 11.2l6.7 2.4L12.7 20l3-4.6 4.6 3.2L21 4Z"/><path d="m10.2 13.6 7-6.6"/></svg><span>Telegram</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('email','E-mail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>E-mail</span></button>
+                <button type="button" onclick="window.menuVirtusSocial('whatsapp','WhatsApp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7 12.6L3.8 20.5l4.2-1.1A8.2 8.2 0 1 0 12 3.8Z"/><path d="M9 8.8c.3 2.7 3.5 5.9 6.2 6.2l1.2-1.6-2.5-1.1-1 .8a6.6 6.6 0 0 1-2-2l.8-1L10.6 7.6 9 8.8Z"/></svg><span>WhatsApp</span></button>
             </div>
         </div>
 
 
-            <div class="px-2 pt-1 pb-1">
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-full">
-                    Painéis do Revendedor / Admin 👑
-                </span>
-            </div>
-            <button type="button" onclick="window.abrirOpcaoVirtus('roteiro')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🎬</span>
-                <span><strong class="block text-sm text-white">Roteiro Zueiro 60s</strong><span class="block text-[11px] text-zinc-400">Prompt/roteiro de vídeo do produto · Plano 2 Nível 1</span></span>
+            <p class="vm-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z"/><path d="M6 21h12"/></svg><span>Painéis do Revendedor / Admin</span></p>
+            <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('roteiro')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="m4 9.5 1.6-5L20 7l-.8 2.5M8.5 4.3l2.6 4M13.5 5.2l2.6 4"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Roteiro Zueiro 60s</strong><span class="block text-[11px] text-zinc-400">Prompt/roteiro de vídeo do produto</span></span>
+            <span class="vm-level">Nível 1</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('video')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🎥</span>
-                <span><strong class="block text-sm text-white">Criar Vídeo IA 9:16</strong><span class="block text-[11px] text-zinc-400">Automação de vídeo viral · Plano 2 Nível 2</span></span>
+            <button type="button" data-level="3" onclick="window.abrirOpcaoVirtus('video')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Criar Vídeo IA 9:16</strong><span class="block text-[11px] text-zinc-400">Automação de vídeo viral</span></span>
+            <span class="vm-level">Nível 2</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('emalta')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🔥</span>
-                <span><strong class="block text-sm text-white">Produtos em Alta</strong><span class="block text-[11px] text-zinc-400">Rastreamento ML ao vivo · Plano 2 Nível 2</span></span>
+            <button type="button" data-level="3" onclick="window.abrirOpcaoVirtus('emalta')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.4 5 5.4 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2.2-5 .4 1.2 1.1 2 2 2.5C11 8.4 11.4 5.6 12 3Z"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Produtos em Alta</strong><span class="block text-[11px] text-zinc-400">Rastreamento ML ao vivo</span></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('vitrine')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🏪</span>
-                <span><strong class="block text-sm text-white">Minha Vitrine</strong><span class="block text-[11px] text-zinc-400">Nome da loja, link afiliado e produtos · Plano 2</span></span>
+            <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('vitrine')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v9h16v-9M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.4 1.2 2.9 2.9 0 0 1-7.2 0A2.8 2.8 0 0 1 3 6.5Z"/><path d="M9.5 19v-5h5v5"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Minha Vitrine</strong><span class="block text-[11px] text-zinc-400">Nome da loja, link afiliado e produtos</span></span>
+            <span class="vm-level">Nível 1</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('dashboard')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">📊</span>
-                <span><strong class="block text-sm text-white">Dashboard</strong><span class="block text-[11px] text-zinc-400">Catálogo, cliques e categorias</span></span>
+            <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('dashboard')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Dashboard</strong><span class="block text-[11px] text-zinc-400">Catálogo, cliques e categorias</span></span>
+            <span class="vm-level">Nível 1</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('vendedor')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">💼</span>
-                <span><strong class="block text-sm text-white">Painel do Vendedor</strong><span class="block text-[11px] text-zinc-400">Saldo, vendas, cliques e meta · Plano 2 Nível 1</span></span>
+            <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('vendedor')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="3"/><path d="M3.5 10.5h17M16.5 15h.01" stroke-width="2.6"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Painel do Vendedor</strong><span class="block text-[11px] text-zinc-400">Saldo, vendas, cliques e meta</span></span>
+            <span class="vm-level">Nível 1</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('redes')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🌐</span>
-                <span><strong class="block text-sm text-white">Redes &amp; Automação</strong><span class="block text-[11px] text-zinc-400">Redes, LiveSync ao vivo e possibilidades</span></span>
+            <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('redes')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Redes &amp; Automação</strong><span class="block text-[11px] text-zinc-400">Redes, LiveSync ao vivo e possibilidades</span></span>
+            <span class="vm-level">Nível 1</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
-            <button type="button" onclick="window.abrirOpcaoVirtus('futuro')" class="w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🚀</span>
-                <span><strong class="block text-sm text-white">Opções Futuras</strong><span class="block text-[11px] text-zinc-400">Roadmap de automações (n8n/Make)</span></span>
+            <button type="button" data-level="3" onclick="window.abrirOpcaoVirtus('futuro')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c5-3.5 6.5-8.5 6.5-12-3.5 0-8.5 1.5-12 6.5l-2.5 5L9 12.5A6.8 6.8 0 0 0 12 15Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5.5 14.5c-1.5.5-2.5 2.5-2.5 5 2.5 0 4.5-1 5-2.5"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Opções Futuras</strong><span class="block text-[11px] text-zinc-400">Roadmap de automações (n8n/Make)</span></span>
+            <span class="vm-level">Nível 2</span><span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
 
 
-            <div class="pt-3 mt-2 border-t border-zinc-800/80 px-2 pb-1">
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-neonLight bg-emeraldNeon/10 border border-emeraldNeon/30 px-2.5 py-1 rounded-full">
-                    Área Pública / Novidades
-                </span>
-            </div>
-            <button type="button" onclick="window.abrirOpcaoVirtus('novidades')" class="w-full text-left p-3 rounded-2xl bg-emeraldNeon/10 hover:bg-emeraldNeon/15 border border-emeraldNeon/40 hover:border-neonLight transition cursor-pointer flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">✨</span>
-                <span><strong class="block text-sm text-white">Em Breve Para Clientes</strong><span class="block text-[11px] text-zinc-300">Novidades e atualizações da loja</span></span>
+            <p class="vm-section-title green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></svg><span>Área Pública / Novidades</span></p>
+            <button type="button" data-level="1" onclick="window.abrirOpcaoVirtus('novidades')" class="vm-panel w-full text-left p-3 rounded-2xl bg-emeraldNeon/10 hover:bg-emeraldNeon/15 border border-emeraldNeon/40 hover:border-neonLight transition cursor-pointer flex items-start gap-3">
+                <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></svg></span>
+                <span class="vm-panel-text"><strong class="block text-sm text-white">Em Breve Para Clientes</strong><span class="block text-[11px] text-zinc-300">Novidades e atualizações da loja</span></span>
+            <span class="vm-level free">Grátis</span>
             </button>
         </nav>
-        <div class="vm-footer"><span>VIRTUS SHOP v0.9.0-beta</span><button type="button" onclick="window.menuVirtusAcao('sair')">Sair</button></div>
+        <div class="vm-footer"><span>VIRTUS SHOP v0.9.0-beta</span><button type="button" onclick="window.menuVirtusAcao('sair')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l5-4-5-4M21 12H9"/></svg><span>Sair</span></button></div>
     </aside>
 
     <!-- DEDICATED OPTION MODAL -->
@@ -4148,6 +4233,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const roles = { owner: ['Fundador', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
                 const role = roles[profile.role] || roles.user;
                 roleEl.innerHTML = window.virtusCargoIcon(profile.role || 'user', 14) + role[0]; roleEl.style.color = role[1];
+                const rankMenu = (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') ? 3 : ({ cliente: 1, comprador: 1, reels: 1, revendedor: 2, 'revendedor-pro': 3, pro: 3 }[profile.plan] || 1);
+                document.querySelectorAll('#virtusMenuDrawer .vm-panel[data-level]').forEach(b => b.classList.toggle('vm-locked', rankMenu < Number(b.getAttribute('data-level') || 1)));
                 const planEl = $('menuMemberPlan');
                 if (planEl) planEl.innerHTML = window.virtusPlanBadgeHtml ? window.virtusPlanBadgeHtml(profile.plan) : '';
                 let photo = profile.photoUrl || '';
