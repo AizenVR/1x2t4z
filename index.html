@@ -2502,6 +2502,25 @@
 .ps-coverGlow{display:none!important}
 .admin-logo svg{filter:none!important}
 .profile-bubble-avatar{border-color:rgba(103,255,134,.65)!important;box-shadow:none!important}
+.vm-member-wrap{padding:2px 2px 6px}
+.vm-member-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:20px 14px 16px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(255,255,255,.035);text-align:center}
+.vm-member-avatar{display:grid;place-items:center;width:76px;height:76px;border:2px solid #67ff86;border-radius:50%;overflow:hidden;background:#0a140d;color:#67ff86;font-size:30px;font-weight:900}
+.vm-member-avatar img{width:100%;height:100%;object-fit:cover}
+.vm-member-card strong{margin-top:7px;color:#fff;font-size:17px}
+.vm-member-card small{color:#67ff86;font-size:12px;font-weight:800}
+.vm-member-role{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.vm-items{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.vm-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 16px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.045);color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:left}
+.vm-item i{font-style:normal;color:#8a958f;font-size:13px}
+.vm-item-social{background:linear-gradient(90deg,rgba(255,45,120,.28),rgba(255,140,0,.24),rgba(124,58,237,.30));border-color:rgba(255,120,180,.45)}
+.vm-item-social i{color:#ffd166}
+.vm-item-ai{color:#67ff86;border-color:rgba(103,255,134,.35)}
+.vm-item-ai i{color:#67ff86}
+.vm-section{margin:18px 2px 10px;color:#8a958f;font-size:11px;font-weight:900;letter-spacing:.12em}
+.vm-social-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vm-social-grid button{padding:13px 14px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.045);color:#e8eee9;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.vm-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-top:1px solid rgba(255,255,255,.08);color:#77817a;font-size:11px;font-weight:700}
+.vm-footer button{background:none;border:0;color:#ff5a68;font-size:13px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2746,7 +2765,7 @@
             </div>
             
 
-            <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900">
+            <div id="selosProtecao" class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900">
                 <p class="font-black uppercase tracking-widest text-zinc-300 mb-3">Compra com proteção</p>
                 <div class="trust-seals"><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Compra Protegida</strong><small>Ofertas conferidas antes de publicar</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><strong>Conexão Segura</strong><small>Site servido com HTTPS/SSL</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7"/></svg></span><span><strong>Privacidade LGPD</strong><small>Seus dados ficam no seu navegador</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><strong>Pagamento Protegido</strong><small>Finalização nas lojas parceiras oficiais</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19a3 3 0 0 1-3 2h-2"/></svg></span><span><strong>Suporte 24/7</strong><small>Ajuda dentro da própria loja</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-5"/></svg></span><span><strong>Vendedor Verificado</strong><small>Selo só para perfil conferido</small></span></div></div>
             </div>
@@ -2781,7 +2800,7 @@
     <!-- ==================== 5. LEFT VERTICAL SLIDE DRAWER ==================== -->
     <div id="virtusMenuOverlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
     <aside id="virtusMenuDrawer" aria-hidden="true"
-        class="fixed top-0 left-0 z-50 h-full w-[300px] max-w-[88vw] bg-obsidian border-r border-emeraldNeon/30 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+        class="fixed top-0 left-0 z-50 h-full w-[340px] max-w-[92vw] bg-obsidian border-r border-emeraldNeon/30 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
         <div class="p-4 border-b border-zinc-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-full border border-emeraldNeon bg-black overflow-hidden flex items-center justify-center shrink-0">
@@ -2790,14 +2809,40 @@
                     <svg class="site-logo-fallback hidden w-4 h-4 text-neonLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18 6 8l6 5 6-5 3 10Z"/></svg>
                 </div>
                 <div>
-                    <h3 class="text-sm font-black text-white">Menu <span class="text-neonLight">Virtus Shop</span></h3>
-                    <p class="text-[10px] text-zinc-400">Ferramentas &amp; Gestão</p>
+                    <h3 class="text-base font-black text-white">Menu Virtus</h3>
                 </div>
             </div>
             <button type="button" data-close="virtusMenu" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">✕</button>
         </div>
 
         <nav class="p-3 space-y-2 overflow-y-auto flex-1 scrollbar-thin">
+        <div class="vm-member-wrap">
+            <div class="vm-member-card">
+                <span class="vm-member-avatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
+                <strong id="menuMemberName">Virtus Shop</strong>
+                <small id="menuMemberId">ID virtus</small>
+                <span id="menuMemberRole" class="vm-member-role"></span>
+            </div>
+            <nav class="vm-items" aria-label="Menu do membro">
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('marketplace')"><span>🛍️ Marketplace</span><i>→</i></button>
+                <button type="button" class="vm-item vm-item-social" onclick="window.menuVirtusAcao('social')"><span>✦ Virtus Social &amp; Reels</span><i>Reels →</i></button>
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('planos')"><span>🏅 Planos &amp; Selos</span><i>→</i></button>
+                <button type="button" class="vm-item" onclick="window.menuVirtusAcao('perfil')"><span>👤 Meu Perfil</span><i>→</i></button>
+                <button type="button" class="vm-item vm-item-ai" onclick="window.menuVirtusAcao('ia')"><span>🤖 Assistente IA</span><i>Chat →</i></button>
+            </nav>
+            <p class="vm-section">REDES SOCIAIS &amp; CONTATO</p>
+            <div class="vm-social-grid">
+                <button type="button" onclick="window.menuVirtusSocial('tiktok','TikTok')">TikTok</button>
+                <button type="button" onclick="window.menuVirtusSocial('instagram','Instagram')">Instagram</button>
+                <button type="button" onclick="window.menuVirtusSocial('youtube','YouTube')">YouTube</button>
+                <button type="button" onclick="window.menuVirtusSocial('facebook','Facebook')">Facebook</button>
+                <button type="button" onclick="window.menuVirtusSocial('twitter','X / Twitter')">X / Twitter</button>
+                <button type="button" onclick="window.menuVirtusSocial('telegram','Telegram')">Telegram</button>
+                <button type="button" onclick="window.menuVirtusSocial('email','E-mail')">E-mail</button>
+                <button type="button" onclick="window.menuVirtusSocial('whatsapp','WhatsApp')">WhatsApp</button>
+            </div>
+        </div>
+
 
             <div class="px-2 pt-1 pb-1">
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-full">
@@ -2844,6 +2889,7 @@
                 <span><strong class="block text-sm text-white">Em Breve Para Clientes</strong><span class="block text-[11px] text-zinc-300">Novidades e atualizações da loja</span></span>
             </button>
         </nav>
+        <div class="vm-footer"><span>VIRTUS SHOP v0.9.0-beta</span><button type="button" onclick="window.menuVirtusAcao('sair')">Sair</button></div>
     </aside>
 
     <!-- DEDICATED OPTION MODAL -->
@@ -3940,6 +3986,49 @@
             }
 
             // ===== DRAWERS & MODALS =====
+
+            // ===== MENU LATERAL DO MEMBRO =====
+            window.syncMenuVirtus = function () {
+                let profiles = [], currentId = '';
+                try { profiles = JSON.parse(localStorage.getItem('virtus_profiles_v1') || '[]'); } catch (e) {}
+                try { currentId = localStorage.getItem('virtus_current_profile') || ''; } catch (e) {}
+                const profile = (Array.isArray(profiles) && profiles.find(p => p.userId === currentId)) || (Array.isArray(profiles) && profiles[0]) || { name: 'Virtus Shop', userId: 'virtus', role: 'owner', photoUrl: '#asset-logo' };
+                const nameEl = $('menuMemberName'), idEl = $('menuMemberId'), roleEl = $('menuMemberRole'), img = $('menuMemberImg'), initial = $('menuMemberInitial');
+                if (!nameEl) return;
+                nameEl.textContent = profile.name || 'Membro Virtus';
+                idEl.textContent = 'ID ' + (profile.userId || '');
+                const roles = { owner: ['Owner', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
+                const role = roles[profile.role] || roles.user;
+                roleEl.textContent = role[0]; roleEl.style.color = role[1];
+                let photo = profile.photoUrl || '';
+                if (photo.indexOf('#asset-') === 0 && window.__VIRTUS_ASSETS) photo = window.__VIRTUS_ASSETS[photo.slice(7)] || '';
+                if (photo) { img.src = photo; img.classList.remove('hidden'); initial.classList.add('hidden'); }
+                else { img.classList.add('hidden'); initial.classList.remove('hidden'); initial.textContent = String(profile.name || 'V').trim().charAt(0).toUpperCase(); }
+            };
+            window.menuVirtusAcao = function (acao) {
+                closeMenu();
+                if (acao === 'marketplace') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                else if (acao === 'social') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    const input = $('storeSearchInput');
+                    if (input) { input.focus(); }
+                    showToast('Virtus Social: busque um membro pelo nome ou ID para ver o perfil e seguir.');
+                }
+                else if (acao === 'planos') { const el = $('selosProtecao'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+                else if (acao === 'perfil') { const btn = $('profileBubbleBtn'); if (btn) btn.click(); }
+                else if (acao === 'ia') { const btn = $('aiChatBtn'); if (btn) btn.click(); }
+                else if (acao === 'sair') {
+                    const welcome = $('welcomeOverlay');
+                    if (welcome) { welcome.classList.remove('hidden'); $('mainStore')?.classList.add('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                }
+            };
+            window.menuVirtusSocial = function (key, label) {
+                const cfg = (typeof socialConfig !== 'undefined' && socialConfig) || {};
+                const url = cfg[key] || (key === 'email' && cfg.email ? 'mailto:' + cfg.email : '');
+                if (url) { window.open(url, '_blank', 'noopener'); return; }
+                showToast(label + ' ainda não configurado na loja. Compartilhando a Virtus Shop.');
+                if (window.compartilharPerfil) window.compartilharPerfil();
+            };
             window.toggleVirtusMenu = function () {
                 const drawer = $('virtusMenuDrawer');
                 const isClosed = drawer.classList.contains('-translate-x-full');
@@ -3948,6 +4037,7 @@
             };
 
             function openMenu() {
+                if (window.syncMenuVirtus) window.syncMenuVirtus();
                 $('virtusMenuOverlay').classList.remove('hidden');
                 $('virtusMenuDrawer').classList.remove('-translate-x-full');
                 $('virtusMenuDrawer').setAttribute('aria-hidden', 'false');
