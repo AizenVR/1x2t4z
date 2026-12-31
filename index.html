@@ -3406,7 +3406,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
                 <!-- TAB 1: PRODUTOS -->
                 <div id="paneAdminProdutos" class="space-y-5">
-                    <form id="productForm" class="va-card p-4 sm:p-5 space-y-4">
+                    <form id="productForm" novalidate class="va-card p-4 sm:p-5 space-y-4">
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h4 id="productFormTitle" class="text-sm sm:text-base font-black text-white">Adicionar Novo Produto</h4>
@@ -3417,12 +3417,21 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <input type="hidden" id="pfId">
                         <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" required placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Categoria<select id="pfCategory" onchange="window.atualizarPreviaProdutoAdmin()"></select></label>
-                                <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" required placeholder="199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Preço original (R$)<input id="pfOldPrice" type="number" step="0.01" min="0" placeholder="Opcional" oninput="window.atualizarPreviaProdutoAdmin()"></label>
-                                <label class="va-field">Link de afiliado *<input id="pfUrl" type="url" required placeholder="https://..."></label>
-                                <label class="va-field sm:col-span-2">URL da imagem<input id="pfImage" type="url" placeholder="https://... (opcional)" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Link de afiliado *<input id="pfUrl" type="url" inputmode="url" placeholder="https://..."></label>
+                                <div class="va-field sm:col-span-2">Foto do produto
+                                    <div class="va-photoBtns">
+                                        <label class="va-photoBtn" for="pfImageFile">🖼️ Escolher foto da galeria</label>
+                                        <label class="va-photoBtn ghost" for="pfImageCamera">📷 Tirar foto</label>
+                                    </div>
+                                    <input id="pfImageFile" type="file" accept="image/*" class="hidden" onchange="window.escolherFotoProduto(this)">
+                                    <input id="pfImageCamera" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.escolherFotoProduto(this)">
+                                    <p id="pfImageStatus" class="va-photoStatus hidden"><span id="pfImageStatusText"></span><button type="button" onclick="window.removerFotoProduto()">Remover foto</button></p>
+                                    <label class="va-field">Ou cole a URL da imagem<input id="pfImage" type="url" inputmode="url" placeholder="https://... (opcional)" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                </div>
                                 <label class="flex items-center gap-2 text-xs font-bold text-zinc-200 px-1 py-2 cursor-pointer">
                                     <input id="pfFlash" type="checkbox" class="accent-emeraldNeon w-4 h-4" onchange="window.atualizarPreviaProdutoAdmin()"> Oferta Relâmpago
                                 </label>
@@ -3439,8 +3448,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             </div>
                         </div>
                         <label class="va-field">Descrição / especificações<textarea id="pfDesc" rows="2" placeholder="Detalhes que aparecem na página do produto" class="w-full px-3 py-2.5 text-[13px] font-semibold normal-case tracking-normal"></textarea></label>
-                        <div class="flex justify-end">
-                            <button type="submit" class="va-btn primary px-6 py-2.5">Salvar produto</button>
+                        <div class="va-formActions">
+                            <button type="button" id="cancelProductBtn" class="va-btn va-cancelBtn" onclick="window.cancelarFormularioProduto()">Cancelar</button>
+                            <button type="submit" id="publishProductBtn" class="va-btn primary va-publishBtn">🚀 Publicar produto</button>
                         </div>
                     </form>
                     <div id="adminProductsList" class="space-y-2"></div>
@@ -5318,7 +5328,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const name = ($('pfName') || {}).value || '';
                 const img = $('adminProductPreviewImg');
                 if (img) {
-                    const src = (($('pfImage') || {}).value || '').trim() || PREVIA_PLACEHOLDER;
+                    const src = window.__pfImageData || (($('pfImage') || {}).value || '').trim() || PREVIA_PLACEHOLDER;
                     if (src !== previaAdminSrc) { previaAdminSrc = src; img.style.opacity = '1'; img.src = src; }
                 }
                 const set = (id, txt) => { const el = $(id); if (el && el.textContent !== txt) el.textContent = txt; };
@@ -5362,6 +5372,55 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 renderAdminStats();
             }
 
+
+            window.__pfImageData = '';
+            function pfFotoStatus(txt) {
+                const box = $('pfImageStatus'), label = $('pfImageStatusText');
+                if (label) label.textContent = txt || '';
+                if (box) box.classList.toggle('hidden', !txt);
+            }
+            window.removerFotoProduto = function () {
+                window.__pfImageData = '';
+                ['pfImageFile', 'pfImageCamera'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+                pfFotoStatus('');
+                window.atualizarPreviaProdutoAdmin();
+            };
+            window.escolherFotoProduto = function (input) {
+                const file = input && input.files && input.files[0];
+                if (!file) return;
+                if (!/^image\//.test(file.type || '')) { showToast('Escolha um arquivo de imagem.'); input.value = ''; return; }
+                pfFotoStatus('Preparando foto…');
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const max = 1080, scale = Math.min(1, max / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+                        canvas.height = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        window.__pfImageData = canvas.toDataURL('image/jpeg', 0.82);
+                        pfFotoStatus('✓ Foto da galeria selecionada');
+                        window.atualizarPreviaProdutoAdmin();
+                    } catch (e) { pfFotoStatus(''); showToast('Não consegui ler essa foto. Tente outra.'); }
+                    URL.revokeObjectURL(url);
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); pfFotoStatus(''); showToast('Não consegui ler essa foto. Tente outra.'); };
+                img.src = url;
+            };
+            window.cancelarFormularioProduto = function () {
+                const form = $('productForm');
+                if (form) form.reset();
+                if ($('pfId')) $('pfId').value = '';
+                window.__pfImageData = '';
+                ['pfImageFile', 'pfImageCamera'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+                pfFotoStatus('');
+                if ($('productFormTitle')) $('productFormTitle').textContent = 'Adicionar Novo Produto';
+                if ($('publishProductBtn')) $('publishProductBtn').textContent = '🚀 Publicar produto';
+                $('cancelEditBtn')?.classList.add('hidden');
+                window.atualizarPreviaProdutoAdmin();
+            };
+
             window.editarProduto = function (id) {
                 if (!IS_ADMIN) return;
                 const p = state.products.find(x => x.id === id);
@@ -5372,10 +5431,13 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('pfPrice').value = p.price;
                 $('pfOldPrice').value = p.oldPrice || '';
                 $('pfUrl').value = p.url;
-                $('pfImage').value = p.image || '';
+                window.__pfImageData = /^data:image\//.test(p.image || '') ? p.image : '';
+                $('pfImage').value = window.__pfImageData ? '' : (p.image || '');
+                pfFotoStatus(window.__pfImageData ? '✓ Foto da galeria selecionada' : '');
                 $('pfDesc').value = p.description || '';
                 $('pfFlash').checked = Boolean(p.flash);
                 $('productFormTitle').textContent = 'Editar Produto';
+                if ($('publishProductBtn')) $('publishProductBtn').textContent = '💾 Salvar alterações';
                 $('cancelEditBtn').classList.remove('hidden');
                 window.atualizarPreviaProdutoAdmin();
                 $('productForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -7049,24 +7111,25 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('brandingBannerUrl')?.addEventListener('input', e => { pendingBranding.bannerUrl = e.target.value.trim() || DEFAULT_BRANDING.bannerUrl; updateBrandingPreview(); });
                 $('importBackupInput')?.addEventListener('change', importarBackupCompleto);
 
-                $('cancelEditBtn')?.addEventListener('click', () => {
-                    $('productForm').reset(); $('pfId').value = '';
-                    $('productFormTitle').textContent = 'Adicionar Novo Produto';
-                    $('cancelEditBtn').classList.add('hidden');
-                    window.atualizarPreviaProdutoAdmin();
-                });
+                $('cancelEditBtn')?.addEventListener('click', () => window.cancelarFormularioProduto());
 
                 $('productForm')?.addEventListener('submit', e => {
                     e.preventDefault();
+                    const nomeProd = $('pfName').value.trim();
+                    const precoProd = parseFloat(String($('pfPrice').value).replace(',', '.')) || 0;
+                    const linkProd = $('pfUrl').value.trim();
+                    if (!nomeProd) { showToast('⚠️ Falta o título do produto.'); $('pfName').focus(); return; }
+                    if (!(precoProd > 0)) { showToast('⚠️ Informe um preço maior que zero.'); $('pfPrice').focus(); return; }
+                    if (!/^https?:\/\//i.test(linkProd)) { showToast('⚠️ Cole o link de afiliado (começando com https://).'); $('pfUrl').focus(); return; }
                     const id = $('pfId').value;
                     const obj = {
                         id: id || 'p' + Date.now(),
                         name: $('pfName').value.trim(),
                         category: $('pfCategory').value,
-                        price: parseFloat($('pfPrice').value) || 0,
+                        price: precoProd,
                         oldPrice: parseFloat($('pfOldPrice').value) || 0,
                         url: $('pfUrl').value.trim(),
-                        image: $('pfImage').value.trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent($('pfName').value.trim().slice(0, 12))}`,
+                        image: window.__pfImageData || $('pfImage').value.trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent($('pfName').value.trim().slice(0, 12))}`,
                         description: $('pfDesc').value.trim(),
                         flash: $('pfFlash').checked,
                         ownerUserId: currentProfileId || 'virtus'
@@ -7080,11 +7143,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     saveState(); renderCategories(); renderProducts(); renderAdminProducts();
                     salvarSnapshotAutomatico(id ? 'Produto editado' : 'Produto salvo');
                     registrarMudanca(id ? `Produto "${obj.name}" editado` : `Novo produto "${obj.name}" salvo`, 'Catálogo');
-                    $('productForm').reset(); $('pfId').value = '';
-                    $('productFormTitle').textContent = 'Adicionar Novo Produto';
-                    $('cancelEditBtn').classList.add('hidden');
-                    window.atualizarPreviaProdutoAdmin();
-                    showToast('Produto salvo com sucesso!');
+                    window.cancelarFormularioProduto();
+                    showToast(id ? '✅ Alterações salvas na vitrine!' : '✅ Produto publicado na vitrine!');
                 });
 
 
@@ -8258,6 +8318,19 @@ if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtu
 .va-prod{content-visibility:auto;contain-intrinsic-size:auto 82px}
 #adminModal .am-userCard{content-visibility:auto;contain-intrinsic-size:auto 190px}
 body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::before,body.admin-open *:not(#adminModal *)::after{animation-play-state:paused!important}
+
+/* ===== Admin produto: foto da galeria + ações fixas ===== */
+.va-photoBtns{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:640px){.va-photoBtns{grid-template-columns:1.6fr 1fr}}
+.va-photoBtn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#67ff86,#10b83c);color:#04140a;font-size:14px;font-weight:900;letter-spacing:0;text-transform:none;cursor:pointer;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.va-photoBtn.ghost{background:rgba(103,255,134,.1);color:#67ff86;border:1px solid rgba(103,255,134,.45)}
+.va-photoBtn:active{opacity:.85}
+.va-photoStatus{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:#67ff86;letter-spacing:0;text-transform:none}
+.va-photoStatus button{color:#ff9aa4;font-weight:900;background:none;border:0;cursor:pointer;padding:6px 2px}
+.va-formActions{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:12px 0 4px;background:linear-gradient(180deg,transparent,#070b08 38%)}
+.va-cancelBtn{flex:0 0 34%;min-height:54px;font-size:14px}
+.va-publishBtn{flex:1;min-height:54px;font-size:15px}
+@media(min-width:640px){.va-formActions{justify-content:flex-end}.va-cancelBtn{flex:0 0 auto;padding:12px 26px}.va-publishBtn{flex:0 0 auto}}
 </style>
 </body>
 </html>
