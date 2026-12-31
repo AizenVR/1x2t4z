@@ -187,7 +187,7 @@
             #toast{bottom:96px!important}
         }
         /* perfil publico local */
-        .profile-cover{height:150px;background-image:linear-gradient(rgba(5,8,6,.12),rgba(5,8,6,.52)),var(--asset-banner-fundo);background-size:cover;background-position:center}
+        .profile-cover{height:150px;background:linear-gradient(120deg,#08140d,#0b1710)}
         .profile-avatar-ring{border:2px solid #67ff86;box-shadow:0 0 0 4px rgba(103,255,134,.14),0 14px 34px rgba(0,0,0,.4)}
     
         /* ===== LAYOUT PERFIL: ProfileScreen.module.css (prefixo ps-) ===== */
@@ -2435,10 +2435,7 @@
 
 <style id="virtus-fundo-banner">
 /* Fundo tech com coroa no site inteiro e no perfil; banner de ofertas na tela inicial */
-body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--asset-banner-fundo);background-size:cover;background-position:center;background-attachment:fixed}
-.ps-cover,.ps-previewCover{background-image:linear-gradient(rgba(5,8,6,.10),rgba(5,8,6,.48)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
 .welcome-hero{background-image:linear-gradient(90deg,rgba(7,6,5,.84),rgba(7,6,5,.34) 58%,rgba(7,6,5,.52)),var(--asset-banner)!important;background-size:cover!important;background-position:center!important}
-#heroBannerCaption{display:none!important}
 .welcome-hero__top{justify-content:center!important;padding-top:36px!important;padding-bottom:0!important}
 .welcome-hero__top p{display:none!important}
 .welcome-brand img{width:182px!important;height:182px!important;object-fit:cover!important;border-radius:50%;box-shadow:0 0 42px rgba(103,255,134,.35)}
@@ -2454,6 +2451,9 @@ body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--ass
 .pay-discover{color:#111}.pay-discover b{color:#f48120}
 .pay-boleto{color:#333}
 .mc-circles{display:inline-flex}.mc-circles i{width:18px;height:18px;border-radius:50%;display:block}.mc-circles i:first-child{background:#eb001b}.mc-circles i:last-child{background:#f79e1b;margin-left:-8px;mix-blend-mode:multiply}
+.welcome-hero__top{flex-direction:column!important;align-items:center!important;justify-content:center!important;padding-top:26px!important}
+.welcome-offer-banner{width:min(920px,92vw);aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid rgba(103,255,134,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 42px rgba(103,255,134,.18)}
+.welcome-hero{background-image:linear-gradient(90deg,rgba(7,6,5,.92),rgba(7,6,5,.72) 58%,rgba(7,6,5,.88)),var(--asset-banner)!important}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2480,7 +2480,7 @@ body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--ass
         <div class="welcome-hero__noise"></div>
         <div class="welcome-hero__grid"></div>
         <div class="welcome-hero__top">
-            <span class="welcome-brand"><img class="site-logo-img welcome-logo-img" src="#asset-logo" alt="Virtus Shop" onerror="this.classList.add('hidden')"></span>
+            <img class="welcome-offer-banner" src="#asset-banner" alt="Virtus Shop - Aproveite as ofertas">
             <p>MARKETPLACE BRASILEIRO · ACHADOS E TENDÊNCIAS</p>
         </div>
         <div class="welcome-hero__body">
@@ -2602,13 +2602,13 @@ body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--ass
         <!-- ==================== 3. HERO BANNER ==================== -->
         <section id="heroBannerSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
             <div class="relative rounded-2xl overflow-hidden border border-emerald-500/20 bg-card shadow-[0_12px_45px_-12px_rgba(53,255,91,0.22)]">
-                <a href="#catalogSection" class="block relative w-full aspect-[16/9] bg-gradient-to-br from-[#050d08] via-[#0a1d13] to-[#040a06]">
+                <a href="#catalogSection" class="block relative w-full aspect-[21/9] max-h-96 bg-gradient-to-br from-[#050d08] via-[#0a1d13] to-[#040a06]">
                     <img id="heroBannerImg" loading="eager" decoding="async"
                         src="#asset-banner"
                         onerror="this.src='https://placehold.co/1400x600/050706/67ff86?text=VIRTUS+SHOP+%E2%80%A2+Achados+e+Tend%C3%AAncias'"
                         alt="Virtus Shop - Sua Loja de Achados e Tendências"
                         class="w-full h-full object-cover object-center transition-opacity duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent hidden"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent"></div>
                     <div id="heroBannerCaption" class="absolute left-5 sm:left-8 bottom-5 sm:bottom-8 max-w-lg text-white transition-opacity duration-300">
                         <span id="heroBannerCategory" class="block text-[10px] font-bold uppercase tracking-[.18em] text-neonLight mb-2">MODA & ESTILO</span>
                         <strong id="heroBannerTitle" class="block text-xl sm:text-3xl font-black leading-tight">Achados que combinam com você</strong>
