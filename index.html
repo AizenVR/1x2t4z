@@ -7013,7 +7013,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     logoClicks++;
                     clearTimeout(logoTimer);
                     if (logoClicks >= 3) { logoClicks = 0; openAdmin(); }
-                    else logoTimer = setTimeout(() => { logoClicks = 0; }, 600);
+                    else logoTimer = setTimeout(() => { logoClicks = 0; }, 1600);
                 });
 
                 $('storeSearchInput').addEventListener('input', e => {
