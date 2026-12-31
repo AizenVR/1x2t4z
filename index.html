@@ -3419,7 +3419,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Categoria<select id="pfCategory" onchange="window.atualizarPreviaProdutoAdmin()"></select></label>
-                                <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Ex.: 199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Preço original (R$)<input id="pfOldPrice" type="number" step="0.01" min="0" placeholder="Opcional" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Link de afiliado *<input id="pfUrl" type="url" inputmode="url" placeholder="https://..."></label>
                                 <div class="va-field sm:col-span-2">Foto do produto
@@ -3448,10 +3448,6 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             </div>
                         </div>
                         <label class="va-field">Descrição / especificações<textarea id="pfDesc" rows="2" placeholder="Detalhes que aparecem na página do produto" class="w-full px-3 py-2.5 text-[13px] font-semibold normal-case tracking-normal"></textarea></label>
-                        <div class="va-formActions">
-                            <button type="button" id="cancelProductBtn" class="va-btn va-cancelBtn" onclick="window.cancelarFormularioProduto()">Cancelar</button>
-                            <button type="submit" id="publishProductBtn" class="va-btn primary va-publishBtn">🚀 Publicar produto</button>
-                        </div>
                     </form>
                     <div id="adminProductsList" class="space-y-2"></div>
                 </div>
@@ -3582,6 +3578,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="va-formActions" id="adminProductActions">
+                <button type="button" id="cancelProductBtn" class="va-btn va-cancelBtn" onclick="window.cancelarFormularioProduto()">Cancelar</button>
+                <button type="submit" form="productForm" id="publishProductBtn" class="va-btn primary va-publishBtn">🚀 Publicar produto</button>
             </div>
         </div>
     </div>
@@ -5290,6 +5290,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
                     }
                 });
+                const acoesProduto = $('adminProductActions');
+                if (acoesProduto) acoesProduto.classList.toggle('hidden', tab !== 'produtos');
                 // Só renderiza o que mudou; abas não abertas ficam para quando forem abertas.
                 if (adminResumoPendente) renderAdminStats();
                 if (tab === 'produtos' && adminPendente.produtos) { renderAdminProducts(); renderPreviaProdutoAdmin(); }
@@ -5412,6 +5414,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const form = $('productForm');
                 if (form) form.reset();
                 if ($('pfId')) $('pfId').value = '';
+                ['pfName', 'pfPrice', 'pfOldPrice', 'pfUrl', 'pfImage', 'pfDesc'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+                if ($('pfFlash')) $('pfFlash').checked = false;
                 window.__pfImageData = '';
                 ['pfImageFile', 'pfImageCamera'].forEach(id => { const el = $(id); if (el) el.value = ''; });
                 pfFotoStatus('');
@@ -8327,7 +8331,7 @@ body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::befor
 .va-photoBtn:active{opacity:.85}
 .va-photoStatus{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:#67ff86;letter-spacing:0;text-transform:none}
 .va-photoStatus button{color:#ff9aa4;font-weight:900;background:none;border:0;cursor:pointer;padding:6px 2px}
-.va-formActions{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;padding:12px 0 4px;background:linear-gradient(180deg,transparent,#070b08 38%)}
+.va-formActions{position:relative;z-index:20;flex:0 0 auto;display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:#070b08;border-top:1px solid rgba(142,255,161,.18);border-radius:0 0 26px 26px}.va-formActions.hidden{display:none}.va-body{padding-bottom:24px;min-height:0}
 .va-cancelBtn{flex:0 0 34%;min-height:54px;font-size:14px}
 .va-publishBtn{flex:1;min-height:54px;font-size:15px}
 @media(min-width:640px){.va-formActions{justify-content:flex-end}.va-cancelBtn{flex:0 0 auto;padding:12px 26px}.va-publishBtn{flex:0 0 auto}}
