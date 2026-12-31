@@ -2496,6 +2496,11 @@
 .pay-picpay{background:#11c76f;color:#fff}
 .ps-cover,.ps-previewCover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
 .profile-cover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
+.ps-avatar{border-color:rgba(103,255,134,.55)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
+.ps-badge{box-shadow:none!important}
+.ps-roleChip{box-shadow:none!important}
+.ps-coverGlow{display:none!important}
+.admin-logo svg{filter:none!important}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2581,7 +2586,7 @@
                         </svg>
                     </button>
                     <div class="relative flex items-center gap-2.5 shrink-0">
-                        <button type="button" id="brandLogoBtn" aria-label="Área admin" title="Área admin" class="relative w-11 h-11 rounded-full border-2 border-emeraldNeon/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer"><span class="admin-logo" aria-label="Área admin" title="Área admin"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" fill="#67ff86" stroke="#67ff86" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 21h12" stroke="#67ff86" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+                        <button type="button" id="brandLogoBtn" aria-label="Área admin" title="Área admin" class="relative w-11 h-11 rounded-full border-2 border-emeraldNeon/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer"><span class="admin-logo" aria-label="Área admin" title="Área admin"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="4.5" stroke="#67ff86" stroke-width="2"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5" stroke="#67ff86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 
                         <button type="button" data-quick-edit="true" onclick="window.abrirSeletorRapido('logo')" title="Trocar foto de perfil do site"
                             class="quick-edit-btn hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-elevated hover:bg-emeraldNeon text-neonLight hover:text-obsidian border border-emeraldNeon/60 flex items-center justify-center text-[10px] shadow cursor-pointer transition">
@@ -5399,9 +5404,9 @@
                     const products = profileProducts(profile.userId);
                     const photo = profile.photoUrl ? resolveAsset(profile.photoUrl) : '';
                     const avatar = photo
-                        ? '<img src="' + esc(photo) + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid ' + meta.tone + ';background:#0a140d;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
-                            + '<span style="display:none;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid ' + meta.tone + ';background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>'
-                        : '<span style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid ' + meta.tone + ';background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>';
+                        ? '<img src="' + esc(photo) + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #67ff86;background:#0a140d;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
+                            + '<span style="display:none;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #67ff86;background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>'
+                        : '<span style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #67ff86;background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>';
                     const grid = products.length
                         ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px">' + products.map(p =>
                             '<article style="border:1px solid #1e2c22;border-radius:20px;background:rgba(11,18,14,.94);overflow:hidden">'
