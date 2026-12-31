@@ -3352,7 +3352,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
 
     <!-- ==================== 8. ADMIN PANEL MODAL ==================== -->
-    <div id="adminModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="adminModal" class="hidden fixed inset-0 z-[70] bg-black/90 flex items-center justify-center p-3 sm:p-6">
         <div class="va-panel w-full max-w-5xl max-h-[94vh] rounded-[26px] flex flex-col overflow-hidden">
             <div class="va-head px-5 py-4 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -3428,7 +3428,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 </label>
                             </div>
                             <div class="va-preview self-start" aria-label="Prévia do produto"><p class="va-previewLabel">Prévia na vitrine</p><span id="adminProductPreviewOff" class="va-off hidden"></span>
-                                <img id="adminProductPreviewImg" alt="Prévia do produto" onerror="this.style.opacity=.25">
+                                <img id="adminProductPreviewImg" alt="Prévia do produto" decoding="async" onerror="this.style.opacity=.25">
                                 <div class="p-3 space-y-1">
                                     <span id="adminProductPreviewCat" class="va-chip">Categoria</span>
                                     <span id="adminProductPreviewFlash" class="va-chip flash hidden">⚡ Relâmpago</span>
@@ -3459,7 +3459,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 </div>
 
                 <!-- TAB 3: LOJA & BACKUP -->
-                <div id="paneAdminLoja" class="hidden space-y-5"><div class="va-storePreview" aria-label="Prévia da loja"><img id="adminStorePreviewBanner" alt="Prévia do banner da loja"><div class="va-storePreviewBar"><img id="adminStorePreviewLogo" alt="Prévia da logo da loja"><div><strong>Virtus Shop</strong><small>Prévia de como a loja fica</small></div></div></div>
+                <div id="paneAdminLoja" class="hidden space-y-5"><div class="va-storePreview" aria-label="Prévia da loja"><img loading="lazy" decoding="async" id="adminStorePreviewBanner" alt="Prévia do banner da loja"><div class="va-storePreviewBar"><img loading="lazy" decoding="async" id="adminStorePreviewLogo" alt="Prévia da logo da loja"><div><strong>Virtus Shop</strong><small>Prévia de como a loja fica</small></div></div></div>
                     <div class="bg-card border border-emeraldNeon/40 rounded-2xl p-4 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -3475,7 +3475,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <p class="text-xs font-bold text-neonLight">Foto de Perfil / Logo</p>
                                 <div class="flex items-center gap-3">
                                     <div class="w-16 h-16 rounded-full border-2 border-emeraldNeon bg-black overflow-hidden flex items-center justify-center shrink-0">
-                                        <img id="brandingLogoPreview" class="w-full h-full object-cover" src="#asset-logo" alt="Prévia Logo"
+                                        <img loading="lazy" decoding="async" id="brandingLogoPreview" class="w-full h-full object-cover" src="#asset-logo" alt="Prévia Logo"
                                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                                         <svg id="brandingLogoFallback" class="hidden w-7 h-7 text-neonLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18 6 8l6 5 6-5 3 10Z"/></svg>
                                     </div>
@@ -3494,7 +3494,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <p class="text-xs font-bold text-neonLight">Foto da Tela Inicial</p>
                                 <div class="flex items-center gap-3">
                                     <div class="w-16 h-16 rounded-full border-2 border-emeraldNeon bg-black overflow-hidden flex items-center justify-center shrink-0">
-                                        <img id="brandingWelcomePreview" class="w-full h-full object-cover" src="#asset-logo" alt="Prévia Tela Inicial"
+                                        <img loading="lazy" decoding="async" id="brandingWelcomePreview" class="w-full h-full object-cover" src="#asset-logo" alt="Prévia Tela Inicial"
                                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                                         <svg id="brandingWelcomeFallback" class="hidden w-7 h-7 text-neonLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18 6 8l6 5 6-5 3 10Z"/></svg>
                                     </div>
@@ -3512,7 +3512,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <div class="bg-obsidian border border-zinc-800 rounded-xl p-3.5 space-y-3">
                                 <p class="text-xs font-bold text-neonLight">Banner Principal</p>
                                 <div class="w-full h-24 rounded-xl border border-emeraldNeon/30 bg-black overflow-hidden">
-                                    <img id="brandingBannerPreview" src="#asset-banner" alt="Prévia Banner" class="w-full h-full object-cover object-center"
+                                    <img loading="lazy" decoding="async" id="brandingBannerPreview" src="#asset-banner" alt="Prévia Banner" class="w-full h-full object-cover object-center"
                                         onerror="this.src='https://placehold.co/600x260/050706/67ff86?text=Virtus+Shop'">
                                 </div>
                                 <div class="flex flex-col sm:flex-row gap-2">
@@ -3717,8 +3717,6 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             let changeLog = [];
             let chatHistory = [];
             let liveSyncTimer = null;
-            let logoClicks = 0;
-            let logoTimer = null;
 
             const $ = id => document.getElementById(id);
             const IS_ADMIN = window.__VIRTUS_ADMIN__ === true;
@@ -4696,6 +4694,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 closeMenu();
                 closeCart();
                 ['virtusOptionModal', 'productModal', 'adminModal', 'aiChatModal', 'planSubscribeModal'].forEach(id => $(id)?.classList.add('hidden'));
+                document.body.classList.remove('admin-open');
             }
 
             window.copiarTexto = function (id) {
@@ -5250,9 +5249,28 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('+1 venda registrada!');
             };
 
-            // ===== ADMIN =====
+            // ===== ADMIN (otimizado: 1 toque, render preguiçoso por aba) =====
+            let adminAbaAtual = 'produtos';
+            const adminPendente = { produtos: true, metricas: true, membros: true, loja: true };
+            let adminResumoPendente = true;
+            function adminAberto() { const m = $('adminModal'); return !!m && !m.classList.contains('hidden'); }
+            window.abrirPainelAdmin = function (tab) {
+                if (!IS_ADMIN) return;
+                const modal = $('adminModal');
+                if (!modal) return;
+                // Mostra na hora (resposta imediata ao toque); o render pesado vai no próximo frame.
+                document.body.classList.add('admin-open');
+                modal.classList.remove('hidden');
+                const alvo = ['produtos', 'metricas', 'membros', 'loja'].includes(tab) ? tab : adminAbaAtual;
+                requestAnimationFrame(() => window.mudarAbaAdmin(alvo));
+            };
+            window.fecharPainelAdmin = function () {
+                $('adminModal')?.classList.add('hidden');
+                document.body.classList.remove('admin-open');
+            };
             window.mudarAbaAdmin = function (tab) {
                 if (!IS_ADMIN) return;
+                adminAbaAtual = tab;
                 ['produtos', 'metricas', 'membros', 'loja'].forEach(t => {
                     const pane = $('paneAdmin' + t[0].toUpperCase() + t.slice(1));
                     const btn = $('tabAdmin' + t[0].toUpperCase() + t.slice(1));
@@ -5262,14 +5280,18 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
                     }
                 });
-                renderAdminStats();
-                if (tab === 'metricas') renderAdminMetrics();
-                if (tab === 'membros') renderAdminMembers(true);
-                if (tab === 'loja') { syncBrandingInputs(); atualizarStatusBackupUI(); }
+                // Só renderiza o que mudou; abas não abertas ficam para quando forem abertas.
+                if (adminResumoPendente) renderAdminStats();
+                if (tab === 'produtos' && adminPendente.produtos) { renderAdminProducts(); renderPreviaProdutoAdmin(); }
+                if (tab === 'metricas' && adminPendente.metricas) renderAdminMetrics();
+                if (tab === 'membros' && adminPendente.membros) renderAdminMembers(false);
+                if (tab === 'loja' && adminPendente.loja && adminAberto()) { syncBrandingInputs(); atualizarStatusBackupUI(); adminPendente.loja = false; }
             };
 
 
+            let adminResumoHtmlCache = '';
             function renderAdminStats() {
+                if (!adminAberto()) { adminResumoPendente = true; return; }
                 const grid = $('adminStatsGrid');
                 if (!grid) return;
                 let members = [], paid = 0;
@@ -5281,17 +5303,25 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const sales = Object.values(state.sales || {}).reduce((s, n) => s + (Number(n) || 0), 0);
                 const flash = state.products.filter(p => p.flash).length;
                 const item = (n, label) => '<div class="va-stat"><b>' + n + '</b><span>' + label + '</span></div>';
-                grid.innerHTML = item(state.products.length, 'Produtos') + item(members.length, 'Membros') + item(clicks, 'Cliques') + item(paid, 'Planos pagos');
+                const html = item(state.products.length, 'Produtos') + item(members.length, 'Membros') + item(clicks, 'Cliques') + item(paid, 'Planos pagos');
+                if (html !== adminResumoHtmlCache) { grid.innerHTML = html; adminResumoHtmlCache = html; }
+                adminResumoPendente = false;
             }
+            const PREVIA_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#090d0a"/><text x="50%" y="52%" fill="#67ff86" font-family="Arial" font-size="34" font-weight="bold" text-anchor="middle">Virtus Shop</text></svg>');
+            let previaAdminTimer = null;
+            let previaAdminSrc = '';
             window.atualizarPreviaProdutoAdmin = function () {
+                clearTimeout(previaAdminTimer);
+                previaAdminTimer = setTimeout(renderPreviaProdutoAdmin, 70);
+            };
+            function renderPreviaProdutoAdmin() {
                 const name = ($('pfName') || {}).value || '';
                 const img = $('adminProductPreviewImg');
                 if (img) {
-                    const src = (($('pfImage') || {}).value || '').trim();
-                    img.style.opacity = '1';
-                    img.src = src || 'https://placehold.co/600x400/090d0a/67ff86?text=' + encodeURIComponent((name.trim().slice(0, 14) || 'Virtus Shop'));
+                    const src = (($('pfImage') || {}).value || '').trim() || PREVIA_PLACEHOLDER;
+                    if (src !== previaAdminSrc) { previaAdminSrc = src; img.style.opacity = '1'; img.src = src; }
                 }
-                const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
+                const set = (id, txt) => { const el = $(id); if (el && el.textContent !== txt) el.textContent = txt; };
                 set('adminProductPreviewName', name.trim() || 'Nome do produto');
                 set('adminProductPreviewCat', ($('pfCategory') || {}).value || 'Categoria');
                 const price = parseFloat(($('pfPrice') || {}).value) || 0;
@@ -5300,20 +5330,22 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 set('adminProductPreviewOld', old > price && price > 0 ? fmtBRL(old) : '');
                 $('adminProductPreviewFlash')?.classList.toggle('hidden', !($('pfFlash') || {}).checked);
                 const off = $('adminProductPreviewOff');
-                if (off) { const pct = old > price && price > 0 ? Math.round((1 - price / old) * 100) : 0; off.textContent = pct ? pct + '% OFF' : ''; off.classList.toggle('hidden', !pct); }
-            };
+                if (off) { const pct = old > price && price > 0 ? Math.round((1 - price / old) * 100) : 0; const txt = pct ? pct + '% OFF' : ''; if (off.textContent !== txt) off.textContent = txt; off.classList.toggle('hidden', !pct); }
+            }
 
+            let adminProdutosHtmlCache = null;
             function renderAdminProducts() {
                 if (!IS_ADMIN) return;
+                if (!adminAberto() || adminAbaAtual !== 'produtos') { adminPendente.produtos = true; adminPendente.metricas = true; adminResumoPendente = true; return; }
                 const catSel = $('pfCategory');
                 if (catSel && !catSel.options.length) {
                     catSel.innerHTML = CATEGORIES.filter(c => c !== 'Todos').map(c => `<option value="${c}">${c}</option>`).join('');
                 }
                 const list = $('adminProductsList');
                 if (!list) return;
-                list.innerHTML = state.products.length ? state.products.map(p => `
+                const html = state.products.length ? state.products.map(p => `
                     <div class="va-prod">
-                        <img src="${esc(resolveAsset(p.image || ''))}" alt="" loading="lazy" onerror="this.style.opacity=.25">
+                        <img src="${esc(resolveAsset(p.image || ''))}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=.25">
                         <div class="min-w-0 flex-1">
                             <p class="text-[13px] font-black text-white truncate">${esc(p.name)}</p>
                             <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${state.clicks[p.id] || 0} cliques · ${state.sales[p.id] || 0} vendas</span></p>
@@ -5324,6 +5356,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <button type="button" onclick="window.excluirProduto('${p.id}')" class="va-btn danger">Excluir</button>
                         </div>
                     </div>`).join('') : `<div class="va-card p-6 text-center"><p class="text-2xl">🛍️</p><p class="text-sm font-black text-white mt-1">Nenhum produto cadastrado ainda</p><p class="text-xs text-zinc-400 mt-1">Use o formulário acima para colocar o primeiro na vitrine.</p></div>`;
+                if (html !== adminProdutosHtmlCache) { list.innerHTML = html; adminProdutosHtmlCache = html; }
+                adminPendente.produtos = false;
+                adminPendente.metricas = true;
                 renderAdminStats();
             }
 
@@ -5356,16 +5391,21 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('Produto excluído.');
             };
 
+            let adminMetricasHtmlCache = null;
             function renderAdminMetrics() {
                 if (!IS_ADMIN) return;
+                if (!adminAberto() || adminAbaAtual !== 'metricas') { adminPendente.metricas = true; return; }
+                adminPendente.metricas = false;
                 const totalClicks = Object.values(state.clicks).reduce((s, n) => s + n, 0);
                 const lbl = $('adminTotalClicksLabel');
                 if (lbl) lbl.innerHTML = `Total de cliques registrados: <strong class="text-neonLight">${totalClicks}</strong>`;
-                $('adminMetricsTable').innerHTML = `
+                const html = `
                     <table class="w-full text-left text-xs">
                         <thead class="border-b border-zinc-800 text-zinc-400"><tr><th class="p-3">Produto</th><th class="p-3">Categoria</th><th class="p-3">Cliques</th><th class="p-3">Vendas</th></tr></thead>
                         <tbody>${state.products.length ? state.products.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-zinc-400">${esc(p.category)}</td><td class="p-3 text-neonLight font-bold">${state.clicks[p.id] || 0}<span class="va-bar"><i style="width:${totalClicks ? Math.round(((state.clicks[p.id] || 0) / totalClicks) * 100) : 0}%"></i></span></td><td class="p-3">${state.sales[p.id] || 0}</td></tr>`).join('') : `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Sem métricas registradas ainda.</td></tr>`}</tbody>
                     </table>`;
+                const tabela = $('adminMetricsTable');
+                if (tabela && html !== adminMetricasHtmlCache) { tabela.innerHTML = html; adminMetricasHtmlCache = html; }
             }
 
             window.resetarCliques = function () {
@@ -5440,47 +5480,35 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 e.target.value = '';
             }
 
-            window.abrirAdminProdutos = function () {
-                if (!IS_ADMIN) return;
-                renderAdminProducts();
-                syncBrandingInputs();
-                atualizarStatusBackupUI();
-                $('adminModal').classList.remove('hidden');
-                window.mudarAbaAdmin('produtos');
-            };
-
-            window.abrirBrandingAdmin = function () {
-                if (!IS_ADMIN) return;
-                renderAdminProducts();
-                syncBrandingInputs();
-                atualizarStatusBackupUI();
-                $('adminModal').classList.remove('hidden');
-                window.mudarAbaAdmin('loja');
-            };
+            window.abrirAdminProdutos = function () { window.abrirPainelAdmin('produtos'); };
+            window.abrirBrandingAdmin = function () { window.abrirPainelAdmin('loja'); };
 
             // ===== BRANDING =====
             function syncBrandingInputs() {
                 if (!IS_ADMIN) return;
+                if (!adminAberto()) { adminPendente.loja = true; return; }
                 pendingBranding = { ...branding };
                 const lUrl = $('brandingLogoUrl'), wUrl = $('brandingWelcomeUrl'), bUrl = $('brandingBannerUrl');
                 if (lUrl) lUrl.value = (branding.profileUrl && !branding.profileUrl.startsWith('data:') && branding.profileUrl !== DEFAULT_BRANDING.profileUrl) ? branding.profileUrl : '';
                 if (wUrl) wUrl.value = (branding.welcomeUrl && !branding.welcomeUrl.startsWith('data:') && branding.welcomeUrl !== DEFAULT_BRANDING.welcomeUrl) ? branding.welcomeUrl : '';
                 if (bUrl) bUrl.value = (branding.bannerUrl && !branding.bannerUrl.startsWith('data:') && branding.bannerUrl !== DEFAULT_BRANDING.bannerUrl) ? branding.bannerUrl : '';
-                updateBrandingPreview();
+                updateBrandingPreview(true);
             }
 
-            function updateBrandingPreview() {
+            let brandingPreviewTimer = null;
+            function updateBrandingPreview(imediato) {
+                if (!imediato) { clearTimeout(brandingPreviewTimer); brandingPreviewTimer = setTimeout(() => updateBrandingPreview(true), 120); return; }
                 if (!IS_ADMIN) return;
+                const setSrc = (el, src) => { if (el && el.getAttribute('src') !== src) el.src = src; };
                 const lImg = $('brandingLogoPreview'), lFb = $('brandingLogoFallback');
-                if (lImg) { lImg.src = resolveAsset(pendingBranding.profileUrl || DEFAULT_BRANDING.profileUrl); lImg.classList.remove('hidden'); }
+                if (lImg) { setSrc(lImg, resolveAsset(pendingBranding.profileUrl || DEFAULT_BRANDING.profileUrl)); lImg.classList.remove('hidden'); }
                 if (lFb) lFb.classList.add('hidden');
                 const wImg = $('brandingWelcomePreview'), wFb = $('brandingWelcomeFallback');
-                if (wImg) { wImg.src = resolveAsset(pendingBranding.welcomeUrl || pendingBranding.profileUrl || DEFAULT_BRANDING.welcomeUrl); wImg.classList.remove('hidden'); }
+                if (wImg) { setSrc(wImg, resolveAsset(pendingBranding.welcomeUrl || pendingBranding.profileUrl || DEFAULT_BRANDING.welcomeUrl)); wImg.classList.remove('hidden'); }
                 if (wFb) wFb.classList.add('hidden');
-                const bImg = $('brandingBannerPreview');
-                if (bImg) bImg.src = resolveAsset(pendingBranding.bannerUrl || DEFAULT_BRANDING.bannerUrl);
-                const spB = $('adminStorePreviewBanner'); if (spB) spB.src = resolveAsset(pendingBranding.bannerUrl || DEFAULT_BRANDING.bannerUrl);
-                const spL = $('adminStorePreviewLogo'); if (spL) spL.src = resolveAsset(pendingBranding.profileUrl || DEFAULT_BRANDING.profileUrl);
+                setSrc($('brandingBannerPreview'), resolveAsset(pendingBranding.bannerUrl || DEFAULT_BRANDING.bannerUrl));
+                setSrc($('adminStorePreviewBanner'), resolveAsset(pendingBranding.bannerUrl || DEFAULT_BRANDING.bannerUrl));
+                setSrc($('adminStorePreviewLogo'), resolveAsset(pendingBranding.profileUrl || DEFAULT_BRANDING.profileUrl));
             }
 
             function handleBrandingFile(e, type) {
@@ -6085,10 +6113,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.fecharSistemaPerfil = function () { $('profileModal')?.classList.add('hidden'); };
             window.abrirAdminDoPerfil = function () {
                 window.fecharSistemaPerfil();
-                renderAdminProducts();
-                renderAdminMembers();
-                renderAdminStats();
-                $('adminModal')?.classList.remove('hidden');
+                window.abrirPainelAdmin();
             };
             window.sairContaPerfil = function () { renderProfileWithSkeleton(renderCreateProfile); };
 
@@ -6830,15 +6855,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             };
 
             // ===== ADMIN: MEMBROS — layout idêntico ao AdminScreen =====
-            function adminMembersSkeletonHtml() {
-                return '<div class="am-userList" aria-label="Carregando contas da Virtus Shop" aria-busy="true">'
-                    + ('<div class="am-skeletonCard"><span class="am-skeleton am-skeletonAvatar"></span>'
-                        + '<div class="am-skeletonLines"><span class="am-skeleton am-skeletonName"></span>'
-                        + '<span class="am-skeleton am-skeletonEmail"></span><span class="am-skeleton am-skeletonMeta"></span></div>'
-                        + '<span class="am-skeleton am-skeletonAction"></span></div>').repeat(4)
-                    + '</div>';
-            }
+            let adminMembrosHtmlCache = null;
             function renderAdminMembers(showSkeleton) {
+                if (!adminAberto() || adminAbaAtual !== 'membros') { adminPendente.membros = true; adminResumoPendente = true; return; }
+                adminPendente.membros = false;
                 const list = $('adminMembersList');
                 if (!list) return;
                 const identity = $('adminMembersIdentity');
@@ -6849,22 +6869,16 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div class="am-identityMeta"><span><b>ID</b> ' + esc(displayId(me)) + '</span>'
                         + '<span><b>Acesso</b> Conta local vinculada</span></div>';
                 }
-                if (showSkeleton) {
-                    const countEl = $('adminMembersCount');
-                    if (countEl) countEl.textContent = 'Carregando usuários...';
-                    list.innerHTML = adminMembersSkeletonHtml();
-                    window.setTimeout(() => renderAdminMembers(false), 420);
-                    return;
-                }
                 const q = String(($('adminMemberSearch') || {}).value || '').trim().toLowerCase();
                 const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, displayId(p), p.role, roleMeta(p.role).label, profilePlan(p) ? profilePlan(p).name : ''].join(' ').toLowerCase().includes(q));
                 const count = $('adminMembersCount');
                 if (count) count.textContent = filtered.length + ' usuário(s)';
                 if (!filtered.length) {
-                    list.innerHTML = '<div class="am-emptyCard"><p>Nenhum usuário encontrado.</p></div>';
+                    const vazio = '<div class="am-emptyCard"><p>Nenhum usuário encontrado.</p></div>';
+                    if (vazio !== adminMembrosHtmlCache) { list.innerHTML = vazio; adminMembrosHtmlCache = vazio; }
                     return;
                 }
-                list.innerHTML = '<div class="am-userList">' + filtered.map(p => {
+                const html = '<div class="am-userList">' + filtered.map(p => {
                     const meta = roleMeta(p.role);
                     const isProtectedAdmin = p.role === 'admin';
                     const photo = p.photoUrl ? resolveAsset(p.photoUrl) : '';
@@ -6888,7 +6902,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             + '</div>';
                     return '<article class="am-userCard' + (isProtectedAdmin ? ' am-userCardAdmin' : '') + '">'
                         + '<div class="am-userMain"><span class="am-avatar" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
-                        + (photo ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
+                        + (photo ? '<img loading="lazy" decoding="async" src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
                         + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
                         + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
                         + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12) + esc(meta.label) + '</span>'
@@ -6898,8 +6912,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '</div></div>'
                         + '<div class="am-userAction">' + action + '</div></article>';
                 }).join('') + '</div>';
+                if (html !== adminMembrosHtmlCache) { list.innerHTML = html; adminMembrosHtmlCache = html; }
+                renderAdminStats();
             }
-            window.atualizarMembrosAdmin = function () { renderAdminMembers(true); };
+            window.atualizarMembrosAdmin = function () { adminMembrosHtmlCache = null; renderAdminMembers(false); };
             window.alterarCargoMembro = function (userId, role) {
                 const profile = profileById(userId);
                 if (!profile || profile.userId === 'virtus' || !['user', 'verificado', 'influencer'].includes(role)) return;
@@ -6972,7 +6988,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 renderWelcomeTrends();
                 syncProfileBubble();
                 renderAdminMembers();
-                $('adminMemberSearch')?.addEventListener('input', () => renderAdminMembers(false));
+                let adminBuscaTimer = null;
+                $('adminMemberSearch')?.addEventListener('input', () => { clearTimeout(adminBuscaTimer); adminBuscaTimer = setTimeout(() => renderAdminMembers(false), 120); });
                 if (window.location.hash.indexOf('#membro/') === 0) {
                     $('welcomeOverlay')?.classList.add('hidden');
                     $('mainStore')?.classList.remove('hidden');
@@ -7005,15 +7022,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('cartOverlay').addEventListener('click', closeCart);
                 $('cartClearBtn').addEventListener('click', () => { state.cart = []; saveState(); renderCart(); });
 
-                const openAdmin = () => { if (!IS_ADMIN) return; renderAdminProducts(); renderAdminStats(); window.atualizarPreviaProdutoAdmin(); syncBrandingInputs(); atualizarStatusBackupUI(); $('adminModal')?.classList.remove('hidden'); };
+                const openAdmin = () => window.abrirPainelAdmin();
                 $('adminBtnHeader')?.addEventListener('click', openAdmin);
-                $('brandLogoBtn').addEventListener('click', () => {
-                    if (!IS_ADMIN) return;
-                    logoClicks++;
-                    clearTimeout(logoTimer);
-                    if (logoClicks >= 3) { logoClicks = 0; openAdmin(); }
-                    else logoTimer = setTimeout(() => { logoClicks = 0; }, 1600);
-                });
+                $('brandLogoBtn').addEventListener('click', openAdmin);
 
                 $('storeSearchInput').addEventListener('input', e => {
                     state.search = e.target.value;
@@ -7105,6 +7116,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         const t = btn.getAttribute('data-close');
                         if (t === 'virtusMenu') closeMenu();
                         else if (t === 'cartDrawer') closeCart();
+                        else if (t === 'adminModal') window.fecharPainelAdmin();
                         else $(t)?.classList.add('hidden');
                     });
                 });
@@ -8226,6 +8238,26 @@ if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtu
 #adminModal .am-memberActions button{flex:1;min-height:40px}
 @media(min-width:640px){#adminModal .am-userAction{grid-template-columns:1fr 1fr 1fr}}
 
+
+/* ===== Admin performance: sem blur, sem animação contínua, sombras leves ===== */
+#brandLogoBtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#adminModal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(2,6,4,.92)}
+.va-panel{box-shadow:0 18px 44px rgba(0,0,0,.55);animation:vaIn .18s ease-out both}
+.va-panel::before{display:none}
+.va-headIcon,.va-stat,.va-stat::after,.va-prod{animation:none}
+.va-stat::after{display:none}
+.va-body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.va-body>div:not(.hidden){animation:vaPane .16s ease-out both}
+.va-card,.va-preview,#adminModal .am-userCard{box-shadow:none}
+.va-tab.active,.va-btn.primary{box-shadow:none}
+.va-tab,.va-btn,.va-prod,#adminModal .am-userCard,#adminModal input,#adminModal select,#adminModal textarea{transition:border-color .15s,background-color .15s,color .15s}
+.va-close{transition:background-color .15s,color .15s}
+.va-close:hover,.va-tab:hover,.va-prod:hover,.va-btn:hover,#adminModal .am-userCard:hover{transform:none}
+#adminModal .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none}
+#adminModal .animate-pulse{animation:none}
+.va-prod{content-visibility:auto;contain-intrinsic-size:auto 82px}
+#adminModal .am-userCard{content-visibility:auto;contain-intrinsic-size:auto 190px}
+body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::before,body.admin-open *:not(#adminModal *)::after{animation-play-state:paused!important}
 </style>
 </body>
 </html>
