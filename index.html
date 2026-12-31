@@ -6844,7 +6844,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .vsoc-notes{display:flex;gap:16px;overflow-x:auto;padding:52px 4px 16px;scrollbar-width:none}
 .vsoc-notes::-webkit-scrollbar{display:none}
 .vsoc-note{background:none;border:0;color:#f4f7f3;cursor:pointer;text-align:center;width:76px;flex:0 0 auto;font-size:11px;position:relative;padding-top:4px}
-.vsoc-notebubble{position:absolute;left:50%;bottom:calc(100% - 22px);transform:translateX(-50%);max-width:104px;background:#17211a;border:1px solid rgba(142,255,161,.28);color:#f4f7f3;border-radius:15px;padding:6px 9px;font-size:10.5px;font-weight:800;line-height:1.25;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:normal;word-break:break-word;z-index:2;animation:vsocNoteFloat 3.2s ease-in-out infinite}
+.vsoc-notebubble{position:absolute;left:50%;bottom:calc(100% - 22px);transform:translateX(-50%);width:max-content;max-width:128px;background:#17211a;border:1px solid rgba(142,255,161,.28);color:#f4f7f3;border-radius:15px;padding:6px 9px;font-size:10.5px;font-weight:800;line-height:1.25;box-shadow:0 10px 24px rgba(0,0,0,.4);white-space:normal;word-break:break-word;z-index:2;animation:vsocNoteFloat 3.2s ease-in-out infinite}
 .vsoc-notebubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#17211a;border-right:1px solid rgba(142,255,161,.28);border-bottom:1px solid rgba(142,255,161,.28);transform:translateX(-50%) rotate(45deg)}
 .vsoc-notebubble.empty{color:#93a69a;font-weight:700}
 @keyframes vsocNoteFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
