@@ -2532,11 +2532,13 @@
 .plan-badge-revendedor-pro{color:#ffe08a;background:linear-gradient(90deg,rgba(16,185,129,.18),rgba(245,197,66,.16));border-color:rgba(245,197,66,.58)}
 .plan-badge-social-gratuito{color:#a7b0ab;background:rgba(167,176,171,.12);border-color:rgba(167,176,171,.45)}
 .plan-badge-social-criador{color:#ff9ec7;background:linear-gradient(90deg,rgba(168,85,247,.20),rgba(255,77,141,.18));border-color:rgba(255,77,141,.6)}
+.plan-badge-social-criador-pro{color:#e9d5ff;background:linear-gradient(90deg,rgba(168,85,247,.28),rgba(255,125,60,.20));border-color:rgba(192,132,252,.75)}
 .plan-badge-social-verificado{color:#ffe08a;background:linear-gradient(90deg,rgba(77,163,255,.20),rgba(245,197,66,.20));border-color:rgba(245,197,66,.65)}
 .plan-card-social-gratuito{--plan:#67ff86;--plan-2:#10b83c;--plan-glow:rgba(103,255,134,.20);border-color:rgba(103,255,134,.45)}
 .plan-card-social-criador{--plan:#ff4d8d;--plan-2:#a855f7;--plan-glow:rgba(255,77,141,.24);border-color:rgba(255,77,141,.55);animation-delay:.07s}
-.plan-card-social-verificado{--plan:#f5c542;--plan-2:#4da3ff;--plan-glow:rgba(245,197,66,.24);border-color:rgba(245,197,66,.6);animation-delay:.14s}
-.plan-card-social-criador .plan-btn,.plan-card-social-verificado .plan-btn{color:#fff}
+.plan-card-social-criador-pro{--plan:#c084fc;--plan-2:#ff7d3c;--plan-glow:rgba(192,132,252,.28);border-color:rgba(192,132,252,.65);animation-delay:.14s}
+.plan-card-social-verificado{--plan:#f5c542;--plan-2:#4da3ff;--plan-glow:rgba(245,197,66,.24);border-color:rgba(245,197,66,.6);animation-delay:.21s}
+.plan-card-social-criador .plan-btn,.plan-card-social-criador-pro .plan-btn,.plan-card-social-verificado .plan-btn{color:#fff}
 .plan-benefits li.plan-limit{color:#93a39a}.plan-benefits li.plan-limit svg{color:#ff7d86}
 .plans-social-head{position:relative;z-index:2;max-width:1040px;margin:34px auto 18px;text-align:left}
 .plans-social-head h2{margin:8px 0 6px;color:#f7faf7;font-size:28px;letter-spacing:-.03em}
@@ -5201,7 +5203,7 @@
             const SOCIAL_PLANS = {
                 gratuito: {
                     id: 'gratuito', level: 'Plano 1 · Social', name: 'Gratuito', shortName: 'Social Grátis',
-                    price: 'Grátis', period: '/ pelo login', cta: 'Plano atual pelo login', paid: false,
+                    price: 'R$ 0', period: '/ pelo login', cta: 'Plano atual pelo login', paid: false,
                     tagline: 'Já ganho pelo login no Virtus Shop: conta salva e o mesmo ID no Virtus Social.',
                     benefits: [
                         'Mesmo ID do Virtus Shop no Virtus Social',
@@ -5213,21 +5215,34 @@
                 },
                 criador: {
                     id: 'criador', level: 'Plano 2 · Social', name: 'Criador de Conteúdo', shortName: 'Criador',
-                    price: 'Com o suporte', period: '/ valor e ativação via Pix', cta: 'Assinar Criador', paid: true,
+                    price: 'R$ 1,99', period: '/mês', cta: 'Assinar R$ 1,99', paid: true,
                     tagline: 'Todas as interações do Gratuito, sem as limitações: cria conteúdo de verdade.',
                     benefits: [
                         'Tudo do Plano 1 Gratuito, sem limitações',
                         'Criar Reels, Posts, Stories e Destaques',
                         'Selo de Criador no perfil, feed, reels e comentários',
-                        'Banner liberado no perfil, suportando GIF animado',
+                        'Banner liberado no perfil, suportando apenas imagem (sem GIF)',
                         'Perfil social mais bonito e completo'
+                    ],
+                    limits: ['Banner apenas em imagem — GIF é do Criador Pro']
+                },
+                'criador-pro': {
+                    id: 'criador-pro', level: 'Plano 3 · Social', name: 'Criador de Conteúdo Pro', shortName: 'Criador Pro',
+                    price: 'R$ 4,99', period: '/mês', cta: 'Assinar R$ 4,99', paid: true,
+                    tagline: 'Tudo do Criador, com Boost, perfil animado em GIF e cor própria.',
+                    benefits: [
+                        'Tudo dos Planos 2 e 3, sem limitações',
+                        'Boost para viralizar posts e reels na For You',
+                        'Selo autenticado de Criador de Conteúdo',
+                        'Foto de perfil em GIF e banner em GIF',
+                        'Escolha da cor do perfil, visível ao abrir o perfil'
                     ],
                     limits: []
                 },
                 verificado: {
-                    id: 'verificado', level: 'Plano 3 · Social', name: 'Verificado', shortName: 'Verificado Social',
-                    price: 'Com o suporte', period: '/ valor e ativação via Pix', cta: 'Assinar Verificado', paid: true,
-                    tagline: 'Tudo do Criador, com Boost e identidade autenticada de usuário verdadeiro.',
+                    id: 'verificado', level: 'Plano 4 · Social', name: 'Verificado', shortName: 'Verificado Social',
+                    price: 'R$ 9,90', period: '/mês', cta: 'Assinar R$ 9,90', paid: true,
+                    tagline: 'Tudo do Criador Pro, com o selo máximo de usuário verdadeiro do Virtus Social.',
                     benefits: [
                         'Tudo do Plano 2 Criador, sem limitações',
                         'Boost para viralizar posts e reels na For You',
@@ -5247,11 +5262,12 @@
                 if (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') return SOCIAL_PLANS.verificado;
                 return socialPlanMeta(profile.socialPlan) || SOCIAL_PLANS.gratuito;
             }
-            function socialPlanRank(planId) { return { gratuito: 1, criador: 2, verificado: 3 }[planId] || 1; }
+            function socialPlanRank(planId) { return { gratuito: 1, criador: 2, 'criador-pro': 3, verificado: 4 }[planId] || 1; }
             function socialPlanIconHtml(planId, size) {
                 size = size || 28;
                 const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
                 if (planId === 'criador') return open + '<rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>';
+                if (planId === 'criador-pro') return open + '<path d="M4 18 6 8l6 4 6-4 2 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.3 14.6 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 if (planId === 'verificado') return open + '<path d="M12 2.5 14.4 4.7l3.2-.4 1 3.1 2.9 1.4-1.3 3 1.3 3-2.9 1.4-1 3.1-3.2-.4L12 21.5l-2.4-2.2-3.2.4-1-3.1-2.9-1.4 1.3-3-1.3-3 2.9-1.4 1-3.1 3.2.4L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12.2 2.1 2.1 4-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 return open + '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.6-3.4 4.3-5 7.5-5s5.9 1.6 7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
             }
@@ -6023,11 +6039,11 @@
                     + '<p class="plans-footnote">Planos pagos são ativados após a confirmação do pagamento com o suporte. Nenhuma cobrança é feita dentro desta página sem confirmação.</p>'
                     + '<div class="plans-social-head"><span class="ps-eyebrow">VIRTUS SOCIAL</span>'
                     + '<h2>Planos do Social, separados do Marketplace.</h2>'
-                    + '<p>Teu plano social atual: <strong style="color:#f4f7f3">' + esc(profileSocialPlan(profile).level) + ' · ' + esc(profileSocialPlan(profile).name) + '</strong> ' + socialPlanBadgeHtml(profile, false) + ' — o ID é o mesmo do Virtus Shop. Gratuito interage e posta Story; Criador libera Posts, Reels e banner GIF; Verificado soma Boost, avatar GIF e cor do perfil.</p></div>'
+                    + '<p>Teu plano social atual: <strong style="color:#f4f7f3">' + esc(profileSocialPlan(profile).level) + ' · ' + esc(profileSocialPlan(profile).name) + '</strong> ' + socialPlanBadgeHtml(profile, false) + ' — o ID é o mesmo do Virtus Shop. Gratuito (R$ 0) interage e posta Story; Criador (R$ 1,99) libera Posts, Reels e banner em imagem; Criador Pro (R$ 4,99) soma Boost, GIF no avatar e no banner e cor do perfil; Verificado (R$ 9,90) é o selo máximo de usuário verdadeiro.</p></div>'
                     + '<div class="plans-grid">'
-                    + ['gratuito', 'criador', 'verificado'].map(id => socialPlanCardHtml(SOCIAL_PLANS[id], profileSocialPlan(profile).id)).join('')
+                    + ['gratuito', 'criador', 'criador-pro', 'verificado'].map(id => socialPlanCardHtml(SOCIAL_PLANS[id], profileSocialPlan(profile).id)).join('')
                     + '</div>'
-                    + '<p class="plans-footnote">Planos sociais pagos: valor e ativação com o suporte via Pix, sem cobrança automática dentro do site.</p>'
+                    + '<p class="plans-footnote">Planos sociais pagos (R$ 1,99 / R$ 4,99 / R$ 9,90 por mês): ativação com o suporte via Pix após confirmação, sem cobrança automática dentro do site.</p>'
                     + '</section></main>'
                 );
             }
@@ -6079,17 +6095,17 @@
                 const modal = $('planSubscribeModal');
                 if (!body || !modal) return;
                 body.innerHTML =
-                    '<div class="plan-card-social-' + plan.id + '" style="--plan:' + (plan.id === 'verificado' ? '#f5c542' : '#ff4d8d') + ';--plan-2:' + (plan.id === 'verificado' ? '#4da3ff' : '#a855f7') + ';--plan-glow:' + (plan.id === 'verificado' ? 'rgba(245,197,66,.24)' : 'rgba(255,77,141,.24)') + '">'
+                    '<div class="plan-card-social-' + plan.id + '">'
                     + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">'
                     + '<span class="plan-modal-icon">' + socialPlanIconHtml(plan.id, 32) + '</span>'
                     + '<button type="button" onclick="window.fecharAssinaturaPlano()" aria-label="Fechar" style="border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e8eee9;border-radius:12px;padding:8px 11px;cursor:pointer;font-weight:900">✕</button></div>'
                     + '<span class="plan-level" style="display:inline-block;margin-top:20px">' + esc(plan.level) + '</span>'
                     + '<h2 id="planSubscribeTitle" style="margin:12px 0 6px;color:#f7faf7;font-size:27px;letter-spacing:-.035em">Assinar ' + esc(plan.name) + '</h2>'
-                    + '<div class="plan-price"><strong>Com o suporte</strong><span>valor e ativação via Pix</span></div>'
-                    + '<p style="margin:14px 0 0;color:#aebbb2;font-size:14px;line-height:1.65">O valor e a ativação são combinados com o suporte para não gerar cobrança errada. Teu plano social atual continua como está até a confirmação.</p>'
+                    + '<div class="plan-price"><strong>' + esc(plan.price) + '</strong><span>' + esc(plan.period) + ' · ativação via Pix com o suporte</span></div>'
+                    + '<p style="margin:14px 0 0;color:#aebbb2;font-size:14px;line-height:1.65">A ativação é feita com o suporte via Pix, pelo valor do plano, para não gerar cobrança errada nem ativar antes da confirmação. Teu plano social atual continua como está até a confirmação.</p>'
                     + '<div class="plan-modal-steps">'
-                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede o plano social <strong>' + esc(plan.name) + '</strong> para o ID <strong>' + esc(profile.userId) + '</strong> (o mesmo do Virtus Shop e do Virtus Social).</span></div>'
-                    + '<div class="plan-modal-step"><b>2</b><span>O suporte informa o valor e envia as instruções de pagamento via Pix.</span></div>'
+                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede o plano social <strong>' + esc(plan.name) + ' (' + esc(plan.price) + esc(plan.period) + ')</strong> para o ID <strong>' + esc(profile.userId) + '</strong> (o mesmo do Virtus Shop e do Virtus Social).</span></div>'
+                    + '<div class="plan-modal-step"><b>2</b><span>O suporte envia as instruções de pagamento via Pix no valor de ' + esc(plan.price) + '.</span></div>'
                     + '<div class="plan-modal-step"><b>3</b><span>Com o pagamento confirmado, o plano e o selo ' + esc(plan.shortName) + ' são liberados no teu perfil social.</span></div>'
                     + '</div>'
                     + '<div style="display:grid;gap:10px">'
@@ -6103,7 +6119,7 @@
                 const profile = currentProfile();
                 const plan = socialPlanMeta(planId);
                 if (!profile || !plan) return;
-                const text = 'Quero assinar o plano social ' + plan.name + ' do Virtus Social. Valor e ativação via Pix com o suporte. Meu perfil: ' + profile.name + ' · ID ' + profile.userId;
+                const text = 'Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix com o suporte. Meu perfil: ' + profile.name + ' · ID ' + profile.userId;
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(text)
                         .then(() => psToast('Pedido de assinatura copiado.', 'success'))
@@ -6116,7 +6132,7 @@
                 window.fecharAssinaturaPlano();
                 const whatsapp = typeof socialConfig !== 'undefined' && socialConfig ? String(socialConfig.whatsapp || '').trim() : '';
                 if (whatsapp && profile && plan) {
-                    const text = encodeURIComponent('Quero assinar o plano social ' + plan.name + ' do Virtus Social. Valor e ativação via Pix. Meu perfil: ' + profile.name + ' · ID ' + profile.userId);
+                    const text = encodeURIComponent('Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix. Meu perfil: ' + profile.name + ' · ID ' + profile.userId);
                     const base = whatsapp.indexOf('http') === 0 ? whatsapp : 'https://wa.me/' + whatsapp.replace(/\D/g, '');
                     window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener');
                     return;
@@ -6252,7 +6268,7 @@
                         '<option value="' + roleId + '"' + (p.role === roleId ? ' selected' : '') + '>' + PROFILE_ROLES[roleId].label + '</option>').join('');
                     const planOptions = ['cliente', 'revendedor', 'revendedor-pro'].map(planId =>
                         '<option value="' + planId + '"' + ((profilePlan(p) ? profilePlan(p).id : 'cliente') === planId ? ' selected' : '') + '>' + PROFILE_PLANS[planId].level + ' — ' + PROFILE_PLANS[planId].name + '</option>').join('');
-                    const socialPlanOptions = ['gratuito', 'criador', 'verificado'].map(planId =>
+                    const socialPlanOptions = ['gratuito', 'criador', 'criador-pro', 'verificado'].map(planId =>
                         '<option value="' + planId + '"' + (profileSocialPlan(p).id === planId ? ' selected' : '') + '>' + SOCIAL_PLANS[planId].level + ' — ' + SOCIAL_PLANS[planId].name + '</option>').join('');
                     const action = isProtectedAdmin
                         ? '<div class="am-lockedRole"><strong>Cargo protegido</strong><span>Vinculado à conta Google autorizada</span></div>'
@@ -6686,6 +6702,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 <style id="virtusSocialPlansCss">
 .vsoc-planpill{display:inline-flex;align-items:center;gap:4px;margin-left:5px;padding:2px 8px;border-radius:999px;border:1px solid;font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
 .vsoc-planpill-criador{color:#ff9ec7;background:linear-gradient(90deg,rgba(168,85,247,.22),rgba(255,77,141,.2));border-color:rgba(255,77,141,.65)}
+.vsoc-planpill-criador-pro{color:#e9d5ff;background:linear-gradient(90deg,rgba(168,85,247,.3),rgba(255,125,60,.22));border-color:rgba(192,132,252,.8)}
 .vsoc-planpill-verificado{color:#ffe08a;background:linear-gradient(90deg,rgba(77,163,255,.22),rgba(245,197,66,.22));border-color:rgba(245,197,66,.7)}
 .vsoc-banner{width:100%;height:150px;object-fit:cover;display:block;border-radius:20px;border:1px solid rgba(142,255,161,.25);margin-bottom:-46px}
 .vsoc-banner-wrap{margin-bottom:14px}.vsoc-banner-wrap .vsoc-profhead{padding:0 14px;position:relative}
@@ -6753,11 +6770,12 @@ function profiles(){var p=loadJSON('virtus_profiles_v1',[]);if(!Array.isArray(p)
 function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return profiles().some(function(p){return p.userId===id;})?id:profiles()[0].userId;}
 function profile(id){return profiles().find(function(p){return p.userId===id;})||null;}
 function me(){return profile(meId());}
-function socialPlanOf(p){if(!p)return 'gratuito';if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'verificado';return ['gratuito','criador','verificado'].indexOf(p.socialPlan)>-1?p.socialPlan:'gratuito';}
-function socialRank(p){return {gratuito:1,criador:2,verificado:3}[socialPlanOf(p)]||1;}
+function socialPlanOf(p){if(!p)return 'gratuito';if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'verificado';return ['gratuito','criador','criador-pro','verificado'].indexOf(p.socialPlan)>-1?p.socialPlan:'gratuito';}
+function socialRank(p){return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[socialPlanOf(p)]||1;}
+function isGifMedia(u){u=String(u||'');return /^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u);}
 function canCreateContent(){return socialRank(me())>=2;}
-function socialPill(p){var sp=socialPlanOf(p);if(sp==='gratuito')return '';return '<span class="vsoc-planpill vsoc-planpill-'+sp+'" title="Plano Social '+(sp==='criador'?'Criador de Conteúdo':'Verificado autenticado')+'">'+(sp==='criador'?'✦ Criador':'✓ Verificado')+'</span>';}
-function photo(p){var u=(p&&socialPlanOf(p)==='verificado'&&p.socialAvatarGif)?p.socialAvatarGif:((p&&p.photoUrl)||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)u=window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;}
+function socialPill(p){var sp=socialPlanOf(p);if(sp==='gratuito')return '';var info={'criador':['Criador de Conteúdo','✦ Criador'],'criador-pro':['Criador de Conteúdo Pro autenticado','♛ Criador Pro'],'verificado':['Verificado autenticado','✓ Verificado']}[sp];return '<span class="vsoc-planpill vsoc-planpill-'+sp+'" title="Plano Social '+info[0]+'">'+info[1]+'</span>';}
+function photo(p){var u=(p&&socialRank(p)>=3&&p.socialAvatarGif)?p.socialAvatarGif:((p&&p.photoUrl)||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)u=window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;}
 function username(p){return String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';}
 function roleInfo(p){var r={owner:['Owner','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
 function planOf(p){if(!p)return null;if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'revendedor-pro';var m={comprador:'cliente',reels:'cliente',pro:'revendedor-pro'};var pl=m[p.plan]||p.plan;return ['cliente','revendedor','revendedor-pro'].indexOf(pl)>-1?pl:null;}
@@ -6800,7 +6818,7 @@ function postCard(item){var d=data(),p=profile(item.authorId)||{name:'Membro',us
 function fyButtons(item){var own=item.authorId===meId();var html='<div class="vsoc-fy">';
  if(!own)html+='<button type="button" onclick="window.vsocForYou(\''+esc(item.id)+'\',1)">＋ Ver mais assim</button><button type="button" onclick="window.vsocForYou(\''+esc(item.id)+'\',-1)">－ Ver menos assim</button>';
  if(own&&socialRank(me())>=3)html+='<button type="button" class="boost" onclick="window.vsocBoost(\''+esc(item.id)+'\')">'+(item.boost?'⚡ Boost ativo · remover':'⚡ Dar Boost')+'</button>';
- else if(own)html+='<button type="button" class="boost" onclick="window.vsocGo(\'planos\')">⚡ Boost · Plano Verificado</button>';
+ else if(own)html+='<button type="button" class="boost" onclick="window.vsocGo(\'planos\')">⚡ Boost · Criador Pro</button>';
  return html+'</div>';}
 function storiesRow(){var d=data(),seen=d.seenStories[meId()]||[];var byAuthor={};d.stories.forEach(function(s){(byAuthor[s.authorId]=byAuthor[s.authorId]||[]).push(s);});
  var mine=byAuthor[meId()]||[];var html='<div class="vsoc-stories">';
@@ -6838,7 +6856,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  var savedIds=d.saves[meId()]||[];var saved=allPosts().concat(d.reels).filter(function(x){return savedIds.indexOf(x.id)>-1;});
  var own=id===meId();var ri=roleInfo(p);
  var accent=(socialRank(p)>=3&&/^#[0-9a-fA-F]{6}$/.test(p.socialColor||''))?p.socialColor:'';
- var banner=(socialRank(p)>=2&&p.socialBanner)?p.socialBanner:'';
+ var banner=(socialRank(p)>=2&&p.socialBanner&&!(socialRank(p)<3&&isGifMedia(p.socialBanner)))?p.socialBanner:'';
  var html='<div class="vsoc-profile"'+(accent?' style="--vsoc-accent:'+accent+'"':'')+'><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap"><strong style="font-size:19px'+(accent?';color:'+accent:'')+'">'+esc(username(p))+'</strong>'+seal(p)+'<span class="vsoc-sub">ID '+esc(p.userId)+'</span>'+(own?'<button type="button" class="vsoc-fy" style="margin:0 0 0 auto" onclick="window.vsocGo(\'planos\')"><span style="background:#0c120e;border:1px solid rgba(255,77,141,.55);color:#ff9ec7;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900">✦ Planos do Social</span></button>':'')+'</div>'
  +(banner?'<div class="vsoc-banner-wrap"><img class="vsoc-banner" src="'+esc(banner)+'" alt=""'+(accent?' style="border-color:'+accent+'"':'')+'>':'')
  +'<div class="vsoc-profhead">'+avatarHtml(p,'vsoc-profava')
@@ -6865,21 +6883,21 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  else html+='<div class="vsoc-grid">'+items.map(function(x){return '<button type="button" class="vsoc-tile" onclick="window.vsocAbrirItem(\''+esc(x.id)+'\')">'+mediaHtml(x)+(x.mediaType==='video'?'<i>▷</i>':'')+'</button>';}).join('')+'</div>';
  $('vsocMain').innerHTML=html+'</div>';}
 function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=socialPlanOf(me());var rank=socialRank(me());
- var cards=['gratuito','criador','verificado'].map(function(id){var plan=plans[id];if(!plan)return '';
-  var isCur=cur===id;var incl=!isCur&&rank>({gratuito:1,criador:2,verificado:3}[id]||1);
+ var cards=['gratuito','criador','criador-pro','verificado'].map(function(id){var plan=plans[id];if(!plan)return '';
+  var isCur=cur===id;var incl=!isCur&&rank>({gratuito:1,criador:2,'criador-pro':3,verificado:4}[id]||1);
   var ben=(plan.benefits||[]).map(function(b){return '<li><span style="color:var(--plan);font-weight:900">✓</span><span>'+esc(b)+'</span></li>';}).join('')
    +(plan.limits||[]).map(function(b){return '<li class="plan-limit"><span style="color:#ff7d86;font-weight:900">✕</span><span>'+esc(b)+'</span></li>';}).join('');
   var btn=isCur?'<button type="button" class="plan-btn" disabled aria-current="true">Plano social atual</button><p class="plan-current-note">Ativo neste perfil</p>'
    :incl?'<button type="button" class="plan-btn" disabled>Incluído no teu plano</button><p class="plan-current-note">Já liberado para ti</p>'
    :'<button type="button" class="plan-btn" onclick="window.vsocAssinarPlano(\''+id+'\')">'+esc(plan.cta)+'</button>';
-  return '<article class="plan-card plan-card-social-'+id+(isCur?' is-current':'')+'"><div class="plan-card-top"><span class="plan-icon" style="font-size:28px">'+(id==='criador'?'▷':id==='verificado'?'✓':'◉')+'</span><span class="plan-level">'+esc(plan.level)+'</span></div>'
+  return '<article class="plan-card plan-card-social-'+id+(isCur?' is-current':'')+'"><div class="plan-card-top"><span class="plan-icon" style="font-size:28px">'+(id==='criador'?'▷':id==='criador-pro'?'♛':id==='verificado'?'✓':'◉')+'</span><span class="plan-level">'+esc(plan.level)+'</span></div>'
    +'<h2>'+esc(plan.name)+'</h2><div class="plan-price"><strong>'+esc(plan.price)+'</strong><span>'+esc(plan.period)+'</span></div>'
    +'<p class="plan-tagline">'+esc(plan.tagline)+'</p><ul class="plan-benefits">'+ben+'</ul>'+btn+'</article>';}).join('');
  $('vsocMain').innerHTML='<div class="vsoc-wrap" style="max-width:1040px"><span class="ps-eyebrow">VIRTUS SOCIAL</span>'
  +'<h3 style="font-size:27px;margin:8px 0 6px">Teu nível no <span style="color:#ff4d8d">Social.</span></h3>'
  +'<p class="vsoc-sub" style="font-size:13px;line-height:1.6;margin:0 0 18px">Planos do Virtus Social, separados dos planos do Marketplace. O ID é o mesmo do Virtus Shop: <strong style="color:#f4f7f3">ID '+esc(meId())+'</strong>. Plano atual: <strong style="color:#f4f7f3">'+esc((plans[cur]||{}).name||cur)+'</strong>'+socialPill(me())+'</p>'
  +'<div class="plans-grid">'+cards+'</div>'
- +'<p class="plans-footnote">Planos sociais pagos: valor e ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
+ +'<p class="plans-footnote">Planos sociais pagos: R$ 1,99 / R$ 4,99 / R$ 9,90 por mês, ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
 window.vsocAssinarPlano=function(id){if(id==='gratuito'){saveProfileFields({socialPlan:'gratuito'});toast('Plano Social Gratuito ativo pelo login.');render();return;}
  if(window.assinarPlanoSocialVirtus)window.assinarPlanoSocialVirtus(id);};
 function saveProfileFields(fields){var ps=profiles();var p=ps.find(function(x){return x.userId===meId();});if(!p)return false;
@@ -6931,38 +6949,41 @@ window.vsocEditarPerfil=function(){var p=me();var rank=socialRank(p);editMedia={
  var colors=['#67ff86','#ff4d8d','#a855f7','#4da3ff','#f5c542','#ff7d3c','#2dd4bf','#f4f7f3'];
  var cur=/^#[0-9a-fA-F]{6}$/.test(p.socialColor||'')?p.socialColor:'#67ff86';
  var html='<h3>Editar perfil social</h3><p class="vsoc-editnote">ID '+esc(p.userId)+' · Plano Social <strong style="color:#f4f7f3">'+esc((window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'')+'</strong>'+socialPill(p)+'</p>'
- +'<label class="vsoc-editlabel">Banner do perfil '+(rank>=2?'· GIF suportado':'· Plano Criador')+'</label>'
+ +'<label class="vsoc-editlabel">Banner do perfil '+(rank>=3?'· imagem ou GIF':rank>=2?'· apenas imagem (GIF no Criador Pro)':'· Plano Criador')+'</label>'
  +(rank>=2?'<img class="vsoc-preview" id="vsocEditBannerPrev" src="'+esc(p.socialBanner||'')+'" alt="" style="display:'+(p.socialBanner?'block':'none')+'">'
-   +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#ff9ec7">📁 Enviar banner (imagem ou GIF)<input type="file" accept="image/*" style="display:none" onchange="window.vsocEditFile(this,\'banner\')"></label>'
-   +'<input class="vsoc-field" id="vsocEditBannerUrl" placeholder="…ou cola a URL do banner/GIF" value="'+esc(/^https?:/.test(p.socialBanner||'')?p.socialBanner:'')+'" oninput="window.vsocEditUrl(this.value,\'banner\')">'
+   +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#ff9ec7">📁 Enviar banner '+(rank>=3?'(imagem ou GIF)':'(apenas imagem)')+'<input type="file" accept="image/*" style="display:none" onchange="window.vsocEditFile(this,\'banner\')"></label>'
+   +'<input class="vsoc-field" id="vsocEditBannerUrl" placeholder="…ou cola a URL do banner'+(rank>=3?'/GIF':' (imagem, sem GIF)')+'" value="'+esc(/^https?:/.test(p.socialBanner||'')?p.socialBanner:'')+'" oninput="window.vsocEditUrl(this.value,\'banner\')">'
    +'<button type="button" class="vsoc-ghost" onclick="window.vsocEditClear(\'banner\')">Remover banner</button>'
-  :'<div class="vsoc-locked" style="padding:20px"><h3>Banner bloqueado</h3><p>No Plano Gratuito o perfil não tem banner. O Plano Criador libera banner com GIF animado.</p><button type="button" class="vsoc-cta" onclick="window.vsocFecharSheet();window.vsocGo(\'planos\')">✦ Ver Plano Criador</button></div>')
- +'<label class="vsoc-editlabel">Foto de perfil em GIF '+(rank>=3?'':'· Plano Verificado')+'</label>'
+  :'<div class="vsoc-locked" style="padding:20px"><h3>Banner bloqueado</h3><p>No Plano Gratuito o perfil não tem banner. O Plano Criador (R$ 1,99) libera banner em imagem; banner em GIF é do Criador Pro (R$ 4,99).</p><button type="button" class="vsoc-cta" onclick="window.vsocFecharSheet();window.vsocGo(\'planos\')">✦ Ver Plano Criador</button></div>')
+ +'<label class="vsoc-editlabel">Foto de perfil em GIF '+(rank>=3?'':'· Criador Pro')+'</label>'
  +(rank>=3?'<img class="vsoc-preview" id="vsocEditGifPrev" src="'+esc(p.socialAvatarGif||'')+'" alt="" style="display:'+(p.socialAvatarGif?'block':'none')+';max-height:160px;object-fit:contain">'
    +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#ffe08a">📁 Enviar GIF do avatar<input type="file" accept="image/gif,image/*" style="display:none" onchange="window.vsocEditFile(this,\'avatarGif\')"></label>'
    +'<input class="vsoc-field" id="vsocEditGifUrl" placeholder="…ou cola a URL do GIF" value="'+esc(/^https?:/.test(p.socialAvatarGif||'')?p.socialAvatarGif:'')+'" oninput="window.vsocEditUrl(this.value,\'avatarGif\')">'
    +'<button type="button" class="vsoc-ghost" onclick="window.vsocEditClear(\'avatarGif\')">Remover GIF</button>'
-  :'<div class="vsoc-locked" style="padding:20px"><h3>Avatar GIF bloqueado</h3><p>O Plano Verificado libera foto de perfil em GIF, além do banner em GIF.</p><button type="button" class="vsoc-cta" onclick="window.vsocFecharSheet();window.vsocGo(\'planos\')">✦ Ver Plano Verificado</button></div>')
- +'<label class="vsoc-editlabel">Cor do perfil '+(rank>=3?'':'· Plano Verificado')+'</label>'
+  :'<div class="vsoc-locked" style="padding:20px"><h3>Avatar GIF bloqueado</h3><p>O Criador Pro (R$ 4,99) libera foto de perfil em GIF, além do banner em GIF.</p><button type="button" class="vsoc-cta" onclick="window.vsocFecharSheet();window.vsocGo(\'planos\')">✦ Ver Criador Pro</button></div>')
+ +'<label class="vsoc-editlabel">Cor do perfil '+(rank>=3?'':'· Criador Pro')+'</label>'
  +(rank>=3?'<div class="vsoc-swatches">'+colors.map(function(c){return '<button type="button" class="vsoc-swatch'+(cur.toLowerCase()===c?' active':'')+'" style="background:'+c+';color:'+c+'" title="'+c+'" onclick="window.vsocEditColor(\''+c+'\')"></button>';}).join('')
    +'<input type="color" id="vsocEditColorInput" value="'+esc(cur)+'" style="width:38px;height:38px;border:0;background:none;cursor:pointer;padding:0" oninput="window.vsocEditColor(this.value)"></div>'
    +'<p class="vsoc-editnote">A cor fica visível no teu perfil social para todo o pessoal.</p>'
-  :'<p class="vsoc-editnote">Escolher a cor do perfil é do Plano Verificado.</p>')
+  :'<p class="vsoc-editnote">Escolher a cor do perfil é do Criador Pro (R$ 4,99) em diante.</p>')
  +'<button type="button" class="vsoc-publish" onclick="window.vsocSalvarPerfilSocial()">Salvar perfil social</button>'
  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet();window.fecharVirtusSocial();var b=document.getElementById(\'profileBubbleBtn\');if(b)b.click();">Editar nome, bio e foto na Central da Conta</button>'
  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Cancelar</button>';
  openSheet(html);};
-window.vsocEditUrl=function(url,kind){url=(url||'').trim();editMedia[kind]=url||null;
+window.vsocEditUrl=function(url,kind){url=(url||'').trim();
+ if(kind==='banner'&&socialRank(me())<3&&isGifMedia(url)){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');editMedia[kind]=null;return;}
+ editMedia[kind]=url||null;
  var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev){prev.src=url;prev.style.display=url?'block':'none';}};
 window.vsocEditClear=function(kind){editMedia[kind]='';var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev)prev.style.display='none';
  var inp=$(kind==='banner'?'vsocEditBannerUrl':'vsocEditGifUrl');if(inp)inp.value='';};
 window.vsocEditFile=function(input,kind){var file=input.files&&input.files[0];if(!file)return;
+ if(kind==='banner'&&socialRank(me())<3&&(file.type==='image/gif'||/\.gif$/i.test(file.name||''))){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');input.value='';return;}
  if(file.size>2*1024*1024){toast('Arquivo grande demais para guardar no navegador ('+Math.round(file.size/1048576*10)/10+' MB). Usa até 2 MB ou cola uma URL.');input.value='';return;}
  var r=new FileReader();r.onload=function(){editMedia[kind]=r.result;var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev){prev.src=r.result;prev.style.display='block';}};r.readAsDataURL(file);};
 window.vsocEditColor=function(c){var inp=$('vsocEditColorInput');if(inp)inp.value=c;
  document.querySelectorAll('.vsoc-swatch').forEach(function(b){b.classList.toggle('active',b.title.toLowerCase()===String(c).toLowerCase());});};
 window.vsocSalvarPerfilSocial=function(){var p=me();var rank=socialRank(p);var fields={};
- if(rank>=2&&editMedia.banner!==null)fields.socialBanner=editMedia.banner;
+ if(rank>=2&&editMedia.banner!==null){if(rank<3&&isGifMedia(editMedia.banner)){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');return;}fields.socialBanner=editMedia.banner;}
  if(rank>=3&&editMedia.avatarGif!==null)fields.socialAvatarGif=editMedia.avatarGif;
  if(rank>=3){var inp=$('vsocEditColorInput');if(inp&&/^#[0-9a-fA-F]{6}$/.test(inp.value))fields.socialColor=inp.value;}
  if(saveProfileFields(fields)){window.vsocFecharSheet();toast('Perfil social salvo.');profileId=meId();view='perfil';render();}};
@@ -7018,7 +7039,7 @@ function canReel(){return canCreateContent();} /* Plano Social: Gratuito so Stor
 window.vsocAbrirCriar=function(type){createType=type||'post';pendingMedia=null;renderCreate();$('vsocCreateModal').classList.add('open');};
 function renderCreate(){var types=[['post','▦ Post'],['reel','▷ Reel'],['story','◉ Story'],['destaque','✦ Destaque']];
  var html='<h3>Criar no Virtus Social</h3><div class="vsoc-typetabs">'+types.map(function(t){return '<button type="button" class="'+(createType===t[0]?'active':'')+'" onclick="window.vsocCreateType(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
- if((createType==='reel'||createType==='post')&&!canCreateContent())html+='<div class="vsoc-locked"><div style="font-size:40px">✦</div><h3>'+(createType==='reel'?'Publicar Reels':'Publicar Posts')+' é do Plano Criador</h3><p>No Plano Gratuito podes interagir nos reels, ajustar a For You e postar Story. O Plano Criador de Conteúdo libera Reels, Posts, selo de Criador e banner GIF.</p><button type="button" class="vsoc-cta" onclick="window.vsocIrPlanos()">✦ Ver planos do Social</button><div><button type="button" class="vsoc-ghost" onclick="window.vsocCreateType(\'story\')">+ Postar Story grátis</button></div></div>';
+ if((createType==='reel'||createType==='post')&&!canCreateContent())html+='<div class="vsoc-locked"><div style="font-size:40px">✦</div><h3>'+(createType==='reel'?'Publicar Reels':'Publicar Posts')+' é do Plano Criador</h3><p>No Plano Gratuito podes interagir nos reels, ajustar a For You e postar Story. O Plano Criador de Conteúdo libera Reels, Posts, selo de Criador e banner em imagem (R$ 1,99).</p><button type="button" class="vsoc-cta" onclick="window.vsocIrPlanos()">✦ Ver planos do Social</button><div><button type="button" class="vsoc-ghost" onclick="window.vsocCreateType(\'story\')">+ Postar Story grátis</button></div></div>';
  else if(createType==='destaque'){var d=data();var mine=d.stories.filter(function(s){return s.authorId===meId();});
   html+='<input class="vsoc-field" id="vsocHlTitle" placeholder="Título do destaque (ex.: Ofertas)" maxlength="24">'
   +(mine.length?'<p class="vsoc-sub">Escolhe os teus stories ativos que entram no destaque:</p>'+mine.map(function(s){return '<label class="vsoc-member" style="cursor:pointer"><input type="checkbox" class="vsoc-hl-check" value="'+esc(s.id)+'" checked><img src="'+esc(s.mediaType==='image'?s.media:'')+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px;background:#000" alt=""><span>'+esc(s.text||'Story')+' · '+timeAgo(s.createdAt)+'</span></label>';}).join('')
