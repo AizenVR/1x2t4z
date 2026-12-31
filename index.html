@@ -2454,6 +2454,29 @@
 .welcome-hero__top{flex-direction:column!important;align-items:center!important;justify-content:center!important;padding-top:26px!important}
 .welcome-offer-banner{width:min(920px,92vw);aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid rgba(103,255,134,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 42px rgba(103,255,134,.18)}
 .welcome-hero{background-image:linear-gradient(90deg,rgba(7,6,5,.92),rgba(7,6,5,.72) 58%,rgba(7,6,5,.88)),var(--asset-banner)!important}
+
+/* Fita de bandeiras correndo + selos de confianca + seguidores */
+.pay-ribbon{overflow:hidden;border:1px solid rgba(103,255,134,.22);border-radius:16px;background:linear-gradient(90deg,#050806,#0a140d 50%,#050806);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pay-ribbon-track{display:flex;width:max-content;animation:payRibbon 30s linear infinite;will-change:transform}
+.pay-ribbon:hover .pay-ribbon-track,.pay-ribbon:active .pay-ribbon-track,.pay-ribbon:focus-within .pay-ribbon-track{animation-play-state:paused}
+.pay-ribbon-group{display:flex;gap:10px;padding-right:10px;align-items:center}
+.pay-ribbon .pay-badge{flex:0 0 auto;min-height:36px}
+@keyframes payRibbon{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.pay-ribbon{overflow-x:auto}.pay-ribbon-track{animation:none}}
+.trust-seals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.trust-seal{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid rgba(103,255,134,.18);border-radius:16px;background:rgba(11,18,14,.72)}
+.trust-seal-icon{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#67ff86;border:1px solid rgba(103,255,134,.4);background:rgba(103,255,134,.08)}
+.trust-seal strong{display:block;color:#f4f5f2;font-size:12px;line-height:1.25}
+.trust-seal small{display:block;color:#8a9d92;font-size:10px;line-height:1.35;margin-top:2px}
+.follow-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.follow-stat{padding:14px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(6,11,8,.58);color:#edf4ef;text-align:left;cursor:pointer;font-family:inherit}
+.follow-stat:hover{border-color:rgba(103,255,134,.45)}
+.follow-stat strong{display:block;font-size:20px;color:#67ff86;line-height:1}
+.follow-stat span{display:block;margin-top:6px;color:#8a9d92;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.follow-btn{color:#07130b;background:#67ff86;font-weight:900;font-size:13px;padding:12px 22px;border-radius:999px;border:1px solid #67ff86;cursor:pointer;font-family:inherit}
+.follow-btn.is-following{color:#67ff86;background:rgba(103,255,134,.1)}
+.follow-list-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid #1e2c22;border-radius:16px;background:rgba(11,18,14,.94);color:#f4f5f2;cursor:pointer;text-align:left;font-family:inherit}
+.follow-list-item:hover{border-color:rgba(103,255,134,.45)}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2624,6 +2647,14 @@
             </div>
         </section>
 
+
+        <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-2" aria-label="Bandeiras e formas de pagamento">
+            <div class="pay-ribbon"><div class="pay-ribbon-track">
+                <div class="pay-ribbon-group"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners">Diners Club</span><span class="pay-badge pay-discover">DISC<b>O</b>VER</span><span class="pay-badge">JCB</span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge">Mercado Pago</span><span class="pay-badge">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
+                <div class="pay-ribbon-group" aria-hidden="true"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners">Diners Club</span><span class="pay-badge pay-discover">DISC<b>O</b>VER</span><span class="pay-badge">JCB</span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge">Mercado Pago</span><span class="pay-badge">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
+            </div></div>
+        </section>
+
         <!-- ==================== 4. ORGANIZED CATEGORY BAR & PRODUCT GRID ==================== -->
         <main id="catalogSection" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-1">
             <!-- Ultra-Clean Glass Category Pill Bar -->
@@ -2693,6 +2724,11 @@
                 </nav>
             </div>
             
+
+            <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900">
+                <p class="font-black uppercase tracking-widest text-zinc-300 mb-3">Compra com proteção</p>
+                <div class="trust-seals"><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Compra Protegida</strong><small>Ofertas conferidas antes de publicar</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><strong>Conexão Segura</strong><small>Site servido com HTTPS/SSL</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c.7-1.8 2-2.7 3.5-2.7s2.8.9 3.5 2.7"/></svg></span><span><strong>Privacidade LGPD</strong><small>Seus dados ficam no seu navegador</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><strong>Pagamento Protegido</strong><small>Finalização nas lojas parceiras oficiais</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19a3 3 0 0 1-3 2h-2"/></svg></span><span><strong>Suporte 24/7</strong><small>Ajuda dentro da própria loja</small></span></div><div class="trust-seal"><span class="trust-seal-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-5"/></svg></span><span><strong>Vendedor Verificado</strong><small>Selo só para perfil conferido</small></span></div></div>
+            </div>
             <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900">
                 <p class="font-black uppercase tracking-widest text-zinc-300 mb-3">Formas de pagamento</p>
                 <div class="pay-badges" aria-label="Bandeiras e formas de pagamento aceitas">
@@ -4772,6 +4808,69 @@
             function profileById(id) { return profiles.find(p => p.userId === id) || null; }
             function currentProfile() { return profileById(currentProfileId); }
             function roleMeta(role) { return PROFILE_ROLES[role] || PROFILE_ROLES.user; }
+            // ----- seguidores (local, sem numeros inventados) -----
+            const FOLLOWS_KEY = 'virtus_follows_v1';
+            function loadFollows() {
+                const saved = safeGetJSON(FOLLOWS_KEY, {});
+                const out = {};
+                if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+                    Object.keys(saved).forEach(k => {
+                        if (Array.isArray(saved[k])) out[k] = saved[k].filter(x => typeof x === 'string' && x !== k);
+                    });
+                }
+                return out;
+            }
+            function saveFollows(map) { safeSetJSON(FOLLOWS_KEY, map); }
+            function followingIds(userId) { return loadFollows()[userId] || []; }
+            function followerIds(userId) {
+                const map = loadFollows();
+                return Object.keys(map).filter(from => map[from].includes(userId));
+            }
+            function isFollowing(targetId) { return followingIds(currentProfileId).includes(targetId); }
+            function followStatsHtml(profile) {
+                return '<div class="follow-stats">'
+                    + '<button type="button" class="follow-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')"><strong>' + followerIds(profile.userId).length + '</strong><span>Seguidores</span></button>'
+                    + '<button type="button" class="follow-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')"><strong>' + followingIds(profile.userId).length + '</strong><span>Seguindo</span></button>'
+                    + '</div>';
+            }
+            window.alternarSeguir = function (targetId) {
+                if (!targetId || targetId === currentProfileId || !profileById(targetId)) return;
+                const map = loadFollows();
+                const list = map[currentProfileId] || [];
+                const jaSegue = list.includes(targetId);
+                map[currentProfileId] = jaSegue ? list.filter(x => x !== targetId) : list.concat(targetId);
+                saveFollows(map);
+                psToast(jaSegue ? 'Você deixou de seguir ' + profileById(targetId).name + '.' : 'Agora você segue ' + profileById(targetId).name + '.');
+                window.abrirPerfilPublico(targetId);
+            };
+            window.verSeguidores = function (userId, tipo) {
+                const profile = profileById(userId);
+                if (!profile) return;
+                const ids = tipo === 'seguindo' ? followingIds(userId) : followerIds(userId);
+                const titulo = tipo === 'seguindo' ? 'Seguindo' : 'Seguidores';
+                const itens = ids.map(id => profileById(id)).filter(Boolean).map(p => {
+                    const meta = roleMeta(p.role);
+                    const photo = p.photoUrl ? resolveAsset(p.photoUrl) : '';
+                    const avatar = photo
+                        ? '<img src="' + esc(photo) + '" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid ' + meta.tone + '" onerror="this.style.display=\'none\'">'
+                        : '<span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid ' + meta.tone + ';color:' + meta.tone + ';font-weight:900">' + esc(profileInitials(p.name)) + '</span>';
+                    return '<button type="button" class="follow-list-item" onclick="window.abrirPerfilPublico(\'' + esc(p.userId) + '\')">'
+                        + avatar + '<span><strong style="display:block;font-size:14px">' + esc(p.name) + (p.role === 'verificado' ? ' ' + verifiedSealHtml(14) : '') + '</strong>'
+                        + '<small style="color:#8a9d92">' + esc(meta.label) + ' · ID ' + esc(p.userId) + '</small></span></button>';
+                }).join('');
+                showProfileSystem(
+                    '<main style="min-height:100vh;background:#050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
+                    + '<div style="max-width:640px;margin:0 auto">'
+                    + '<button type="button" onclick="window.abrirPerfilPublico(\'' + esc(userId) + '\')" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar ao perfil</button>'
+                    + '<h1 style="margin:22px 0 4px;font-size:24px">' + titulo + ' <span style="color:#67ff86">(' + ids.length + ')</span></h1>'
+                    + '<p style="margin:0 0 18px;color:#8a9d92;font-size:13px">' + esc(profile.name) + '</p>'
+                    + (itens ? '<div style="display:grid;gap:10px">' + itens + '</div>'
+                        : '<p style="color:#8a9d92;border:1px dashed #2a3b30;border-radius:16px;padding:28px;text-align:center">'
+                            + (tipo === 'seguindo' ? 'Ainda não segue ninguém por aqui.' : 'Ainda sem seguidores por aqui.') + '</p>')
+                    + '</div></main>'
+                );
+            };
+
             function profileInitials(name) {
                 return String(name || 'V').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || 'V';
             }
@@ -4984,6 +5083,7 @@
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Status</span><strong class="ps-statusText"><i></i>Ativa</strong><small>Perfil protegido por sessão</small></div>'
                     + '</div>'
+                    + followStatsHtml(profile)
                     + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Níveis de conta</span><small>4 cargos disponíveis</small></div>'
                     + '<div class="ps-roleStrip">' + rolesStrip + '</div></div>'
                     + '</div></section>'
@@ -5316,8 +5416,13 @@
                         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
                         + [['Produtos postados', String(products.length)], ['Membro desde', memberSince(profile.createdAt)], ['Cargo', meta.label]]
                             .map(pair => '<div style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02)"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">' + pair[0] + '</span><strong style="display:block;margin-top:6px;font-size:18px;color:#f4f5f2">' + esc(pair[1]) + '</strong></div>').join('')
+                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguidores</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followerIds(profile.userId).length + '</strong></button>'
+                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguindo</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followingIds(profile.userId).length + '</strong></button>'
                         + '</div>'
                         + '<div style="margin-top:22px"><span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
+                        + (profile.userId !== currentProfileId
+                            ? '<button type="button" class="follow-btn' + (isFollowing(profile.userId) ? ' is-following' : '') + '" onclick="window.alternarSeguir(\'' + esc(profile.userId) + '\')">' + (isFollowing(profile.userId) ? 'Seguindo' : 'Seguir') + '</button>'
+                            : '')
                         + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" style="color:#07130b;background:#67ff86;font-weight:900;font-size:13px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer">Compartilhar perfil</button>'
                         + '<button type="button" id="psCopyProfileLink" onclick="window.copiarLinkPerfil(\'' + esc(profile.userId) + '\', this)" style="color:#c9d6cd;background:transparent;border:1px solid #2a3b30;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;cursor:pointer">Copiar link</button>'
                         + '</span></div>'
