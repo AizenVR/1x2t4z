@@ -2480,6 +2480,20 @@
 .admin-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:radial-gradient(circle at 50% 32%,rgba(255,209,102,.22),rgba(0,0,0,.92) 68%);color:#ffd166}
 .admin-logo svg{width:24px;height:24px}
 .admin-logo small{font-size:6px;font-weight:900;letter-spacing:.16em;line-height:1;margin-top:-2px}
+.admin-logo{background:radial-gradient(circle at 50% 38%,rgba(103,255,134,.20),rgba(0,0,0,.94) 70%)!important}
+.admin-logo svg{width:27px!important;height:27px!important;filter:drop-shadow(0 0 6px rgba(103,255,134,.65))}
+.pay-badge{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pay-visa{font-family:Arial,sans-serif;font-weight:900;letter-spacing:.04em}
+.pay-pix{font-weight:900}
+.pay-elo b{font-style:italic}
+.pay-amex{letter-spacing:.08em}
+.pay-hiper{font-style:italic}
+.disc-o{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb25e,#f48120 70%);margin:0 1px;vertical-align:-1px}
+.diners-c{display:inline-block;width:17px;height:17px;border-radius:50%;background:linear-gradient(90deg,#004b8d 50%,#fff 50%);box-shadow:inset 0 0 0 2px #004b8d}
+.pay-jcb{gap:2px}.pay-jcb i{font-style:normal;color:#fff;border-radius:4px;padding:2px 5px;font-weight:900}
+.pay-jcb i:nth-child(1){background:#0b4ea2}.pay-jcb i:nth-child(2){background:#d22630}.pay-jcb i:nth-child(3){background:#009a44}
+.pay-mp{background:#00b1ea;color:#fff;text-transform:lowercase}
+.pay-picpay{background:#11c76f;color:#fff}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2565,7 +2579,7 @@
                         </svg>
                     </button>
                     <div class="relative flex items-center gap-2.5 shrink-0">
-                        <button type="button" id="brandLogoBtn" aria-label="Área admin" title="Área admin" class="relative w-11 h-11 rounded-full border-2 border-[#ffd166]/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer"><span class="admin-logo" aria-label="Área admin" title="Área admin"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 5.6v6.1c0 5-3.4 8.1-8 9.5-4.6-1.4-8-4.5-8-9.5V5.6L12 2.8Z" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="m7.2 13.2 1.5-4 2.2 2.6L12 8.6l1.1 3.2 2.2-2.6 1.5 4-1 2.6H8.2l-1-2.6Z" fill="#ffd166"/><path d="M8.6 17.4h6.8" stroke="#ffd166" stroke-width="1.5" stroke-linecap="round"/></svg><small>ADM</small></span></button>
+                        <button type="button" id="brandLogoBtn" aria-label="Área admin" title="Área admin" class="relative w-11 h-11 rounded-full border-2 border-emeraldNeon/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer"><span class="admin-logo" aria-label="Área admin" title="Área admin"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" fill="#67ff86" stroke="#67ff86" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 21h12" stroke="#67ff86" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
 
                         <button type="button" data-quick-edit="true" onclick="window.abrirSeletorRapido('logo')" title="Trocar foto de perfil do site"
                             class="quick-edit-btn hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-elevated hover:bg-emeraldNeon text-neonLight hover:text-obsidian border border-emeraldNeon/60 flex items-center justify-center text-[10px] shadow cursor-pointer transition">
@@ -2649,8 +2663,8 @@
 
         <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-2" aria-label="Bandeiras e formas de pagamento">
             <div class="pay-ribbon"><div class="pay-ribbon-track">
-                <div class="pay-ribbon-group"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners">Diners Club</span><span class="pay-badge pay-discover">DISC<b>O</b>VER</span><span class="pay-badge">JCB</span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge">Mercado Pago</span><span class="pay-badge">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
-                <div class="pay-ribbon-group" aria-hidden="true"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners">Diners Club</span><span class="pay-badge pay-discover">DISC<b>O</b>VER</span><span class="pay-badge">JCB</span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge">Mercado Pago</span><span class="pay-badge">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
+                <div class="pay-ribbon-group"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners"><span class="diners-c"></span>Diners Club</span><span class="pay-badge pay-discover">DISC<span class="disc-o"></span>VER</span><span class="pay-badge pay-jcb"><i>J</i><i>C</i><i>B</i></span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge pay-mp">mercado pago</span><span class="pay-badge pay-picpay">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
+                <div class="pay-ribbon-group" aria-hidden="true"><span class="pay-badge pay-pix">◆ Pix</span><span class="pay-badge pay-visa">VISA</span><span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span><span class="pay-badge pay-elo"><b>elo</b></span><span class="pay-badge pay-amex">AMEX</span><span class="pay-badge pay-hiper">Hipercard</span><span class="pay-badge">Hiper</span><span class="pay-badge pay-diners"><span class="diners-c"></span>Diners Club</span><span class="pay-badge pay-discover">DISC<span class="disc-o"></span>VER</span><span class="pay-badge pay-jcb"><i>J</i><i>C</i><i>B</i></span><span class="pay-badge">Aura</span><span class="pay-badge">Cabal</span><span class="pay-badge pay-mp">mercado pago</span><span class="pay-badge pay-picpay">PicPay</span><span class="pay-badge pay-boleto">▦ Boleto</span></div>
             </div></div>
         </section>
 
@@ -2738,13 +2752,13 @@
                     <span class="pay-badge pay-amex">AMEX</span>
                     <span class="pay-badge pay-hiper">Hipercard</span>
                     <span class="pay-badge">Hiper</span>
-                    <span class="pay-badge pay-diners">Diners Club</span>
-                    <span class="pay-badge pay-discover">DISC<b>O</b>VER</span>
-                    <span class="pay-badge">JCB</span>
+                    <span class="pay-badge pay-diners"><span class="diners-c"></span>Diners Club</span>
+                    <span class="pay-badge pay-discover">DISC<span class="disc-o"></span>VER</span>
+                    <span class="pay-badge pay-jcb"><i>J</i><i>C</i><i>B</i></span>
                     <span class="pay-badge">Aura</span>
                     <span class="pay-badge">Cabal</span>
-                    <span class="pay-badge">Mercado Pago</span>
-                    <span class="pay-badge">PicPay</span>
+                    <span class="pay-badge pay-mp">mercado pago</span>
+                    <span class="pay-badge pay-picpay">PicPay</span>
                     <span class="pay-badge pay-boleto">▦ Boleto</span>
                 </div>
                 <p class="mt-3">Cartão de crédito e débito, Pix e boleto nas lojas parceiras oficiais.</p>
@@ -3775,7 +3789,7 @@
                         <div class="p-4 sm:p-5 flex flex-col flex-1 gap-2">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldNeon">${esc(p.category)}</span>
-                                <button type="button" onclick="event.stopPropagation();window.abrirPerfilPublico('${esc(p.ownerUserId || 'virtus')}')" class="text-[10px] font-bold text-neonLight cursor-pointer hover:underline">${esc((profileById(p.ownerUserId || 'virtus') || {}).name || 'Virtus Shop')}${(profileById(p.ownerUserId || 'virtus') || {}).role === 'verificado' ? ' ' + seloVerificado() : ''}</button>
+                                <button type="button" onclick="event.stopPropagation();window.abrirPerfilPublico('${esc(p.ownerUserId || 'virtus')}')" class="text-[10px] font-bold text-neonLight cursor-pointer hover:underline">${esc((profileById(p.ownerUserId || 'virtus') || {}).name || 'Virtus Shop')}${((profileById(p.ownerUserId || 'virtus') || {}).role === 'verificado' || (profileById(p.ownerUserId || 'virtus') || {}).role === 'owner') ? ' ' + seloVerificado() : ''}</button>
                             </div>
                             <h3 class="text-sm font-bold text-white line-clamp-2 min-h-[2.5rem] leading-snug cursor-pointer hover:text-neonLight transition" onclick="window.abrirProduto('${p.id}')">${esc(p.name)}</h3>
                             <div class="mt-auto pt-2 space-y-0.5">
@@ -4644,6 +4658,7 @@
 
             // ===== PROFILE SHELL BRIDGE =====
             const PROFILE_ROLE_META = {
+                owner: { label: 'Owner', color: '#ffd166' },
                 user: { label: 'Usuário', color: '#a7b0ab' },
                 verificado: { label: 'Verificado', color: '#67ff86' },
                 influencer: { label: 'Influencer', color: '#ffd166' },
@@ -4666,7 +4681,7 @@
                 box.classList.remove('hidden');
                 memberSearchTimer = window.setTimeout(() => {
                     if (seq !== memberSearchSeq) return;
-                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, roleLabel: roleMeta(p.role).label, verified: p.role === 'verificado', photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
+                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner'), photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
                     const members = local.filter(m => (m.name + ' ' + m.email + ' ' + m.userId + ' ' + m.roleLabel).toLowerCase().includes(q.toLowerCase()));
                     if (!members.length) {
                         box.innerHTML = '<div style="padding:12px 14px;font-size:11px;color:#89928d">Nenhum membro encontrado.</div>';
@@ -4771,6 +4786,7 @@
             const PROFILES_KEY = 'virtus_profiles_v1';
             const CURRENT_PROFILE_KEY = 'virtus_current_profile';
             const PROFILE_ROLES = {
+                owner: { label: 'Owner', description: 'Dono da Virtus', tone: '#ffd166', rgb: '255, 209, 102' },
                 user: { label: 'Usuário', description: 'Conta padrão da Virtus', tone: '#a7b0ab', rgb: '167, 176, 171' },
                 verificado: { label: 'Verificado', description: 'Identidade confirmada', tone: '#67ff86', rgb: '103, 255, 134' },
                 influencer: { label: 'Influencer', description: 'Criador de conteúdo', tone: '#ffd166', rgb: '255, 209, 102' },
@@ -4788,7 +4804,7 @@
                     email: '',
                     bio: 'Sua loja de achados e tendências. Perfil conferido, vendedor original e confiável na plataforma.',
                     photoUrl: '#asset-logo',
-                    role: 'verificado',
+                    role: 'owner',
                     createdAt: '2026-12-30T12:00:00.000Z'
                 }];
             }
@@ -4796,6 +4812,7 @@
                 const saved = safeGetJSON(PROFILES_KEY, null);
                 profiles = Array.isArray(saved) && saved.length ? saved : seedProfiles();
                 if (!profiles.some(p => p.userId === 'virtus')) profiles.unshift(seedProfiles()[0]);
+                profiles.forEach(p => { if (p.userId === 'virtus') p.role = 'owner'; });
                 currentProfileId = '';
                 try { currentProfileId = localStorage.getItem(CURRENT_PROFILE_KEY) || ''; } catch (e) {}
                 if (!profiles.some(p => p.userId === currentProfileId)) currentProfileId = 'virtus';
@@ -4854,7 +4871,7 @@
                         ? '<img src="' + esc(photo) + '" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid ' + meta.tone + '" onerror="this.style.display=\'none\'">'
                         : '<span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid ' + meta.tone + ';color:' + meta.tone + ';font-weight:900">' + esc(profileInitials(p.name)) + '</span>';
                     return '<button type="button" class="follow-list-item" onclick="window.abrirPerfilPublico(\'' + esc(p.userId) + '\')">'
-                        + avatar + '<span><strong style="display:block;font-size:14px">' + esc(p.name) + (p.role === 'verificado' ? ' ' + verifiedSealHtml(14) : '') + '</strong>'
+                        + avatar + '<span><strong style="display:block;font-size:14px">' + esc(p.name) + ((p.role === 'verificado' || p.role === 'owner') ? ' ' + verifiedSealHtml(14) : '') + '</strong>'
                         + '<small style="color:#8a9d92">' + esc(meta.label) + ' · ID ' + esc(p.userId) + '</small></span></button>';
                 }).join('');
                 showProfileSystem(
@@ -4899,8 +4916,8 @@
             function roleGlyph(role, size) {
                 size = size || 16;
                 const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
-                if (role === 'admin') return open + '<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-                if (role === 'verificado') return open + '<path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                if (role === 'owner' || role === 'admin') return open + '<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+                if ((role === 'verificado' || role === 'owner')) return open + '<path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 if (role === 'influencer') return open + '<path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
                 return open + '<circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.7-3.7 3.5-5.8 7.2-5.8s6.5 2.1 7.2 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
             }
@@ -5034,7 +5051,7 @@
                     + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar')
                     + '<span class="ps-avatarStatus"></span></div>'
                     + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name">' + esc(profile.name) + '</h2>'
-                    + (profile.role === 'verificado' ? verifiedSealHtml(20) : '')
+                    + ((profile.role === 'verificado' || profile.role === 'owner') ? verifiedSealHtml(20) : '')
                     + psRoleBadgeHtml(profile.role, false) + '</div>'
                     + '<p class="ps-email">' + esc(profile.email || '') + '</p>'
                     + '<button type="button" class="ps-idButton" onclick="window.copiarIdPerfil(\'' + esc(profile.userId) + '\')" title="Copiar ID">'
@@ -5301,7 +5318,7 @@
                         + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '')
                         + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
                         + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(p.userId) + '</small></span>'
-                        + (p.role === 'verificado' ? verifiedSealHtml(16) : '')
+                        + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
                         + '<span style="color:#67ff86;font-size:11px;font-weight:800">Entrar</span></button>').join('')
                     + '</div></div></div>'
                     + '</section>'
@@ -5407,7 +5424,7 @@
                         + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
                         + avatar
                         + '<h1 style="margin:14px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em">' + esc(profile.name)
-                        + (profile.role === 'verificado' ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
+                        + ((profile.role === 'verificado' || profile.role === 'owner') ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
                         + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
                         + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(profile.userId) + '</span></div>'
@@ -5488,7 +5505,7 @@
                     const meta = roleMeta(p.role);
                     const isProtectedAdmin = p.role === 'admin';
                     const photo = p.photoUrl ? resolveAsset(p.photoUrl) : '';
-                    const options = ['user', 'verificado', 'influencer'].map(roleId =>
+                    const options = (p.userId === 'virtus' ? ['owner'] : ['user', 'verificado', 'influencer']).map(roleId =>
                         '<option value="' + roleId + '"' + (p.role === roleId ? ' selected' : '') + '>' + PROFILE_ROLES[roleId].label + '</option>').join('');
                     const action = isProtectedAdmin
                         ? '<div class="am-lockedRole"><strong>Cargo protegido</strong><span>Vinculado à conta Google autorizada</span></div>'
@@ -5502,7 +5519,7 @@
                         + '<div class="am-userMain"><span class="am-avatar" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
                         + (photo ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
                         + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
-                        + (p.role === 'verificado' ? verifiedSealHtml(16) : '')
+                        + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
                         + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + esc(meta.label) + '</span></div>'
                         + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
                         + '<span class="am-userMeta">ID ' + esc(p.userId) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
@@ -5513,7 +5530,7 @@
             window.atualizarMembrosAdmin = function () { renderAdminMembers(true); };
             window.alterarCargoMembro = function (userId, role) {
                 const profile = profileById(userId);
-                if (!profile || !['user', 'verificado', 'influencer'].includes(role)) return;
+                if (!profile || profile.userId === 'virtus' || !['user', 'verificado', 'influencer'].includes(role)) return;
                 profile.role = role;
                 profile.updatedAt = new Date().toISOString();
                 saveProfiles();
