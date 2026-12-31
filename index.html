@@ -2477,6 +2477,9 @@
 .follow-btn.is-following{color:#67ff86;background:rgba(103,255,134,.1)}
 .follow-list-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid #1e2c22;border-radius:16px;background:rgba(11,18,14,.94);color:#f4f5f2;cursor:pointer;text-align:left;font-family:inherit}
 .follow-list-item:hover{border-color:rgba(103,255,134,.45)}
+.admin-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:radial-gradient(circle at 50% 32%,rgba(255,209,102,.22),rgba(0,0,0,.92) 68%);color:#ffd166}
+.admin-logo svg{width:24px;height:24px}
+.admin-logo small{font-size:6px;font-weight:900;letter-spacing:.16em;line-height:1;margin-top:-2px}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2562,11 +2565,7 @@
                         </svg>
                     </button>
                     <div class="relative flex items-center gap-2.5 shrink-0">
-                        <button type="button" id="brandLogoBtn" class="relative w-11 h-11 rounded-full border-2 border-emeraldNeon/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer">
-                            <img class="site-logo-img w-full h-full object-cover" src="#asset-logo" alt="Logo Virtus"
-                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                            <svg class="site-logo-fallback hidden w-5 h-5 text-neonLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18 6 8l6 5 6-5 3 10Z"/></svg>
-                        </button>
+                        <button type="button" id="brandLogoBtn" aria-label="Área admin" title="Área admin" class="relative w-11 h-11 rounded-full border-2 border-[#ffd166]/80 bg-black overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(53,255,91,0.3)] cursor-pointer"><span class="admin-logo" aria-label="Área admin" title="Área admin"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 5.6v6.1c0 5-3.4 8.1-8 9.5-4.6-1.4-8-4.5-8-9.5V5.6L12 2.8Z" stroke="#ffd166" stroke-width="1.7" stroke-linejoin="round"/><path d="m7.2 13.2 1.5-4 2.2 2.6L12 8.6l1.1 3.2 2.2-2.6 1.5 4-1 2.6H8.2l-1-2.6Z" fill="#ffd166"/><path d="M8.6 17.4h6.8" stroke="#ffd166" stroke-width="1.5" stroke-linecap="round"/></svg><small>ADM</small></span></button>
 
                         <button type="button" data-quick-edit="true" onclick="window.abrirSeletorRapido('logo')" title="Trocar foto de perfil do site"
                             class="quick-edit-btn hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-elevated hover:bg-emeraldNeon text-neonLight hover:text-obsidian border border-emeraldNeon/60 flex items-center justify-center text-[10px] shadow cursor-pointer transition">
