@@ -4,6 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>window.__VIRTUS_ADMIN__ = true;</script>
+<script>
+(function(){
+  function valid(v){return /^\d{8}$/.test(String(v||''));}
+  function gen(taken){var n;do{var r=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296);n=String(10000000+(r%90000000));}while(taken[n]);return n;}
+  window.virtusNewNumericId=function(list){var taken={};(list||[]).forEach(function(p){if(p&&valid(p.numericId))taken[String(p.numericId)]=1;});return gen(taken);};
+  window.virtusEnsureNumericIds=function(list){var taken={},changed=false;(list||[]).forEach(function(p){if(p&&valid(p.numericId)&&!taken[String(p.numericId)])taken[String(p.numericId)]=1;else if(p&&p.numericId){p.numericId='';changed=true;}});(list||[]).forEach(function(p){if(p&&!valid(p.numericId)){p.numericId=gen(taken);taken[p.numericId]=1;changed=true;}});return changed;};
+  window.virtusDisplayId=function(profile){
+    if(!profile)return '';
+    if(valid(profile.numericId))return String(profile.numericId);
+    var list=null;try{list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'null');}catch(e){}
+    if(Array.isArray(list)){
+      var found=list.find(function(p){return p&&p.userId===profile.userId;});
+      if(found&&valid(found.numericId)){profile.numericId=String(found.numericId);return profile.numericId;}
+      window.virtusEnsureNumericIds(list);
+      found=list.find(function(p){return p&&p.userId===profile.userId;});
+      if(!found){profile.numericId=window.virtusNewNumericId(list);list.push(profile);}
+      else profile.numericId=String(found.numericId);
+      try{localStorage.setItem('virtus_profiles_v1',JSON.stringify(list));}catch(e){}
+      return profile.numericId;
+    }
+    profile.numericId=window.virtusNewNumericId([profile]);
+    try{localStorage.setItem('virtus_profiles_v1',JSON.stringify([profile]));}catch(e){}
+    return profile.numericId;
+  };
+})();
+</script>
     <title>Virtus Shop — Sua Loja de Achados e Tendências</title>
     <meta name="description" content="Virtus Shop — sua loja de achados e tendências. Tudo o que você precisa em um só lugar.">
     <meta name="theme-color" content="#050706">
@@ -2931,7 +2957,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             <div class="vm-member-card">
                 <span class="vm-member-avatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
                 <strong id="menuMemberName">Virtus Shop</strong>
-                <small id="menuMemberId">ID virtus</small>
+                <small id="menuMemberId">ID ••••••••</small>
                 <span id="menuMemberRole" class="vm-member-role"></span>
                 <span id="menuMemberPlan"></span>
             </div>
@@ -4118,7 +4144,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const nameEl = $('menuMemberName'), idEl = $('menuMemberId'), roleEl = $('menuMemberRole'), img = $('menuMemberImg'), initial = $('menuMemberInitial');
                 if (!nameEl) return;
                 nameEl.textContent = profile.name || 'Membro Virtus';
-                idEl.textContent = 'ID ' + (profile.userId || '');
+                idEl.textContent = 'ID ' + window.virtusDisplayId(profile);
                 const roles = { owner: ['Fundador', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
                 const role = roles[profile.role] || roles.user;
                 roleEl.innerHTML = window.virtusCargoIcon(profile.role || 'user', 14) + role[0]; roleEl.style.color = role[1];
@@ -5047,8 +5073,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 box.classList.remove('hidden');
                 memberSearchTimer = window.setTimeout(() => {
                     if (seq !== memberSearchSeq) return;
-                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner'), photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
-                    const members = local.filter(m => (m.name + ' ' + m.email + ' ' + m.userId + ' ' + m.roleLabel).toLowerCase().includes(q.toLowerCase()));
+                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, numericId: window.virtusDisplayId(p), roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner'), photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
+                    const members = local.filter(m => (m.name + ' ' + m.email + ' ' + m.userId + ' ' + m.numericId + ' ' + m.roleLabel).toLowerCase().includes(q.toLowerCase()));
                     if (!members.length) {
                         box.innerHTML = '<div style="padding:12px 14px;font-size:11px;color:#89928d">Nenhum membro encontrado.</div>';
                         return;
@@ -5060,7 +5086,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 (m.photoUrl ? '<img src="' + esc(m.photoUrl) + '" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(103,255,134,.55);flex:0 0 auto">' : '<span style="width:42px;height:42px;border-radius:50%;background:rgba(103,255,134,.14);border:1.5px solid rgba(103,255,134,.55);color:#67ff86;font-weight:900;font-size:13px;display:grid;place-items:center;flex:0 0 auto">' + esc(profileInitials(m.name)) + '</span>') +
                                 '<span style="min-width:0;flex:1">' +
                                     '<span style="display:block;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.name) + (m.verified ? ' ' + seloVerificado() : '') + '</span>' +
-                                    '<span style="display:block;font-size:11px;color:#a1a1aa">' + esc(m.roleLabel) + ' · ID ' + esc(m.userId) + '</span>' +
+                                    '<span style="display:block;font-size:11px;color:#a1a1aa">' + esc(m.roleLabel) + ' · ID ' + esc(m.numericId) + '</span>' +
                                 '</span>' +
                             '</button>'
                         ).join('') +
@@ -5344,6 +5370,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         p.socialPlan = socialPlanMeta(p.socialPlan) ? p.socialPlan : 'gratuito';
                     }
                 });
+                window.virtusEnsureNumericIds(profiles);
+                safeSetJSON(PROFILES_KEY, profiles);
                 currentProfileId = '';
                 try { currentProfileId = localStorage.getItem(CURRENT_PROFILE_KEY) || ''; } catch (e) {}
                 if (!profiles.some(p => p.userId === currentProfileId)) currentProfileId = 'virtus';
@@ -5353,6 +5381,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 try { localStorage.setItem(CURRENT_PROFILE_KEY, currentProfileId); } catch (e) {}
             }
             function profileById(id) { return profiles.find(p => p.userId === id) || null; }
+            function displayId(profile) { return window.virtusDisplayId(profile); }
             function currentProfile() { return profileById(currentProfileId); }
             function roleMeta(role) { return PROFILE_ROLES[role] || PROFILE_ROLES.user; }
             // ----- seguidores (local, sem numeros inventados) -----
@@ -5403,7 +5432,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         : '<span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid ' + meta.tone + ';color:' + meta.tone + ';font-weight:900">' + esc(profileInitials(p.name)) + '</span>';
                     return '<button type="button" class="follow-list-item" onclick="window.abrirPerfilPublico(\'' + esc(p.userId) + '\')">'
                         + avatar + '<span><strong style="display:block;font-size:14px">' + esc(p.name) + ((p.role === 'verificado' || p.role === 'owner') ? ' ' + verifiedSealHtml(14) : '') + '</strong>'
-                        + '<small style="color:#8a9d92">' + esc(meta.label) + ' · ID ' + esc(p.userId) + (profilePlan(p) ? ' · Plano ' + esc(profilePlan(p).shortName) : '') + '</small></span></button>';
+                        + '<small style="color:#8a9d92">' + esc(meta.label) + ' · ID ' + esc(displayId(p)) + (profilePlan(p) ? ' · Plano ' + esc(profilePlan(p).shortName) : '') + '</small></span></button>';
                 }).join('');
                 showProfileSystem(
                     '<main style="min-height:100vh;background:#050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
@@ -5565,7 +5594,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true) + '</span>'
                     + (preview.plan ? planBadgeHtml(preview.plan, true) : '') + '</div>'
                     + '<p class="ps-previewBio" id="psPreviewBio">' + esc(preview.bio) + '</p>'
-                    + '<div class="ps-previewMeta"><div><span>ID</span><strong>' + esc(preview.userId) + '</strong></div>'
+                    + '<div class="ps-previewMeta"><div><span>ID</span><strong>' + esc(preview.numericId || preview.userId) + '</strong></div>'
                     + '<div><span>Cargo</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong></div>'
                     + '<div style="grid-column:1/-1"><span>Plano</span><strong>' + esc(planMeta(preview.plan) ? planMeta(preview.plan).name : 'Sem plano ativo') + '</strong></div></div>'
                     + '<div class="ps-previewFooter"><span><i></i>Perfil ativo na Virtus Shop</span></div>'
@@ -5580,7 +5609,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const meta = roleMeta(editing ? form.role : profile.role);
                 return '<div class="ps-cover"><span class="ps-coverGlow"></span><span class="ps-coverGrid"></span>'
                     + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span>'
-                    + '<span class="ps-coverId">' + esc(profile.userId) + '</span></div></div>'
+                    + '<span class="ps-coverId">ID ' + esc(displayId(profile)) + '</span></div></div>'
                     + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
                     + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar')
                     + '<span class="ps-avatarStatus"></span></div>'
@@ -5589,7 +5618,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + psRoleBadgeHtml(profile.role, false) + profilePlanBadgeHtml(profile, false) + '</div>'
                     + '<p class="ps-email">' + esc(profile.email || '') + '</p>'
                     + '<button type="button" class="ps-idButton" onclick="window.copiarIdPerfil(\'' + esc(profile.userId) + '\')" title="Copiar ID">'
-                    + '<span class="ps-idLabel">ID</span><span class="ps-idValue">' + esc(profile.userId) + '</span>' + psIcon('copy', 14) + '</button></div>'
+                    + '<span class="ps-idLabel">ID</span><span class="ps-idValue">' + esc(displayId(profile)) + '</span>' + psIcon('copy', 14) + '</button></div>'
                     + (!editing ? '<button type="button" class="ps-editBtn" onclick="window.editarMeuPerfil()">' + psIcon('edit', 16) + 'Editar perfil</button>' : '')
                     + '</div><div class="ps-divider"></div>';
             }
@@ -5609,6 +5638,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const meta = roleMeta(profile.role);
                 const preview = {
                     userId: profile.userId,
+                    numericId: displayId(profile),
                     name: profile.name || '',
                     bio: profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.',
                     photoUrl: profile.photoUrl || '',
@@ -5655,6 +5685,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 let selectedFileName = '';
                 const preview = {
                     userId: profile.userId,
+                    numericId: displayId(profile),
                     name: form.name || 'Seu nome',
                     bio: form.bio || 'Sua bio aparece aqui para todos que visitarem seu perfil.',
                     photoUrl: form.photoUrl,
@@ -5823,7 +5854,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.voltarMeuPerfil = function () { renderProfileWithSkeleton(renderMyProfile); };
 
             function renderCreateProfile() {
-                const preview = { userId: 'VS-••••-••••-••••', name: 'Seu nome', bio: 'Sua bio aparece aqui para todos que visitarem seu perfil.', photoUrl: '', role: 'user', plan: 'cliente' };
+                const preview = { userId: '••••••••', numericId: '••••••••', name: 'Seu nome', bio: 'Sua bio aparece aqui para todos que visitarem seu perfil.', photoUrl: '', role: 'user', plan: 'cliente' };
                 const meta = roleMeta('user');
                 showProfileSystem(
                     '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
@@ -5864,7 +5895,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + profiles.map(p => '<button type="button" onclick="window.entrarContaPerfil(\'' + esc(p.userId) + '\')" class="ps-idButton" style="justify-content:flex-start;width:100%;padding:10px 12px;border-radius:14px">'
                         + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '')
                         + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
-                        + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(p.userId) + '</small></span>'
+                        + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(displayId(p)) + '</small></span>'
                         + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
                         + '<span style="color:#67ff86;font-size:11px;font-weight:800">Entrar</span></button>').join('')
                     + '</div></div></div>'
@@ -5900,14 +5931,14 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     setErr('profileCreateEmailError', email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Informe um e-mail válido.' : '');
                     setErr('profileCreatePhotoError', photoUrl && !/^https?:\/\//i.test(photoUrl) ? 'Use uma URL http(s) ou uma imagem enviada.' : '');
                     if (!valid) return;
-                    const profile = { userId: makeUserId(), name, email, bio, photoUrl, role: 'user', plan: 'cliente', socialPlan: 'gratuito', planActivatedAt: new Date().toISOString(), createdAt: new Date().toISOString() };
+                    const profile = { userId: makeUserId(), numericId: window.virtusNewNumericId(profiles), name, email, bio, photoUrl, role: 'user', plan: 'cliente', socialPlan: 'gratuito', planActivatedAt: new Date().toISOString(), createdAt: new Date().toISOString() };
                     profiles.push(profile);
                     currentProfileId = profile.userId;
                     saveProfiles();
                     syncProfileBubble();
                     renderAdminMembers();
                     renderMyProfile();
-                    psToast('Conta criada! Teu ID é ' + profile.userId, 'success');
+                    psToast('Conta criada! Teu ID é ' + profile.numericId, 'success');
                 });
             }
             window.criarContaPerfil = function () { renderProfileWithSkeleton(renderCreateProfile); };
@@ -5921,7 +5952,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             };
             window.copiarIdPerfil = function (userId) {
                 if (navigator.clipboard) {
-                    navigator.clipboard.writeText(userId)
+                    navigator.clipboard.writeText(displayId(profileById(userId) || { userId }))
                         .then(() => psToast('ID copiado para a área de transferência.', 'success'))
                         .catch(() => psToast('Não foi possível copiar o ID.', 'error'));
                 } else {
@@ -5974,7 +6005,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + ((profile.role === 'verificado' || profile.role === 'owner') ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
                         + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
-                        + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(profile.userId) + '</span>'
+                        + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(displayId(profile)) + '</span>'
                         + profilePlanBadgeHtml(profile, false) + '</div>'
                         + (profile.bio ? '<p style="margin:16px 0 0;color:#c9d6cd;font-size:15px;line-height:1.6;max-width:560px">' + esc(profile.bio) + '</p>' : '')
                         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
@@ -6142,7 +6173,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="plan-price"><strong>' + esc(plan.price) + '</strong><span>' + esc(plan.period) + ' · ativação via Pix com o suporte</span></div>'
                     + '<p style="margin:14px 0 0;color:#aebbb2;font-size:14px;line-height:1.65">A ativação é feita com o suporte via Pix, pelo valor do plano, para não gerar cobrança errada nem ativar antes da confirmação. Teu plano social atual continua como está até a confirmação.</p>'
                     + '<div class="plan-modal-steps">'
-                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede o plano social <strong>' + esc(plan.name) + ' (' + esc(plan.price) + esc(plan.period) + ')</strong> para o ID <strong>' + esc(profile.userId) + '</strong> (o mesmo do Virtus Shop e do Virtus Social).</span></div>'
+                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede o plano social <strong>' + esc(plan.name) + ' (' + esc(plan.price) + esc(plan.period) + ')</strong> para o ID <strong>' + esc(displayId(profile)) + '</strong> (o mesmo do Virtus Shop e do Virtus Social).</span></div>'
                     + '<div class="plan-modal-step"><b>2</b><span>O suporte envia as instruções de pagamento via Pix no valor de ' + esc(plan.price) + '.</span></div>'
                     + '<div class="plan-modal-step"><b>3</b><span>Com o pagamento confirmado, o plano e o selo ' + esc(plan.shortName) + ' são liberados no teu perfil social.</span></div>'
                     + '</div>'
@@ -6157,7 +6188,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const profile = currentProfile();
                 const plan = socialPlanMeta(planId);
                 if (!profile || !plan) return;
-                const text = 'Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix com o suporte. Meu perfil: ' + profile.name + ' · ID ' + profile.userId;
+                const text = 'Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix com o suporte. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile);
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(text)
                         .then(() => psToast('Pedido de assinatura copiado.', 'success'))
@@ -6170,7 +6201,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 window.fecharAssinaturaPlano();
                 const whatsapp = typeof socialConfig !== 'undefined' && socialConfig ? String(socialConfig.whatsapp || '').trim() : '';
                 if (whatsapp && profile && plan) {
-                    const text = encodeURIComponent('Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix. Meu perfil: ' + profile.name + ' · ID ' + profile.userId);
+                    const text = encodeURIComponent('Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile));
                     const base = whatsapp.indexOf('http') === 0 ? whatsapp : 'https://wa.me/' + whatsapp.replace(/\D/g, '');
                     window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener');
                     return;
@@ -6222,7 +6253,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="plan-price"><strong>' + esc(plan.price) + '</strong><span>' + esc(plan.period) + '</span></div>'
                     + '<p style="margin:14px 0 0;color:#aebbb2;font-size:14px;line-height:1.65">A assinatura paga ainda é confirmada manualmente para não gerar cobrança errada. Teu plano atual continua como está até o pagamento ser confirmado.</p>'
                     + '<div class="plan-modal-steps">'
-                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede a assinatura do plano <strong>' + esc(plan.name) + '</strong> para o ID <strong>' + esc(profile.userId) + '</strong>.</span></div>'
+                    + '<div class="plan-modal-step"><b>1</b><span>Chama o suporte e pede a assinatura do plano <strong>' + esc(plan.name) + '</strong> para o ID <strong>' + esc(displayId(profile)) + '</strong>.</span></div>'
                     + '<div class="plan-modal-step"><b>2</b><span>O suporte envia as instruções de pagamento via Pix e confirma o recebimento.</span></div>'
                     + '<div class="plan-modal-step"><b>3</b><span>Com o pagamento confirmado, o selo ' + esc(plan.shortName) + ' é liberado no teu perfil.</span></div>'
                     + '</div>'
@@ -6237,7 +6268,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const profile = currentProfile();
                 const plan = planMeta(planId);
                 if (!profile || !plan) return;
-                const text = 'Quero assinar o plano ' + plan.name + ' (' + plan.price + ' ' + plan.period + ') na Virtus Shop. Meu perfil: ' + profile.name + ' · ID ' + profile.userId;
+                const text = 'Quero assinar o plano ' + plan.name + ' (' + plan.price + ' ' + plan.period + ') na Virtus Shop. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile);
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(text)
                         .then(() => psToast('Pedido de assinatura copiado.', 'success'))
@@ -6252,7 +6283,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 window.fecharAssinaturaPlano();
                 const whatsapp = typeof socialConfig !== 'undefined' && socialConfig ? String(socialConfig.whatsapp || '').trim() : '';
                 if (whatsapp && profile && plan) {
-                    const text = encodeURIComponent('Quero assinar o plano ' + plan.name + ' (' + plan.price + ' ' + plan.period + ') na Virtus Shop. Meu perfil: ' + profile.name + ' · ID ' + profile.userId);
+                    const text = encodeURIComponent('Quero assinar o plano ' + plan.name + ' (' + plan.price + ' ' + plan.period + ') na Virtus Shop. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile));
                     const base = whatsapp.indexOf('http') === 0 ? whatsapp : 'https://wa.me/' + whatsapp.replace(/\D/g, '');
                     window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener');
                     return;
@@ -6280,7 +6311,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (identity && me) {
                     identity.innerHTML = '<div class="am-identityMain"><span class="am-identityAvatar">' + esc(profileInitials(me.name)) + '</span>'
                         + '<div><strong>' + esc(me.name || 'Administrador') + '</strong><span>' + esc(me.email || '—') + '</span></div></div>'
-                        + '<div class="am-identityMeta"><span><b>ID</b> ' + esc(me.userId || '—') + '</span>'
+                        + '<div class="am-identityMeta"><span><b>ID</b> ' + esc(displayId(me)) + '</span>'
                         + '<span><b>Acesso</b> Conta local vinculada</span></div>';
                 }
                 if (showSkeleton) {
@@ -6291,7 +6322,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     return;
                 }
                 const q = String(($('adminMemberSearch') || {}).value || '').trim().toLowerCase();
-                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, p.role, roleMeta(p.role).label, profilePlan(p) ? profilePlan(p).name : ''].join(' ').toLowerCase().includes(q));
+                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, displayId(p), p.role, roleMeta(p.role).label, profilePlan(p) ? profilePlan(p).name : ''].join(' ').toLowerCase().includes(q));
                 const count = $('adminMembersCount');
                 if (count) count.textContent = filtered.length + ' usuário(s)';
                 if (!filtered.length) {
@@ -6328,7 +6359,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12) + esc(meta.label) + '</span>'
                         + profilePlanBadgeHtml(p, true) + socialPlanBadgeHtml(p, true) + '</div>'
                         + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
-                        + '<span class="am-userMeta">ID ' + esc(p.userId) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
+                        + '<span class="am-userMeta">ID ' + esc(displayId(p)) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
                         + '</div></div>'
                         + '<div class="am-userAction">' + action + '</div></article>';
                 }).join('') + '</div>';
@@ -6855,7 +6886,8 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
 function loadJSON(k,f){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v;}catch(e){return f;}}
-function profiles(){var p=loadJSON('virtus_profiles_v1',[]);if(!Array.isArray(p)||!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'#asset-logo',role:'owner',plan:'revendedor-pro'}];return p;}
+function profiles(){var stored=loadJSON('virtus_profiles_v1',null);var p=stored;if(!Array.isArray(p)||!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'#asset-logo',role:'owner',plan:'revendedor-pro'}];if(window.virtusEnsureNumericIds(p)&&Array.isArray(stored)&&stored.length){try{localStorage.setItem('virtus_profiles_v1',JSON.stringify(p));}catch(e){}}return p;}
+function numId(p){return window.virtusDisplayId(p);}
 function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return profiles().some(function(p){return p.userId===id;})?id:profiles()[0].userId;}
 function profile(id){return profiles().find(function(p){return p.userId===id;})||null;}
 function me(){return profile(meId());}
@@ -6919,10 +6951,10 @@ function renderFeed(){var posts=allPosts();var html='<div class="vsoc-wrap">'+st
  if(!posts.length)html+='<div class="vsoc-empty"><div style="font-size:44px">✦</div><h3>O feed está começando</h3><p>Ainda não há posts dos membros neste navegador — sem conteúdo inventado, só o real.</p>'+(canCreateContent()?'<button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar(\'post\')">+ Publicar primeiro post</button>':'<button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar(\'story\')">+ Postar Story</button><div><button type="button" class="vsoc-ghost" onclick="window.vsocGo(\'planos\')">✦ Conhecer o Plano Criador</button></div>')+'</div>';
  else html+=posts.map(postCard).join('');
  $('vsocMain').innerHTML=html+'</div>';}
-function renderExplore(){var q=exploreQ.toLowerCase();var members=profiles().filter(function(p){return !q||(p.name+' '+username(p)+' '+p.userId).toLowerCase().indexOf(q)>-1;});
+function renderExplore(){var q=exploreQ.toLowerCase();var members=profiles().filter(function(p){return !q||(p.name+' '+username(p)+' '+p.userId+' '+numId(p)).toLowerCase().indexOf(q)>-1;});
  var items=allPosts().concat(data().reels).filter(function(x){return !q||String(x.caption||'').toLowerCase().indexOf(q)>-1||username(profile(x.authorId)||{}).indexOf(q)>-1;}).sort(function(a,b){return b.createdAt-a.createdAt;});
  var html='<div class="vsoc-wrap"><input class="vsoc-search" placeholder="Buscar membros, posts e reels…" value="'+esc(exploreQ)+'" oninput="window.vsocBuscar(this.value)">'
- +'<h3 style="margin:4px 0 8px">Membros</h3>'+members.map(function(p){return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1;min-width:0"><button type="button" class="vsoc-user" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+esc(username(p))+seal(p)+'</button><div class="vsoc-sub">'+esc(p.name)+' · '+esc(roleInfo(p)[0])+'</div></div>'+followBtn(p.userId)+'</div>';}).join('')
+ +'<h3 style="margin:4px 0 8px">Membros</h3>'+members.map(function(p){return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1;min-width:0"><button type="button" class="vsoc-user" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+esc(username(p))+seal(p)+'</button><div class="vsoc-sub">'+esc(p.name)+' · '+esc(roleInfo(p)[0])+' · ID '+esc(numId(p))+'</div></div>'+followBtn(p.userId)+'</div>';}).join('')
  +'<h3 style="margin:20px 0 10px">Descobrir</h3>';
  if(!items.length)html+='<div class="vsoc-empty"><h3>Nada por aqui ainda</h3><p>Quando os membros publicarem posts e reels, eles aparecem nesta grade.</p></div>';
  else html+='<div class="vsoc-grid">'+items.map(function(x){return '<button type="button" class="vsoc-tile" onclick="window.vsocAbrirItem(\''+esc(x.id)+'\')">'+mediaHtml(x)+(x.mediaType==='video'?'<i>▷</i>':'')+'</button>';}).join('')+'</div>';
@@ -6959,7 +6991,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  +'<div class="vsoc-pbody"><div class="vsoc-pava-wrap"><div class="vsoc-pava">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').trim().charAt(0).toUpperCase())+'</span>')+'</div>'
  +'<span class="vsoc-status'+(own?' on':'')+'" title="'+(own?'Online agora':'Membro Virtus')+'"></span></div>'
  +'<div class="vsoc-pname">'+esc(p.name)+seal(p)+'</div>'
- +'<div class="vsoc-puser"><b>@'+esc(username(p))+'</b> · ID '+esc(p.userId)+' · <span style="color:'+ri[1]+';font-weight:900">'+esc(ri[0])+'</span></div>'
+ +'<div class="vsoc-puser"><b>@'+esc(username(p))+'</b> · ID '+esc(numId(p))+' · <span style="color:'+ri[1]+';font-weight:900">'+esc(ri[0])+'</span></div>'
  +'<div class="vsoc-pstats">'
  +'<button type="button" onclick="window.vsocTab(\'posts\')"><strong>'+(posts.length+reels.length)+'</strong><span>posts</span></button>'
  +'<button type="button" onclick="window.vsocListaPessoas(\''+esc(id)+'\',\'seguidores\')"><strong>'+followers(id).length+'</strong><span>seguidores</span></button>'
@@ -6974,7 +7006,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  +'<div class="vsoc-proles">'+roles+'</div>'
  +'<div class="vsoc-pmeta">'
  +(since?'<div>Membro desde<b>'+esc(since)+'</b></div>':'')
- +'<div>ID Virtus Shop<b>'+esc(p.userId)+'</b></div>'
+ +'<div>ID Virtus Shop<b>'+esc(numId(p))+'</b></div>'
  +(p.storeName?'<div>Conexão · Loja<b>🛍️ '+esc(p.storeName)+'</b></div>':'')
  +'<div>Plano Social<b>'+esc(socialName)+'</b></div>'
  +'</div></div>'
@@ -7005,7 +7037,7 @@ function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=so
    +'<p class="plan-tagline">'+esc(plan.tagline)+'</p><ul class="plan-benefits">'+ben+'</ul>'+btn+'</article>';}).join('');
  $('vsocMain').innerHTML='<div class="vsoc-wrap" style="max-width:1040px"><span class="ps-eyebrow">VIRTUS SOCIAL</span>'
  +'<h3 style="font-size:27px;margin:8px 0 6px">Teu nível no <span style="color:#ff4d8d">Social.</span></h3>'
- +'<p class="vsoc-sub" style="font-size:13px;line-height:1.6;margin:0 0 18px">Planos do Virtus Social, separados dos planos do Marketplace. O ID é o mesmo do Virtus Shop: <strong style="color:#f4f7f3">ID '+esc(meId())+'</strong>. Plano atual: <strong style="color:#f4f7f3">'+esc((plans[cur]||{}).name||cur)+'</strong>'+socialPill(me())+'</p>'
+ +'<p class="vsoc-sub" style="font-size:13px;line-height:1.6;margin:0 0 18px">Planos do Virtus Social, separados dos planos do Marketplace. O ID é o mesmo do Virtus Shop: <strong style="color:#f4f7f3">ID '+esc(numId(me()))+'</strong>. Plano atual: <strong style="color:#f4f7f3">'+esc((plans[cur]||{}).name||cur)+'</strong>'+socialPill(me())+'</p>'
  +'<div class="plans-grid">'+cards+'</div>'
  +'<p class="plans-footnote">Planos sociais pagos: R$ 1,99 / R$ 4,99 / R$ 9,90 por mês, ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
 window.vsocAssinarPlano=function(id){if(id==='gratuito'){saveProfileFields({socialPlan:'gratuito'});toast('Plano Social Gratuito ativo pelo login.');render();return;}
@@ -7058,7 +7090,7 @@ var editMedia={banner:null,avatarGif:null};
 window.vsocEditarPerfil=function(){var p=me();var rank=socialRank(p);editMedia={banner:null,avatarGif:null};
  var colors=['#67ff86','#ff4d8d','#a855f7','#4da3ff','#f5c542','#ff7d3c','#2dd4bf','#f4f7f3'];
  var cur=/^#[0-9a-fA-F]{6}$/.test(p.socialColor||'')?p.socialColor:'#67ff86';
- var html='<h3>Editar perfil social</h3><p class="vsoc-editnote">ID '+esc(p.userId)+' · Plano Social <strong style="color:#f4f7f3">'+esc((window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'')+'</strong>'+socialPill(p)+'</p>'
+ var html='<h3>Editar perfil social</h3><p class="vsoc-editnote">ID '+esc(numId(p))+' · Plano Social <strong style="color:#f4f7f3">'+esc((window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'')+'</strong>'+socialPill(p)+'</p>'
  +'<label class="vsoc-editlabel">Banner do perfil '+(rank>=3?'· imagem ou GIF':rank>=2?'· apenas imagem (GIF no Criador Pro)':'· Plano Criador')+'</label>'
  +(rank>=2?'<img class="vsoc-preview" id="vsocEditBannerPrev" src="'+esc(p.socialBanner||'')+'" alt="" style="display:'+(p.socialBanner?'block':'none')+'">'
    +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#ff9ec7">📁 Enviar banner '+(rank>=3?'(imagem ou GIF)':'(apenas imagem)')+'<input type="file" accept="image/*" style="display:none" onchange="window.vsocEditFile(this,\'banner\')"></label>'
@@ -7113,7 +7145,7 @@ window.vsocComentar=function(id){var inp=$('vsocCommentInput');var text=(inp.val
  if(item)pushActivity(d,'comment',item.authorId,text.slice(0,80));
  if(save(d)){window.vsocComentarios(id);}};
 window.vsocListaPessoas=function(id,tipo){var ids=tipo==='seguidores'?followers(id):following(id);
- openSheet('<h3>'+(tipo==='seguidores'?'Seguidores':'Seguindo')+'</h3>'+(ids.length?ids.map(function(x){var p=profile(x);if(!p)return '';return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocFecharSheet();window.vsocPerfil(\''+esc(x)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong>'+seal(p)+'<div class="vsoc-sub">'+esc(p.name)+'</div></div>'+followBtn(x)+'</div>';}).join(''):'<p class="vsoc-sub">Ninguém aqui ainda.</p>')
+ openSheet('<h3>'+(tipo==='seguidores'?'Seguidores':'Seguindo')+'</h3>'+(ids.length?ids.map(function(x){var p=profile(x);if(!p)return '';return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocFecharSheet();window.vsocPerfil(\''+esc(x)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong>'+seal(p)+'<div class="vsoc-sub">'+esc(p.name)+' · ID '+esc(numId(p))+'</div></div>'+followBtn(x)+'</div>';}).join(''):'<p class="vsoc-sub">Ninguém aqui ainda.</p>')
  +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
 window.vsocMensagem=function(id){var d=data();var key=[meId(),id].sort().join('|');var msgs=d.messages[key]||[];var p=profile(id);
  openSheet('<h3>Mensagem · @'+esc(username(p))+'</h3><p class="vsoc-sub">Conversa guardada neste navegador.</p>'
