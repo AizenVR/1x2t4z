@@ -189,7 +189,2249 @@
         /* perfil publico local */
         .profile-cover{height:150px;background-image:linear-gradient(rgba(5,8,6,.35),rgba(5,8,6,.88)),var(--asset-banner-fundo);background-size:cover;background-position:center}
         .profile-avatar-ring{border:2px solid #67ff86;box-shadow:0 0 0 4px rgba(103,255,134,.14),0 14px 34px rgba(0,0,0,.4)}
-    </style>
+    
+        /* ===== LAYOUT PERFIL: ProfileScreen.module.css (prefixo ps-) ===== */
+.ps-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #040705;
+  color: #f3f7f4;
+  font-family: "Segoe UI", Arial, sans-serif;
+  isolation: isolate;
+}
+
+.ps-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(32, 201, 75, .08), transparent 70%),
+    linear-gradient(180deg, #050806 0%, #040705 55%, #050906 100%);
+}
+
+.ps-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: .72;
+  will-change: transform;
+  animation: ps-orbFloat 18s ease-in-out infinite;
+}
+
+.ps-orbOne {
+  top: -240px;
+  left: -180px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(103, 255, 134, .22), rgba(103, 255, 134, .04) 48%, transparent 70%);
+}
+
+.ps-orbTwo {
+  top: 14%;
+  right: -260px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(255, 125, 134, .12), rgba(255, 209, 102, .04) 48%, transparent 70%);
+  animation-delay: -6s;
+}
+
+.ps-orbThree {
+  bottom: -380px;
+  left: 28%;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(circle, rgba(54, 190, 102, .14), rgba(103, 255, 134, .03) 50%, transparent 72%);
+  animation-delay: -11s;
+}
+
+.ps-grid {
+  position: absolute;
+  inset: -64px;
+  background-image:
+    linear-gradient(rgba(103, 255, 134, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 255, 134, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 16%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, #000 16%, transparent 78%);
+  animation: ps-gridDrift 24s linear infinite;
+}
+
+.ps-beam {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 56vw;
+  height: 150vh;
+  background: linear-gradient(180deg, transparent, rgba(103, 255, 134, .055) 35%, transparent);
+  transform: translateX(-50%) rotate(24deg);
+  filter: blur(20px);
+  animation: ps-beamSway 14s ease-in-out infinite;
+}
+
+.ps-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(103, 255, 134, .72);
+  box-shadow: 0 0 14px rgba(103, 255, 134, .65);
+  animation: ps-particleRise 16s linear infinite;
+}
+
+.ps-particleOne { left: 12%; top: 68%; animation-delay: -2s; }
+.ps-particleTwo { left: 82%; top: 46%; animation-delay: -7s; animation-duration: 19s; }
+.ps-particleThree { left: 68%; top: 78%; animation-delay: -11s; animation-duration: 14s; }
+.ps-particleFour { left: 26%; top: 34%; animation-delay: -5s; animation-duration: 21s; }
+
+.ps-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  max-width: 1320px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 22px clamp(18px, 4vw, 44px);
+}
+
+.ps-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  color: #f4f5f2;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ps-brandMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(103, 255, 134, .45);
+  border-radius: 50%;
+  background: #071009;
+  box-shadow: 0 0 24px rgba(103, 255, 134, .16);
+}
+
+.ps-brandMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ps-brandText {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.ps-brandText b {
+  color: #67ff86;
+  font-weight: 800;
+}
+
+.ps-topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ps-accountPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(103, 255, 134, .18);
+  border-radius: 999px;
+  background: rgba(10, 17, 12, .64);
+  color: #a9b5ae;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.ps-accountPill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #67ff86;
+  box-shadow: 0 0 10px rgba(103, 255, 134, .75);
+  animation: ps-statusPulse 2.2s ease-in-out infinite;
+}
+
+.ps-ghostBtn {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 12px;
+  background: rgba(10, 16, 12, .66);
+  color: #dfe7e1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.ps-ghostBtn:hover {
+  border-color: rgba(103, 255, 134, .45);
+  background: rgba(17, 28, 20, .85);
+  color: #67ff86;
+  transform: translateY(-1px);
+}
+
+.ps-logoutBtn:hover {
+  border-color: rgba(255, 125, 134, .45);
+  color: #ff9ba2;
+}
+
+.ps-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: 1180px;
+  min-height: calc(100vh - 92px);
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 10px clamp(18px, 4vw, 36px) 54px;
+}
+
+.ps-intro {
+  margin-bottom: 24px;
+  text-align: center;
+  animation: ps-riseIn .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ps-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #67ff86;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.ps-eyebrow::before,
+.ps-eyebrow::after {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(103, 255, 134, .55));
+  content: "";
+}
+
+.ps-eyebrow::after {
+  transform: rotate(180deg);
+}
+
+.ps-title {
+  margin: 0;
+  color: #f4f7f3;
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.ps-title em {
+  color: #67ff86;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.ps-subtitle {
+  margin: 11px 0 0;
+  color: #81908a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ps-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 22px;
+  align-items: start;
+}
+
+.ps-editorCard,
+.ps-previewCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(14, 21, 16, .95), rgba(6, 10, 7, .97));
+  box-shadow: 0 36px 110px rgba(0, 0, 0, .58), inset 0 1px rgba(255, 255, 255, .045);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  animation: ps-riseIn .58s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ps-previewCard {
+  position: sticky;
+  top: 22px;
+  animation-delay: .08s;
+}
+
+.ps-cover {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  background:
+    radial-gradient(520px 220px at 18% 14%, rgba(var(--tone-rgb), .3), transparent 68%),
+    radial-gradient(440px 220px at 88% 95%, rgba(103, 255, 134, .11), transparent 70%),
+    linear-gradient(120deg, #08140d 0%, #07100a 48%, #0b1710 100%);
+  transition: background .35s ease;
+}
+
+.ps-cover::after {
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .085), transparent);
+  content: "";
+  transform: skewX(-18deg);
+  animation: ps-coverShine 7s ease-in-out infinite;
+}
+
+.ps-coverGlow {
+  position: absolute;
+  top: -70px;
+  left: -30px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(var(--tone-rgb), .2);
+  filter: blur(46px);
+  transition: background .35s ease;
+}
+
+.ps-coverGrid {
+  position: absolute;
+  inset: 0;
+  opacity: .42;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 82%);
+  mask-image: linear-gradient(90deg, #000, transparent 82%);
+}
+
+.ps-coverTop {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ps-coverTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 999px;
+  background: rgba(5, 10, 7, .56);
+  color: #eaf2ec;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.ps-coverTag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone, #67ff86);
+  box-shadow: 0 0 10px rgba(var(--tone-rgb), .8);
+  transition: background .35s ease;
+}
+
+.ps-coverId {
+  color: rgba(228, 239, 231, .48);
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.ps-identityRow {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+  margin-top: -48px;
+  padding: 0 24px 22px;
+}
+
+.ps-avatarWrap {
+  position: relative;
+  width: fit-content;
+}
+
+.ps-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(var(--tone-rgb, 103, 255, 134), .82);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(var(--tone-rgb, 103, 255, 134), .28), transparent 58%),
+    #0a130d;
+  box-shadow: 0 0 0 4px #0a100c, 0 18px 44px rgba(0, 0, 0, .48), 0 0 28px rgba(var(--tone-rgb, 103, 255, 134), .16);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.ps-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-avatarInitials {
+  color: var(--tone, #67ff86);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  transition: color .35s ease;
+}
+
+.ps-avatarStatus {
+  position: absolute;
+  right: 4px;
+  bottom: 7px;
+  width: 17px;
+  height: 17px;
+  border: 3px solid #0a100c;
+  border-radius: 50%;
+  background: #67ff86;
+  box-shadow: 0 0 12px rgba(103, 255, 134, .7);
+}
+
+.ps-identityText {
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.ps-nameRow {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-name {
+  overflow: hidden;
+  margin: 0;
+  color: #f5f8f5;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.ps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(var(--tone-rgb), .42);
+  border-radius: 999px;
+  background: rgba(var(--tone-rgb), .1);
+  color: var(--tone);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .35s ease, border-color .35s ease, background .35s ease;
+}
+
+.ps-badgeCompact {
+  padding: 4px 8px;
+  font-size: 8px;
+}
+
+.ps-email {
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: #7e8c85;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-idButton {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 9px;
+  background: rgba(7, 12, 9, .68);
+  color: #9da9a2;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+
+.ps-idButton:hover {
+  border-color: rgba(103, 255, 134, .38);
+  background: rgba(12, 22, 15, .9);
+  color: #67ff86;
+}
+
+.ps-idLabel {
+  color: #55635b;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.ps-idValue {
+  overflow: hidden;
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-editBtn {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+  padding: 0 15px;
+  border: 1px solid rgba(103, 255, 134, .44);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #67ff86, #4be66d);
+  color: #04120a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -12px rgba(103, 255, 134, .72);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+.ps-editBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 34px -12px rgba(103, 255, 134, .82);
+}
+
+.ps-divider {
+  height: 1px;
+  margin: 0 24px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .09) 12%, rgba(255, 255, 255, .09) 88%, transparent);
+}
+
+.ps-viewPane {
+  padding: 22px 24px 26px;
+}
+
+.ps-block {
+  margin-bottom: 20px;
+}
+
+.ps-sectionLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: #58665e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.ps-bioText {
+  margin: 0;
+  color: #d6dfd9;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ps-metaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ps-metaItem {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 16px;
+  background: rgba(6, 11, 8, .58);
+}
+
+.ps-metaKey {
+  display: block;
+  margin-bottom: 8px;
+  color: #58665e;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.ps-metaItem strong {
+  display: block;
+  overflow: hidden;
+  color: #edf4ef;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-metaItem small {
+  display: block;
+  margin-top: 5px;
+  color: #65736b;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.ps-statusText {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  color: #67ff86 !important;
+}
+
+.ps-statusText i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #67ff86;
+  box-shadow: 0 0 9px rgba(103, 255, 134, .75);
+}
+
+.ps-rolesBlock {
+  margin-top: 20px;
+}
+
+.ps-rolesHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ps-rolesHead .ps-sectionLabel {
+  margin-bottom: 0;
+}
+
+.ps-rolesHead small {
+  color: #56635b;
+  font-size: 9px;
+}
+
+.ps-roleStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-roleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  background: rgba(6, 11, 8, .5);
+  color: #6e7c74;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  transition: border-color .2s ease, color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.ps-roleChipActive {
+  border-color: rgba(var(--tone-rgb), .46);
+  background: rgba(var(--tone-rgb), .1);
+  color: var(--tone);
+  transform: translateY(-1px);
+}
+
+.ps-form {
+  padding: 22px 24px 26px;
+}
+
+.ps-formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ps-field {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.ps-formGrid .ps-field {
+  margin-bottom: 0;
+}
+
+.ps-fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: #c8d2cc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.ps-labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ps-labelRow .ps-fieldLabel {
+  margin-bottom: 0;
+}
+
+.ps-counter {
+  color: #58665e;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-input,
+.ps-textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 12px;
+  outline: 0;
+  background: rgba(5, 10, 7, .72);
+  color: #eef5f0;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.ps-input {
+  height: 44px;
+  padding: 0 13px;
+}
+
+.ps-textarea {
+  min-height: 88px;
+  padding: 12px 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.ps-input::placeholder,
+.ps-textarea::placeholder {
+  color: #4f5d55;
+}
+
+.ps-input:focus,
+.ps-textarea:focus {
+  border-color: rgba(103, 255, 134, .62);
+  background: #08100b;
+  box-shadow: 0 0 0 3px rgba(103, 255, 134, .065);
+}
+
+.ps-input:disabled {
+  color: #94a29a;
+  cursor: not-allowed;
+}
+
+.ps-inputError {
+  border-color: rgba(255, 125, 134, .68) !important;
+}
+
+.ps-fieldError {
+  display: block;
+  margin-top: 5px;
+  color: #ff949b;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.ps-roleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ps-roleOption {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 10px;
+  border: 1px solid rgba(255, 255, 255, .085);
+  border-radius: 13px;
+  background: rgba(5, 10, 7, .6);
+  color: #b4c0b9;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.ps-roleOption:hover {
+  border-color: rgba(var(--tone-rgb), .35);
+  background: rgba(var(--tone-rgb), .06);
+}
+
+.ps-roleOptionActive {
+  border-color: rgba(var(--tone-rgb), .56);
+  background: rgba(var(--tone-rgb), .11);
+  color: var(--tone);
+  box-shadow: inset 0 0 0 1px rgba(var(--tone-rgb), .12);
+}
+
+.ps-roleOptionIcon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(var(--tone-rgb), .13);
+  color: var(--tone);
+}
+
+.ps-roleOptionText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.ps-roleOptionText strong {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-roleOptionText small {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #65736b;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-radioDot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.ps-roleOptionActive .ps-radioDot {
+  border-color: var(--tone);
+  background: var(--tone);
+  box-shadow: 0 0 0 3px rgba(var(--tone-rgb), .13);
+}
+
+.ps-photoEditor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 2px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 18px;
+  background: rgba(5, 10, 7, .42);
+}
+
+.ps-photoAvatar {
+  position: relative;
+  width: fit-content;
+}
+
+.ps-cameraButton {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 2px solid #0b120d;
+  border-radius: 50%;
+  background: #67ff86;
+  color: #051109;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .4);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.ps-cameraButton:hover {
+  transform: scale(1.06);
+  filter: brightness(1.07);
+}
+
+.ps-cameraButton input,
+.ps-smallBtn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ps-photoText {
+  min-width: 0;
+}
+
+.ps-photoHint {
+  margin: 0 0 8px;
+  color: #6d7b73;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.ps-photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.ps-smallBtn {
+  position: relative;
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 9px;
+  background: rgba(12, 20, 15, .84);
+  color: #ced8d2;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+
+.ps-smallBtn:hover {
+  border-color: rgba(103, 255, 134, .45);
+  background: rgba(18, 31, 22, .94);
+  color: #67ff86;
+}
+
+.ps-dangerBtn:hover {
+  border-color: rgba(255, 125, 134, .45);
+  color: #ff9ba2;
+}
+
+.ps-formActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.ps-primaryBtn,
+.ps-secondaryBtn {
+  display: inline-flex;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.ps-primaryBtn {
+  border: 1px solid rgba(103, 255, 134, .5);
+  background: linear-gradient(135deg, #67ff86, #49df6b);
+  color: #04120a;
+  box-shadow: 0 14px 32px -14px rgba(103, 255, 134, .85);
+}
+
+.ps-primaryBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.ps-secondaryBtn {
+  border: 1px solid rgba(255, 255, 255, .11);
+  background: transparent;
+  color: #aebbb3;
+}
+
+.ps-secondaryBtn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, .24);
+  color: #f2f7f3;
+}
+
+.ps-primaryBtn:disabled,
+.ps-secondaryBtn:disabled {
+  cursor: wait;
+  opacity: .68;
+}
+
+.ps-buttonSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(4, 18, 10, .25);
+  border-top-color: #04120a;
+  border-radius: 50%;
+  animation: ps-spin .7s linear infinite;
+}
+
+.ps-previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  color: #64736a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+
+
+.ps-previewCover {
+  position: relative;
+  height: 102px;
+  overflow: hidden;
+  background:
+    radial-gradient(280px 160px at 24% 22%, rgba(var(--tone-rgb), .38), transparent 68%),
+    radial-gradient(280px 160px at 86% 92%, rgba(103, 255, 134, .12), transparent 72%),
+    linear-gradient(130deg, #0a1710, #07100a 56%, #0c1811);
+  transition: background .35s ease;
+}
+
+.ps-previewCover::after {
+  position: absolute;
+  right: -30px;
+  bottom: -60px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(var(--tone-rgb), .16);
+  border-radius: 50%;
+  content: "";
+}
+
+.ps-previewCoverGrid {
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 86%);
+  mask-image: linear-gradient(90deg, #000, transparent 86%);
+}
+
+.ps-previewBody {
+  padding: 0 20px 20px;
+}
+
+.ps-previewAvatarRow {
+  position: relative;
+  width: fit-content;
+  margin-top: -42px;
+}
+
+.ps-previewAvatar {
+  box-shadow: 0 0 0 4px #08100b, 0 16px 34px rgba(0, 0, 0, .5), 0 0 26px rgba(var(--tone-rgb), .18);
+}
+
+.ps-previewAvatar .ps-avatarInitials {
+  font-size: 24px;
+}
+
+.ps-previewVerified {
+  position: absolute;
+  right: 1px;
+  bottom: 3px;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 3px solid #08100b;
+  border-radius: 50%;
+  background: var(--tone);
+  color: #071008;
+}
+
+.ps-previewNameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ps-previewNameRow h3 {
+  overflow: hidden;
+  margin: 0;
+  color: #f3f8f4;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.ps-previewBio {
+  min-height: 54px;
+  margin: 10px 0 16px;
+  color: #96a59d;
+  font-size: 11px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.ps-previewMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .075);
+}
+
+.ps-previewMeta div {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 12px;
+  background: rgba(4, 8, 6, .48);
+}
+
+.ps-previewMeta span {
+  display: block;
+  margin-bottom: 5px;
+  color: #56645c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ps-previewMeta strong {
+  display: block;
+  overflow: hidden;
+  color: #dce7df;
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 9px;
+  letter-spacing: .02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-previewFooter {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .075);
+}
+
+.ps-previewFooter span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #6d7c73;
+  font-size: 9px;
+}
+
+.ps-previewFooter i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #67ff86;
+  box-shadow: 0 0 8px rgba(103, 255, 134, .72);
+}
+
+.ps-loadingWrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: calc(100vh - 100px);
+  place-items: center;
+  padding: 24px;
+}
+
+.ps-loadingCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 42px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 24px;
+  background: rgba(9, 15, 11, .84);
+  color: #a8b5ad;
+  font-size: 12px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(20px);
+}
+
+.ps-loadingCard p {
+  margin: 0;
+}
+
+.ps-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(103, 255, 134, .18);
+  border-top-color: #67ff86;
+  border-radius: 50%;
+  animation: ps-spin .8s linear infinite;
+}
+
+.ps-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  max-width: min(380px, calc(100vw - 32px));
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(18px);
+  animation: ps-toastIn .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ps-toastSuccess {
+  border: 1px solid rgba(103, 255, 134, .4);
+  background: rgba(9, 24, 14, .93);
+  color: #c9ffd5;
+}
+
+.ps-toastError {
+  border: 1px solid rgba(255, 125, 134, .42);
+  background: rgba(30, 11, 13, .93);
+  color: #ffc6ca;
+}
+
+.ps-toastIcon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(103, 255, 134, .13);
+  color: #67ff86;
+}
+
+.ps-toastError .ps-toastIcon {
+  background: rgba(255, 125, 134, .13);
+  color: #ff7d86;
+}
+
+@keyframes ps-orbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(34px, -28px, 0) scale(1.05); }
+  66% { transform: translate3d(-24px, 22px, 0) scale(.96); }
+}
+
+@keyframes ps-gridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(64px, 64px, 0); }
+}
+
+@keyframes ps-beamSway {
+  0%, 100% { transform: translateX(-50%) rotate(24deg) translateY(-2%); opacity: .55; }
+  50% { transform: translateX(-50%) rotate(24deg) translateY(2%); opacity: 1; }
+}
+
+@keyframes ps-particleRise {
+  0% { transform: translate3d(0, 20px, 0); opacity: 0; }
+  12% { opacity: .85; }
+  80% { opacity: .5; }
+  100% { transform: translate3d(24px, -150px, 0); opacity: 0; }
+}
+
+@keyframes ps-coverShine {
+  0%, 28% { left: -45%; opacity: 0; }
+  38% { opacity: .9; }
+  60% { opacity: .7; }
+  72%, 100% { left: 125%; opacity: 0; }
+}
+
+@keyframes ps-statusPulse {
+  0%, 100% { opacity: .55; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes ps-riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ps-toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ps-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1040px) {
+  .ps-shell {
+    grid-template-columns: minmax(0, 1fr) 326px;
+    gap: 18px;
+  }
+  .ps-identityRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ps-editBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .ps-metaGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ps-metaGrid .ps-metaItem:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .ps-accountPill {
+    display: none;
+  }
+  .ps-shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .ps-previewCard {
+    position: relative;
+    top: 0;
+  }
+  .ps-stage {
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ps-topbar {
+    padding: 16px 16px 8px;
+  }
+  .ps-brandText {
+    display: none;
+  }
+  .ps-ghostBtn {
+    height: 36px;
+    padding: 0 10px;
+  }
+  .ps-ghostBtn span {
+    display: none;
+  }
+  .ps-stage {
+    padding: 14px 14px 42px;
+  }
+  .ps-intro {
+    margin-bottom: 18px;
+  }
+  .ps-subtitle {
+    font-size: 11px;
+  }
+  .ps-cover {
+    height: 108px;
+  }
+  .ps-identityRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 13px;
+    margin-top: -42px;
+    padding: 0 18px 18px;
+  }
+  .ps-avatar {
+    box-shadow: 0 0 0 3px #0a100c, 0 14px 30px rgba(0, 0, 0, .45);
+  }
+  .ps-avatarStatus {
+    right: 1px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+  }
+  .ps-name {
+    font-size: 24px;
+  }
+  .ps-editBtn {
+    margin-top: 2px;
+  }
+  .ps-divider {
+    margin: 0 18px;
+  }
+  .ps-viewPane,
+  .ps-form {
+    padding: 18px 18px 22px;
+  }
+  .ps-metaGrid {
+    grid-template-columns: 1fr;
+  }
+  .ps-metaGrid .ps-metaItem:last-child {
+    grid-column: auto;
+  }
+  .ps-roleGrid {
+    grid-template-columns: 1fr;
+  }
+  .ps-photoEditor {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .ps-photoActions {
+    justify-content: center;
+  }
+  .ps-photoText {
+    width: 100%;
+  }
+  .ps-formActions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ps-primaryBtn,
+  .ps-secondaryBtn {
+    width: 100%;
+  }
+  .ps-toast {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-orb,
+  .ps-grid,
+  .ps-beam,
+  .ps-particle,
+  .ps-cover::after,
+  .ps-accountPill i,
+  .ps-spinner,
+  .ps-buttonSpinner {
+    animation: none !important;
+  }
+  .ps-intro,
+  .ps-editorCard,
+  .ps-previewCard {
+    animation-duration: .01ms !important;
+  }
+}
+
+.ps-adminBtn {
+  color: #ffd166;
+  border-color: rgba(255, 209, 102, 0.35);
+}
+
+.ps-adminBtn:hover {
+  border-color: rgba(255, 209, 102, 0.7);
+}
+
+.ps-roleLockedCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(var(--tone-rgb), 0.08);
+  border: 1px solid rgba(var(--tone-rgb), 0.32);
+}
+
+.ps-roleLockedIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: rgba(var(--tone-rgb), 0.14);
+  border: 1px solid rgba(var(--tone-rgb), 0.38);
+  color: var(--tone);
+}
+
+.ps-roleLockedText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ps-roleLockedText strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tone);
+}
+
+.ps-roleLockedText small {
+  font-size: 11px;
+  color: #8fa398;
+  line-height: 1.35;
+}
+
+.ps-verifiedSeal {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Skeleton loading */
+.ps-skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #14201a 40%, #1e3025 50%, #14201a 60%);
+  background-size: 200% 100%;
+  animation: ps-skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ps-skeletonShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+.ps-skeletonIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ps-skeletonEyebrow { width: 150px; height: 11px; }
+.ps-skeletonTitle { width: min(420px, 80%); height: 38px; border-radius: 12px; }
+
+.ps-skeletonCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(11, 18, 14, 0.88);
+  border: 1px solid #1b271f;
+  margin-bottom: 16px;
+}
+
+.ps-skeletonAvatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ps-skeletonLines {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-skeletonName { width: 42%; max-width: 260px; height: 26px; }
+.ps-skeletonEmail { width: 55%; max-width: 320px; height: 13px; }
+.ps-skeletonMeta { width: 34%; max-width: 200px; height: 12px; }
+
+.ps-skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.ps-skeletonBlock { height: 120px; border-radius: 18px; }
+
+@media (max-width: 640px) {
+  .ps-skeletonAvatar { width: 76px; height: 76px; }
+  .ps-skeletonGrid { grid-template-columns: 1fr; }
+  .ps-skeletonBlock { height: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-skeleton { animation: none; }
+}
+
+        /* ===== LAYOUT ADMIN MEMBROS: AdminScreen.module.css (prefixo am-) ===== */
+.am-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(32, 201, 75, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 125, 134, 0.10), transparent 60%),
+    #050806;
+  color: #f4f7f5;
+  padding: 0 20px 64px;
+}
+
+.am-topbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.am-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.am-brandMark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(103, 255, 134, 0.85);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #000;
+  box-shadow: 0 0 18px rgba(53, 255, 91, 0.25);
+}
+
+.am-brandMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.am-brandText {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+.am-brandText b {
+  color: #67ff86;
+}
+
+.am-topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.am-adminPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.1);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.am-adminPill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow: 0 0 8px #ffd166;
+}
+
+.am-ghostBtn {
+  background: rgba(15, 22, 18, 0.9);
+  border: 1px solid #1f2c24;
+  color: #cfe0d5;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.am-ghostBtn:hover {
+  border-color: rgba(103, 255, 134, 0.6);
+  color: #fff;
+}
+
+.am-logoutBtn:hover {
+  border-color: rgba(255, 125, 134, 0.6);
+  color: #ffb3b9;
+}
+
+.am-stage {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.am-intro {
+  margin: 28px 0 22px;
+}
+
+.am-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #67ff86;
+}
+
+.am-title {
+  margin: 8px 0 8px;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.am-title em {
+  font-style: normal;
+  color: #67ff86;
+}
+
+.am-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #93a89b;
+}
+
+.am-identityCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(11, 18, 14, 0.9);
+  border: 1px solid rgba(103, 255, 134, 0.22);
+  margin-bottom: 18px;
+}
+
+.am-identityMain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.am-identityAvatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(103, 255, 134, 0.12);
+  border: 1px solid rgba(103, 255, 134, 0.4);
+  color: #67ff86;
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.am-identityMain strong {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+}
+
+.am-identityMain span {
+  font-size: 12px;
+  color: #93a89b;
+}
+
+.am-identityMeta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #93a89b;
+}
+
+.am-identityMeta b {
+  color: #67ff86;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.am-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.am-searchBox {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+}
+
+.am-searchIcon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #67ff86;
+  display: flex;
+  pointer-events: none;
+}
+
+.am-searchBox input {
+  width: 100%;
+  background: #0b120e;
+  border: 1px solid #1f2c24;
+  border-radius: 12px;
+  padding: 11px 14px 11px 38px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.am-searchBox input:focus {
+  border-color: rgba(103, 255, 134, 0.6);
+}
+
+.am-refreshBtn {
+  background: rgba(103, 255, 134, 0.12);
+  border: 1px solid rgba(103, 255, 134, 0.4);
+  color: #67ff86;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 12px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.am-refreshBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.am-errorBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 90, 100, 0.1);
+  border: 1px solid rgba(255, 125, 134, 0.4);
+  color: #ffc2c7;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.am-errorBox button {
+  background: transparent;
+  border: 1px solid rgba(255, 125, 134, 0.5);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.am-listHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #7f9488;
+  margin-bottom: 10px;
+}
+
+.am-loadingCard,
+.am-emptyCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 42px 20px;
+  border-radius: 20px;
+  background: rgba(11, 18, 14, 0.85);
+  border: 1px solid #1b271f;
+  color: #9fb3a7;
+  font-size: 13px;
+}
+
+.am-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(103, 255, 134, 0.25);
+  border-top-color: #67ff86;
+  animation: am-spin 0.7s linear infinite;
+}
+
+@keyframes am-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.am-userList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.am-userCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(11, 18, 14, 0.88);
+  border: 1px solid #1b271f;
+}
+
+.am-userCardAdmin {
+  border-color: rgba(255, 125, 134, 0.4);
+  background: linear-gradient(120deg, rgba(255, 125, 134, 0.07), rgba(11, 18, 14, 0.9) 45%);
+}
+
+.am-userMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.am-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(var(--tone-rgb), 0.12);
+  border: 1px solid rgba(var(--tone-rgb), 0.45);
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.am-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.am-userText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.am-userNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.am-userNameRow strong {
+  font-size: 14px;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.am-roleBadge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--tone);
+  background: rgba(var(--tone-rgb), 0.12);
+  border: 1px solid rgba(var(--tone-rgb), 0.4);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.am-userEmail {
+  font-size: 12px;
+  color: #a9bcb1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.am-userMeta {
+  font-size: 10px;
+  color: #6f8378;
+}
+
+.am-userAction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.am-selectLabel {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7f9488;
+}
+
+.am-select {
+  background: #0b120e;
+  border: 1px solid #2a3b30;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.am-select:focus {
+  border-color: rgba(103, 255, 134, 0.65);
+}
+
+.am-select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.am-saving {
+  font-size: 11px;
+  color: #67ff86;
+}
+
+.am-lockedRole {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.am-lockedRole strong {
+  font-size: 12px;
+  color: #ff9aa2;
+}
+
+.am-lockedRole span {
+  font-size: 10px;
+  color: #8a9d92;
+}
+
+.am-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #0f1a13;
+  border: 1px solid rgba(103, 255, 134, 0.5);
+  color: #dfffe8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.8);
+  z-index: 50;
+}
+
+@media (max-width: 720px) {
+  .am-page {
+    padding: 0 14px 48px;
+  }
+
+  .am-userAction {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .am-lockedRole {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .am-select {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-spinner {
+    animation: none;
+  }
+}
+
+.am-verifiedSeal {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.am-memberActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.am-removeProductsBtn,
+.am-removeMemberBtn {
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.am-removeProductsBtn {
+  color: #ffd166;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+}
+
+.am-removeMemberBtn {
+  color: #ff7d86;
+  border: 1px solid rgba(255, 125, 134, 0.5);
+}
+
+.am-removeProductsBtn:disabled,
+.am-removeMemberBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Skeleton loading */
+.am-skeletonCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(11, 18, 14, 0.88);
+  border: 1px solid #1b271f;
+}
+
+.am-skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #14201a 40%, #1e3025 50%, #14201a 60%);
+  background-size: 200% 100%;
+  animation: am-skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes am-skeletonShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+.am-skeletonAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.am-skeletonLines {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.am-skeletonName { width: 38%; max-width: 220px; height: 14px; }
+.am-skeletonEmail { width: 55%; max-width: 300px; height: 11px; }
+.am-skeletonMeta { width: 30%; max-width: 180px; height: 10px; }
+.am-skeletonAction { width: 140px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .am-skeletonAction { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-skeleton { animation: none; }
+}
+
+
+        /* adaptações do port: toast do perfil acima da navegação mobile; inputs de arquivo ocultos */
+        .ps-toast { z-index: 90; }
+        .ps-cameraButton input, .ps-smallBtn input { display: none; }
+        .am-page { min-height: 0; padding: 0; background: none; }
+</style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
     <!-- ==================== SKELETON DE CARREGAMENTO ==================== -->
@@ -563,15 +2805,32 @@
 
             <div class="p-5 overflow-y-auto flex-1 scrollbar-thin space-y-5">
                 <!-- TAB MEMBROS -->
-                <div id="paneAdminMembros" class="hidden space-y-4">
-                    <div>
-                        <h4 class="text-sm font-black text-white">Gestão de cargos e contas</h4>
-                        <p class="text-[11px] text-zinc-400 mt-1">Procura membros, altera o cargo, remove produtos ou o membro. O selo de verificado aparece só com o cargo Verificado.</p>
+                <div id="paneAdminMembros" class="hidden">
+                    <div class="am-page">
+                        <div class="am-intro">
+                            <span class="am-eyebrow">PAINEL ADMINISTRATIVO</span>
+                            <h1 class="am-title">Gestão de <em>cargos e contas.</em></h1>
+                            <p class="am-subtitle">Somente a conta administradora consegue acessar esta página e alterar cargos.</p>
+                        </div>
+                        <div class="am-identityCard" id="adminMembersIdentity"></div>
+                        <div class="am-toolbar">
+                            <div class="am-searchBox">
+                                <span class="am-searchIcon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                        <circle cx="11" cy="11" r="7"></circle>
+                                        <path d="M20 20l-3.8-3.8"></path>
+                                    </svg>
+                                </span>
+                                <input id="adminMemberSearch" type="search" placeholder="Procurar membros por nome, e-mail, ID ou cargo..." aria-label="Buscar usuários">
+                            </div>
+                            <button type="button" class="am-refreshBtn" onclick="window.atualizarMembrosAdmin()">Atualizar lista</button>
+                        </div>
+                        <div class="am-listHead">
+                            <span id="adminMembersCount">0 usuário(s)</span>
+                            <span>O cargo Admin é exclusivo da conta administradora.</span>
+                        </div>
+                        <div id="adminMembersList"></div>
                     </div>
-                    <input id="adminMemberSearch" type="search" placeholder="Procurar membros por nome, e-mail, ID ou cargo..." aria-label="Buscar usuários"
-                        class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none">
-                    <p id="adminMembersCount" class="text-[11px] text-zinc-500"></p>
-                    <div id="adminMembersList" class="space-y-2"></div>
                 </div>
 
                 <!-- TAB 1: PRODUTOS -->
@@ -761,10 +3020,8 @@
 
 
     <!-- ==================== SISTEMA DE PERFIL ==================== -->
-    <div id="profileModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-        <div class="w-full max-w-3xl mx-auto my-4 bg-obsidian border border-emeraldNeon/30 rounded-3xl overflow-hidden shadow-2xl animate-fade-up">
-            <div id="profileSystemBody"></div>
-        </div>
+    <div id="profileModal" class="hidden fixed inset-0 z-[65] overflow-y-auto" style="background:#040705">
+        <div id="profileSystemBody"></div>
     </div>
 
     <!-- TOAST -->
@@ -2031,7 +4288,7 @@
                     }
                 });
                 if (tab === 'metricas') renderAdminMetrics();
-                if (tab === 'membros') renderAdminMembers();
+                if (tab === 'membros') renderAdminMembers(true);
                 if (tab === 'loja') { syncBrandingInputs(); atualizarStatusBackupUI(); }
             };
 
@@ -2430,18 +4687,19 @@
             });
 
 
-            // ===== SISTEMA DE PERFIL (portado da Virtus Next: ProfileScreen + /membro + admin membros) =====
+            // ===== SISTEMA DE PERFIL — layout idêntico ao ProfileScreen/AdminScreen/membro da Virtus Next =====
             const PROFILES_KEY = 'virtus_profiles_v1';
             const CURRENT_PROFILE_KEY = 'virtus_current_profile';
             const PROFILE_ROLES = {
-                user: { label: 'Usuário', description: 'Conta padrão da Virtus', tone: '#a7b0ab', rgb: '167,176,171' },
-                verificado: { label: 'Verificado', description: 'Identidade confirmada', tone: '#67ff86', rgb: '103,255,134' },
-                influencer: { label: 'Influencer', description: 'Criador de conteúdo', tone: '#ffd166', rgb: '255,209,102' },
-                admin: { label: 'Admin', description: 'Controle total da plataforma', tone: '#ff7d86', rgb: '255,125,134' }
+                user: { label: 'Usuário', description: 'Conta padrão da Virtus', tone: '#a7b0ab', rgb: '167, 176, 171' },
+                verificado: { label: 'Verificado', description: 'Identidade confirmada', tone: '#67ff86', rgb: '103, 255, 134' },
+                influencer: { label: 'Influencer', description: 'Criador de conteúdo', tone: '#ffd166', rgb: '255, 209, 102' },
+                admin: { label: 'Admin', description: 'Controle total da plataforma', tone: '#ff7d86', rgb: '255, 125, 134' }
             };
             const PROFILE_LIMITS = { name: 60, bio: 180 };
             let profiles = [];
             let currentProfileId = '';
+            let psToastTimer = null;
 
             function seedProfiles() {
                 return [{
@@ -2474,7 +4732,14 @@
             }
             function memberSince(value) {
                 if (!value) return '—';
-                try { return new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' }).format(new Date(value)); }
+                try {
+                    return new Intl.DateTimeFormat('pt-BR', { month: 'short', year: 'numeric' })
+                        .format(new Date(value)).replace('.', '').replace(/^./, c => c.toUpperCase());
+                } catch (e) { return '—'; }
+            }
+            function formatAdminDate(value) {
+                if (!value) return '—';
+                try { return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value)); }
                 catch (e) { return '—'; }
             }
             function profileProducts(userId) {
@@ -2486,32 +4751,101 @@
                 while (profileById(id)) id = 'VS-' + hex() + '-' + hex() + '-' + hex();
                 return id;
             }
-            function avatarHtml(profile, size) {
-                const meta = roleMeta(profile.role);
-                const photo = profile.photoUrl ? resolveAsset(profile.photoUrl) : '';
-                const style = 'width:' + size + 'px;height:' + size + 'px;border-radius:50%;object-fit:cover;border:3px solid ' + meta.tone + ';background:#0a140d;box-shadow:0 0 0 5px #08100b,0 18px 38px rgba(0,0,0,.55);flex:0 0 auto';
-                if (photo) return '<img src="' + esc(photo) + '" alt="" style="' + style + '" onerror="this.outerHTML=\'<span style=&quot;display:grid;place-items:center;' + style + ';color:' + meta.tone + ';font-weight:900;font-size:' + Math.round(size / 3) + 'px&quot;>' + esc(profileInitials(profile.name)) + '</span>\'">';
-                return '<span style="display:grid;place-items:center;' + style + ';color:' + meta.tone + ';font-weight:900;font-size:' + Math.round(size / 3) + 'px">' + esc(profileInitials(profile.name)) + '</span>';
+
+            // ----- ícones originais (RoleGlyph + Icon do ProfileScreen.jsx) -----
+            function roleGlyph(role, size) {
+                size = size || 16;
+                const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
+                if (role === 'admin') return open + '<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+                if (role === 'verificado') return open + '<path d="m12 2.8 2.4 1.7 2.9.1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-2.9.1L12 21.2l-2.4-1.7-2.9-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 2.9-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                if (role === 'influencer') return open + '<path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+                return open + '<circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.7-3.7 3.5-5.8 7.2-5.8s6.5 2.1 7.2 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
             }
-            function roleChipHtml(profile) {
-                const meta = roleMeta(profile.role);
-                return '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>';
+            function psIcon(name, size) {
+                size = size || 18;
+                const open = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
+                const paths = {
+                    camera: '<path d="M4 8.5h3l1.4-2h7.2l1.4 2h3v10.2H4V8.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.7"/>',
+                    upload: '<path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5V20h16v-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+                    copy: '<rect x="8" y="8" width="11" height="11" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.8A1.8 1.8 0 0 0 14.2 5H6.8A1.8 1.8 0 0 0 5 6.8v7.4A1.8 1.8 0 0 0 6.8 16H8" stroke="currentColor" stroke-width="1.7"/>',
+                    check: '<path d="m5 12.5 4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+                    edit: '<path d="m5 19 1-4.2L16.8 4 20 7.2 9.2 18 5 19Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.8 6 3.2 3.2" stroke="currentColor" stroke-width="1.7"/>',
+                    back: '<path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+                    logout: '<path d="M10 5H5v14h5M14.5 8.5 18 12l-3.5 3.5M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+                    save: '<path d="M5 4h11l3 3v13H5V4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4v6h7V4M8 20v-6h8v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+                    close: '<path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+                    trash: '<path d="M4.5 7h15M9 7V4.8h6V7m-8 0 .7 12.2h8.6L17 7M10 11v5M14 11v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+                    id: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.4" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="11" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 10h4M13.5 13.5h4M6 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+                };
+                return open + (paths[name] || paths.id) + '</svg>';
             }
-            function coverHtml(profile, tag) {
-                const meta = roleMeta(profile.role);
-                return '<div style="position:relative;height:150px;overflow:hidden;background:radial-gradient(420px 220px at 22% 18%,rgba(' + meta.rgb + ',.42),transparent 68%),radial-gradient(420px 220px at 88% 95%,rgba(103,255,134,.14),transparent 72%),linear-gradient(135deg,#0d1710,#050807)">'
-                    + '<span style="position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px"></span>'
-                    + '<span style="position:absolute;right:-46px;bottom:-86px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(' + meta.rgb + ',.22)"></span>'
-                    + '<span style="position:absolute;left:20px;top:18px;font-size:10px;font-weight:900;letter-spacing:.18em;color:rgba(255,255,255,.65)">' + esc(tag || 'VIRTUS SHOP') + '</span>'
-                    + '<span style="position:absolute;right:20px;top:18px;font-size:10px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.55)">' + esc(profile.userId) + '</span>'
-                    + '</div>';
+            function verifiedSealHtml(size) {
+                size = size || 20;
+                return '<span class="ps-verifiedSeal" title="Verificado" aria-label="Verificado"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="#67ff86" d="M12 1.8l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 11 2.3 8l3-1.2 1-3 3.2.3z"/><path fill="#07130b" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>';
             }
+            function psAvatarHtml(src, name, roleId, size, extraClass, idAttr) {
+                const meta = roleMeta(roleId);
+                const photo = src ? resolveAsset(src) : '';
+                return '<span ' + (idAttr ? 'id="' + idAttr + '" ' : '') + 'class="ps-avatar ' + (extraClass || '') + '" style="width:' + size + 'px;height:' + size + 'px;--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + (photo ? '<img src="' + esc(photo) + '" alt="Foto de ' + esc(name || 'perfil') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' : '')
+                    + '<span class="ps-avatarInitials"' + (photo ? ' style="display:none"' : '') + '>' + esc(profileInitials(name)) + '</span></span>';
+            }
+            function psRoleBadgeHtml(roleId, compact) {
+                const meta = roleMeta(roleId);
+                return '<span class="ps-badge' + (compact ? ' ps-badgeCompact' : '') + '" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + roleGlyph(roleId, compact ? 11 : 14) + esc(meta.label) + '</span>';
+            }
+            function psToast(message, type) {
+                const modal = $('profileModal');
+                if (!modal) { showToast(message); return; }
+                const old = $('psProfileToast');
+                if (old) old.remove();
+                const el = document.createElement('div');
+                el.id = 'psProfileToast';
+                el.className = 'ps-toast ' + (type === 'error' ? 'ps-toastError' : 'ps-toastSuccess');
+                el.setAttribute('role', 'status');
+                el.setAttribute('aria-live', 'polite');
+                el.innerHTML = '<span class="ps-toastIcon">' + psIcon(type === 'error' ? 'close' : 'check', 15) + '</span>' + esc(message);
+                modal.appendChild(el);
+                clearTimeout(psToastTimer);
+                psToastTimer = setTimeout(() => el.remove(), 3600);
+            }
+            function psBackdropHtml() {
+                return '<div class="ps-backdrop" aria-hidden="true">'
+                    + '<span class="ps-orb ps-orbOne"></span><span class="ps-orb ps-orbTwo"></span><span class="ps-orb ps-orbThree"></span>'
+                    + '<span class="ps-grid"></span><span class="ps-beam"></span>'
+                    + '<span class="ps-particle ps-particleOne"></span><span class="ps-particle ps-particleTwo"></span>'
+                    + '<span class="ps-particle ps-particleThree"></span><span class="ps-particle ps-particleFour"></span></div>';
+            }
+            function psTopbarHtml() {
+                return '<header class="ps-topbar">'
+                    + '<button type="button" class="ps-brand" onclick="window.fecharSistemaPerfil()" aria-label="Voltar ao dashboard">'
+                    + '<span class="ps-brandMark"><img src="' + esc(resolveAsset('#asset-logo')) + '" alt=""></span>'
+                    + '<span class="ps-brandText">VIRTUS <b>SHOP</b></span></button>'
+                    + '<div class="ps-topbarActions">'
+                    + '<span class="ps-accountPill"><i></i>Conta ativa</span>'
+                    + (IS_ADMIN ? '<button type="button" class="ps-ghostBtn ps-adminBtn" onclick="window.abrirAdminDoPerfil()">' + roleGlyph('admin', 16) + '<span>Painel Admin</span></button>' : '')
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.fecharSistemaPerfil()">' + psIcon('back', 16) + '<span>Dashboard</span></button>'
+                    + '<button type="button" class="ps-ghostBtn ps-logoutBtn" onclick="window.sairContaPerfil()">' + psIcon('logout', 16) + '<span>Sair</span></button>'
+                    + '</div></header>';
+            }
+            window.fecharSistemaPerfil = function () { $('profileModal')?.classList.add('hidden'); };
+            window.abrirAdminDoPerfil = function () {
+                window.fecharSistemaPerfil();
+                renderAdminProducts();
+                renderAdminMembers();
+                $('adminModal')?.classList.remove('hidden');
+            };
+            window.sairContaPerfil = function () { renderProfileWithSkeleton(renderCreateProfile); };
+
             function profileSkeletonHtml() {
-                return '<div style="padding:24px 18px"><span class="virtus-skel" style="width:180px;height:34px;margin-bottom:22px"></span>'
-                    + '<span class="virtus-skel" style="width:min(520px,85%);height:44px;margin-bottom:18px"></span>'
-                    + '<div style="display:flex;gap:14px;align-items:center;margin-bottom:18px"><span class="virtus-skel" style="width:76px;height:76px;border-radius:50%"></span>'
-                    + '<span style="display:flex;flex-direction:column;gap:8px;flex:1"><span class="virtus-skel" style="width:55%;height:18px"></span><span class="virtus-skel" style="width:38%;height:12px"></span></span></div>'
-                    + '<div class="skeleton-grid">' + '<span class="virtus-skel" style="height:120px;border-radius:18px"></span>'.repeat(4) + '</div></div>';
+                return '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
+                    + '<section class="ps-stage" aria-label="Carregando seu perfil" aria-busy="true">'
+                    + '<div class="ps-skeletonIntro"><span class="ps-skeleton ps-skeletonEyebrow"></span><span class="ps-skeleton ps-skeletonTitle"></span></div>'
+                    + '<div class="ps-skeletonCard"><span class="ps-skeleton ps-skeletonAvatar"></span>'
+                    + '<div class="ps-skeletonLines"><span class="ps-skeleton ps-skeletonName"></span><span class="ps-skeleton ps-skeletonEmail"></span><span class="ps-skeleton ps-skeletonMeta"></span></div></div>'
+                    + '<div class="ps-skeletonGrid">' + '<span class="ps-skeleton ps-skeletonBlock"></span>'.repeat(3) + '</div>'
+                    + '</section></main>';
             }
             function syncProfileBubble() {
                 const profile = currentProfile();
@@ -2520,90 +4854,207 @@
             function showProfileSystem(html) {
                 const body = $('profileSystemBody');
                 if (body) body.innerHTML = html;
-                $('profileModal')?.classList.remove('hidden');
+                const modal = $('profileModal');
+                if (modal) { modal.classList.remove('hidden'); modal.scrollTop = 0; }
             }
             function renderProfileWithSkeleton(renderFn) {
                 showProfileSystem(profileSkeletonHtml());
                 window.setTimeout(renderFn, 380);
+            }
+            function psPreviewCardHtml(preview) {
+                const meta = roleMeta(preview.role);
+                return '<aside class="ps-previewCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '" aria-label="Prévia pública do perfil">'
+                    + '<div class="ps-previewHeader"><span>PRÉVIA PÚBLICA</span></div>'
+                    + '<div class="ps-previewCover"><span class="ps-previewCoverGrid"></span></div>'
+                    + '<div class="ps-previewBody">'
+                    + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar')
+                    + '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span></div>'
+                    + '<div class="ps-previewNameRow"><h3 id="psPreviewName">' + esc(preview.name) + '</h3>'
+                    + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true) + '</span></div>'
+                    + '<p class="ps-previewBio" id="psPreviewBio">' + esc(preview.bio) + '</p>'
+                    + '<div class="ps-previewMeta"><div><span>ID</span><strong>' + esc(preview.userId) + '</strong></div>'
+                    + '<div><span>Cargo</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong></div></div>'
+                    + '<div class="ps-previewFooter"><span><i></i>Perfil ativo na Virtus Shop</span></div>'
+                    + '</div></aside>';
+            }
+            function psIntroHtml() {
+                return '<div class="ps-intro"><span class="ps-eyebrow">CENTRAL DA CONTA</span>'
+                    + '<h1 class="ps-title">Seu perfil, <em>do seu jeito.</em></h1>'
+                    + '<p class="ps-subtitle">Identidade, cargo e reputação em um só lugar.</p></div>';
+            }
+            function psEditorHeadHtml(profile, editing, form) {
+                const meta = roleMeta(editing ? form.role : profile.role);
+                return '<div class="ps-cover"><span class="ps-coverGlow"></span><span class="ps-coverGrid"></span>'
+                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span>'
+                    + '<span class="ps-coverId">' + esc(profile.userId) + '</span></div></div>'
+                    + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
+                    + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar')
+                    + '<span class="ps-avatarStatus"></span></div>'
+                    + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name">' + esc(profile.name) + '</h2>'
+                    + (profile.role === 'verificado' ? verifiedSealHtml(20) : '')
+                    + psRoleBadgeHtml(profile.role, false) + '</div>'
+                    + '<p class="ps-email">' + esc(profile.email || '') + '</p>'
+                    + '<button type="button" class="ps-idButton" onclick="window.copiarIdPerfil(\'' + esc(profile.userId) + '\')" title="Copiar ID">'
+                    + '<span class="ps-idLabel">ID</span><span class="ps-idValue">' + esc(profile.userId) + '</span>' + psIcon('copy', 14) + '</button></div>'
+                    + (!editing ? '<button type="button" class="ps-editBtn" onclick="window.editarMeuPerfil()">' + psIcon('edit', 16) + 'Editar perfil</button>' : '')
+                    + '</div><div class="ps-divider"></div>';
+            }
+            function psExtraActionsHtml(profile) {
+                return '<div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px;position:relative;z-index:2">'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.abrirPerfilPublico(\'' + esc(profile.userId) + '\')">' + psIcon('id', 16) + '<span>Ver perfil público</span></button>'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')">' + psIcon('upload', 16) + '<span>Compartilhar perfil</span></button>'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.criarContaPerfil()">' + psIcon('edit', 16) + '<span>Criar outra conta</span></button>'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.trocarContaPerfil()">' + psIcon('back', 16) + '<span>Trocar de conta</span></button>'
+                    + '</div>';
             }
 
             function renderMyProfile() {
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
                 const meta = roleMeta(profile.role);
-                const products = profileProducts(profile.userId);
+                const preview = {
+                    userId: profile.userId,
+                    name: profile.name || '',
+                    bio: profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.',
+                    photoUrl: profile.photoUrl || '',
+                    role: profile.role
+                };
                 const rolesStrip = Object.keys(PROFILE_ROLES).map(roleId => {
-                    const r = PROFILE_ROLES[roleId];
+                    const role = PROFILE_ROLES[roleId];
                     const active = profile.role === roleId;
-                    return '<span style="flex:1;min-width:120px;border:1px solid rgba(' + r.rgb + ',' + (active ? '.65' : '.22') + ');background:rgba(' + r.rgb + ',' + (active ? '.14' : '.04') + ');border-radius:16px;padding:12px">'
-                        + '<strong style="display:block;color:' + r.tone + ';font-size:12px">' + esc(r.label) + (roleId === 'verificado' ? ' ' + seloVerificado() : '') + '</strong>'
-                        + '<small style="display:block;margin-top:4px;color:#8a9d92;font-size:11px;line-height:1.45">' + esc(r.description) + '</small></span>';
+                    return '<span class="ps-roleChip' + (active ? ' ps-roleChipActive' : '') + '" style="--tone:' + role.tone + ';--tone-rgb:' + role.rgb + '">'
+                        + roleGlyph(roleId, 13) + esc(role.label) + (active ? psIcon('check', 12) : '') + '</span>';
                 }).join('');
                 showProfileSystem(
-                    '<div style="position:relative">'
-                    + '<button type="button" data-close="profileModal" aria-label="Fechar" style="position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.18);cursor:pointer">✕</button>'
-                    + coverHtml(profile, 'CENTRAL DA CONTA')
-                    + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
-                    + avatarHtml(profile, 96)
-                    + '<div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-top:14px">'
-                    + '<div style="min-width:0"><h2 style="margin:0;font-size:28px;line-height:1.15;color:#fff">' + esc(profile.name) + (profile.role === 'verificado' ? ' ' + seloVerificado() : '') + '</h2>'
-                    + (profile.email ? '<p style="margin:5px 0 0;color:#8a9d92;font-size:13px">' + esc(profile.email) + '</p>' : '')
-                    + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">' + roleChipHtml(profile)
-                    + '<button type="button" onclick="window.copiarIdPerfil(\'' + esc(profile.userId) + '\')" title="Copiar ID" style="font-size:12px;color:#8a9d92;background:transparent;border:1px solid #24352a;padding:5px 11px;border-radius:999px;cursor:pointer">ID ' + esc(profile.userId) + ' ⧉</button></div></div>'
-                    + '<button type="button" onclick="window.editarMeuPerfil()" class="neon-btn" style="padding:11px 18px;border-radius:14px;font-size:12px;font-weight:900;cursor:pointer">Editar perfil</button>'
+                    '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
+                    + '<section class="ps-stage">' + psIntroHtml()
+                    + '<div class="ps-shell">'
+                    + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + psEditorHeadHtml(profile, false, null)
+                    + '<div class="ps-viewPane">'
+                    + '<div class="ps-block"><span class="ps-sectionLabel">Bio</span>'
+                    + '<p class="ps-bioText">' + esc(profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.') + '</p></div>'
+                    + '<div class="ps-metaGrid">'
+                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
+                    + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong></div>'
+                    + '<div class="ps-metaItem"><span class="ps-metaKey">Status</span><strong class="ps-statusText"><i></i>Ativa</strong><small>Perfil protegido por sessão</small></div>'
                     + '</div>'
-                    + '<p style="margin:18px 0 0;color:#c9d6cd;font-size:15px;line-height:1.6;max-width:560px">' + esc(profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.') + '</p>'
-                    + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
-                    + [['Cargo atual', meta.label], ['Membro desde', memberSince(profile.createdAt)], ['Produtos postados', String(products.length)], ['Status', 'Ativo']]
-                        .map(pair => '<div style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02)"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">' + pair[0] + '</span><strong style="display:block;margin-top:6px;font-size:17px;color:#f4f5f2">' + esc(pair[1]) + '</strong></div>').join('')
+                    + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Níveis de conta</span><small>4 cargos disponíveis</small></div>'
+                    + '<div class="ps-roleStrip">' + rolesStrip + '</div></div>'
+                    + '</div></section>'
+                    + psPreviewCardHtml(preview)
                     + '</div>'
-                    + '<p style="margin:24px 0 10px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#7f9488">NÍVEIS DE CONTA</p>'
-                    + '<div style="display:flex;gap:10px;flex-wrap:wrap">' + rolesStrip + '</div>'
-                    + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">'
-                    + '<button type="button" onclick="window.abrirPerfilPublico(\'' + esc(profile.userId) + '\')" style="padding:12px 18px;border-radius:14px;background:#101711;color:#fff;border:1px solid rgba(142,255,161,.3);font-size:12px;font-weight:900;cursor:pointer">Ver perfil público</button>'
-                    + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" class="neon-btn" style="padding:12px 18px;border-radius:14px;font-size:12px;font-weight:900;cursor:pointer">Compartilhar perfil</button>'
-                    + '<button type="button" onclick="window.criarContaPerfil()" style="padding:12px 18px;border-radius:14px;background:transparent;color:#cbd3ce;border:1px solid #24352a;font-size:12px;font-weight:800;cursor:pointer">Criar outra conta</button>'
-                    + '<button type="button" onclick="window.trocarContaPerfil()" style="padding:12px 18px;border-radius:14px;background:transparent;color:#cbd3ce;border:1px solid #24352a;font-size:12px;font-weight:800;cursor:pointer">Trocar de conta</button>'
-                    + '</div>'
-                    + '</div></div>'
+                    + psExtraActionsHtml(profile)
+                    + '</section></main>'
                 );
-                bindProfileClose();
             }
 
             window.editarMeuPerfil = function () {
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
-                const meta = roleMeta(profile.role);
+                const form = { name: profile.name || '', bio: profile.bio || '', photoUrl: profile.photoUrl || '', role: profile.role || 'user' };
+                const meta = roleMeta(form.role);
+                let pendingPhoto = form.photoUrl;
+                let selectedFileName = '';
+                const preview = {
+                    userId: profile.userId,
+                    name: form.name || 'Seu nome',
+                    bio: form.bio || 'Sua bio aparece aqui para todos que visitarem seu perfil.',
+                    photoUrl: form.photoUrl,
+                    role: form.role
+                };
                 showProfileSystem(
-                    '<div style="padding:24px">'
-                    + '<button type="button" onclick="window.voltarMeuPerfil()" style="background:none;border:0;color:#67ff86;font-size:13px;font-weight:800;cursor:pointer;padding:0">← Voltar ao perfil</button>'
-                    + '<h2 style="margin:14px 0 4px;font-size:24px;color:#fff">Editar perfil</h2>'
-                    + '<p style="margin:0;color:#8a9d92;font-size:13px">Identidade, cargo e reputação em um só lugar.</p>'
-                    + '<form id="profileEditForm" style="margin-top:20px;display:flex;flex-direction:column;gap:16px">'
-                    + '<label style="display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7f9488">Nome'
-                    + '<input id="profileEditName" maxlength="60" value="' + esc(profile.name) + '" placeholder="Como você quer ser chamado" style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none"></label>'
-                    + '<div style="border:1px solid rgba(' + meta.rgb + ',.35);background:rgba(' + meta.rgb + ',.08);border-radius:16px;padding:14px"><strong style="color:' + meta.tone + ';font-size:13px">Cargo: ' + esc(meta.label) + '</strong>'
-                    + '<p style="margin:5px 0 0;color:#8a9d92;font-size:12px;line-height:1.5">Somente administradores podem alterar cargos, na aba Membros do painel admin. O selo aparece só com o cargo Verificado.</p></div>'
-                    + '<label style="display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7f9488">Bio <span id="profileBioCount" style="letter-spacing:0;text-transform:none;color:#657069">' + String(profile.bio || '').length + '/180</span>'
-                    + '<textarea id="profileEditBio" maxlength="180" rows="3" placeholder="Conte em poucas linhas o que você faz, vende ou cria." style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none;resize:vertical">' + esc(profile.bio || '') + '</textarea></label>'
-                    + '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">' + avatarHtml(profile, 72)
-                    + '<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:9px">'
-                    + '<span style="font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7f9488">Foto de perfil</span>'
-                    + '<div style="display:flex;gap:8px;flex-wrap:wrap"><label style="padding:10px 14px;border-radius:12px;background:#101711;border:1px solid rgba(142,255,161,.3);color:#fff;font-size:12px;font-weight:800;cursor:pointer">Enviar imagem<input id="profileEditPhotoFile" type="file" accept="image/*" class="hidden"></label>'
-                    + '<button type="button" onclick="window.removerFotoPerfil()" style="padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,125,134,.45);color:#ff7d86;font-size:12px;font-weight:800;cursor:pointer">Remover foto</button></div>'
-                    + '<input id="profileEditPhotoUrl" value="' + esc(profile.photoUrl && profile.photoUrl.indexOf('data:') !== 0 ? profile.photoUrl : '') + '" placeholder="Ou cole uma URL: https://..." style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:11px 14px;color:#fff;font-size:13px;outline:none">'
+                    '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
+                    + '<section class="ps-stage">' + psIntroHtml()
+                    + '<div class="ps-shell">'
+                    + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + psEditorHeadHtml(profile, true, form)
+                    + '<form class="ps-form" id="profileEditForm" novalidate>'
+                    + '<div class="ps-formGrid">'
+                    + '<div class="ps-field"><label class="ps-fieldLabel" for="profile-name">Nome de exibição</label>'
+                    + '<input id="profile-name" class="ps-input" maxlength="60" value="' + esc(form.name) + '" placeholder="Como você quer ser chamado" autocomplete="name">'
+                    + '<span class="ps-fieldError" id="profileNameError" style="display:none"></span></div>'
+                    + '<div class="ps-field"><span class="ps-fieldLabel">Cargo</span>'
+                    + '<div class="ps-roleLockedCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + '<span class="ps-roleLockedIcon">' + roleGlyph(form.role, 16) + '</span>'
+                    + '<span class="ps-roleLockedText"><strong>' + esc(meta.label) + '</strong>'
+                    + '<small>Somente administradores podem alterar cargos.</small></span></div></div>'
+                    + '</div>'
+                    + '<div class="ps-field"><div class="ps-labelRow"><label class="ps-fieldLabel" for="profile-bio">Bio</label>'
+                    + '<span class="ps-counter" id="profileBioCount">' + form.bio.length + '/180</span></div>'
+                    + '<textarea id="profile-bio" class="ps-textarea" maxlength="180" rows="3" placeholder="Conte em poucas linhas o que você faz, vende ou cria.">' + esc(form.bio) + '</textarea>'
+                    + '<span class="ps-fieldError" id="profileBioError" style="display:none"></span></div>'
+                    + '<div class="ps-photoEditor"><div class="ps-photoAvatar">'
+                    + psAvatarHtml(form.photoUrl, form.name, form.role, 92, '', 'psPhotoAvatar')
+                    + '<label class="ps-cameraButton" title="Escolher imagem">' + psIcon('camera', 16)
+                    + '<input type="file" id="profilePhotoFileCamera" accept="image/jpeg,image/png,image/webp"></label></div>'
+                    + '<div class="ps-photoText"><span class="ps-fieldLabel">Foto de perfil</span>'
+                    + '<p class="ps-photoHint">JPG, PNG ou WebP. Até 2 MB. A prévia é atualizada na hora.</p>'
+                    + '<div class="ps-photoActions">'
+                    + '<label class="ps-smallBtn">' + psIcon('upload', 14) + 'Escolher imagem'
+                    + '<input type="file" id="profilePhotoFile" accept="image/jpeg,image/png,image/webp"></label>'
+                    + '<button type="button" class="ps-smallBtn ps-dangerBtn" id="profileRemovePhoto"' + (form.photoUrl ? '' : ' style="display:none"') + '>' + psIcon('trash', 14) + 'Remover</button>'
+                    + '</div>'
+                    + '<input class="ps-input" id="profilePhotoUrl" value="' + esc(form.photoUrl.indexOf('data:') === 0 ? '' : form.photoUrl) + '" placeholder="Ou cole uma URL: https://..." aria-label="URL da foto de perfil">'
+                    + '<span class="ps-fieldError" id="profilePhotoError" style="display:none"></span>'
                     + '</div></div>'
-                    + '<p id="profileEditError" style="display:none;margin:0;color:#ff7d86;font-size:12px;font-weight:700"></p>'
-                    + '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="neon-btn" style="padding:13px 20px;border-radius:14px;font-size:12px;font-weight:900;cursor:pointer">Salvar alterações</button>'
-                    + '<button type="button" onclick="window.voltarMeuPerfil()" style="padding:13px 20px;border-radius:14px;background:transparent;color:#cbd3ce;border:1px solid #24352a;font-size:12px;font-weight:800;cursor:pointer">Cancelar</button></div>'
-                    + '</form></div>'
+                    + '<div class="ps-formActions">'
+                    + '<button type="button" class="ps-secondaryBtn" id="profileCancelEdit">' + psIcon('close', 16) + 'Cancelar</button>'
+                    + '<button type="submit" class="ps-primaryBtn" id="profileSaveBtn">' + psIcon('save', 16) + 'Salvar alterações</button>'
+                    + '</div></form></section>'
+                    + psPreviewCardHtml(preview)
+                    + '</div></section></main>'
                 );
-                let pendingPhoto = profile.photoUrl || '';
-                const bioEl = $('profileEditBio');
-                bioEl.addEventListener('input', () => { $('profileBioCount').textContent = bioEl.value.length + '/180'; });
-                $('profileEditPhotoFile').addEventListener('change', e => {
-                    const file = e.target.files && e.target.files[0];
+
+                const nameEl = $('profile-name');
+                const bioEl = $('profile-bio');
+                const urlEl = $('profilePhotoUrl');
+                function setError(id, message) {
+                    const el = $(id);
+                    if (!el) return;
+                    el.textContent = message || '';
+                    el.style.display = message ? 'block' : 'none';
+                }
+                function refreshPreview() {
+                    const name = nameEl.value || 'Seu nome';
+                    const bio = bioEl.value || 'Sua bio aparece aqui para todos que visitarem seu perfil.';
+                    const photo = pendingPhoto || '';
+                    const pn = $('psPreviewName'); if (pn) pn.textContent = name;
+                    const pb = $('psPreviewBio'); if (pb) pb.textContent = bio;
+                    [['psPreviewAvatar', 84, 'ps-previewAvatar'], ['psIdentityAvatar', 108, ''], ['psPhotoAvatar', 92, '']].forEach(cfg => {
+                        const old = $(cfg[0]);
+                        if (old) old.outerHTML = psAvatarHtml(photo, nameEl.value, form.role, cfg[1], cfg[2], cfg[0]);
+                    });
+                    const removeBtn = $('profileRemovePhoto');
+                    if (removeBtn) removeBtn.style.display = photo ? '' : 'none';
+                }
+                nameEl.addEventListener('input', () => { setError('profileNameError', ''); nameEl.classList.remove('ps-inputError'); refreshPreview(); });
+                bioEl.addEventListener('input', () => {
+                    $('profileBioCount').textContent = bioEl.value.length + '/180';
+                    setError('profileBioError', '');
+                    bioEl.classList.remove('ps-inputError');
+                    refreshPreview();
+                });
+                urlEl.addEventListener('input', () => {
+                    if (selectedFileName) return;
+                    pendingPhoto = urlEl.value.trim();
+                    setError('profilePhotoError', '');
+                    refreshPreview();
+                });
+                function handleFile(event) {
+                    const file = event.target.files && event.target.files[0];
+                    event.target.value = '';
                     if (!file) return;
+                    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                        setError('profilePhotoError', 'Use uma imagem JPG, PNG ou WebP.');
+                        return;
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        setError('profilePhotoError', 'A imagem deve ter no máximo 2 MB.');
+                        return;
+                    }
+                    setError('profilePhotoError', '');
+                    selectedFileName = file.name;
                     const reader = new FileReader();
                     reader.onload = () => {
                         const img = new Image();
@@ -2614,80 +5065,141 @@
                             canvas.height = Math.round(img.height * scale);
                             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                             pendingPhoto = canvas.toDataURL('image/jpeg', 0.85);
-                            showToast('Foto pronta. Salva para aplicar.');
+                            urlEl.value = 'Arquivo selecionado: ' + selectedFileName;
+                            urlEl.disabled = true;
+                            refreshPreview();
                         };
                         img.src = reader.result;
                     };
                     reader.readAsDataURL(file);
+                }
+                $('profilePhotoFile').addEventListener('change', handleFile);
+                $('profilePhotoFileCamera').addEventListener('change', handleFile);
+                $('profileRemovePhoto').addEventListener('click', () => {
+                    pendingPhoto = '';
+                    selectedFileName = '';
+                    urlEl.value = '';
+                    urlEl.disabled = false;
+                    refreshPreview();
                 });
-                window.removerFotoPerfil = function () { pendingPhoto = ''; $('profileEditPhotoUrl').value = ''; showToast('Foto removida. Salva para aplicar.'); };
+                $('profileCancelEdit').addEventListener('click', () => renderProfileWithSkeleton(renderMyProfile));
                 $('profileEditForm').addEventListener('submit', e => {
                     e.preventDefault();
-                    const name = $('profileEditName').value.replace(/\s+/g, ' ').trim();
+                    const name = nameEl.value.replace(/\s+/g, ' ').trim();
                     const bio = bioEl.value.trim();
-                    const url = $('profileEditPhotoUrl').value.trim();
-                    const errorEl = $('profileEditError');
-                    const fail = msg => { errorEl.textContent = msg; errorEl.style.display = 'block'; };
-                    if (name.length < 2) { fail('Informe pelo menos 2 caracteres no nome.'); return; }
-                    if (name.length > PROFILE_LIMITS.name) { fail('Use no máximo 60 caracteres no nome.'); return; }
-                    if (bio.length > PROFILE_LIMITS.bio) { fail('A bio pode ter até 180 caracteres.'); return; }
-                    if (url && !/^https?:\/\//i.test(url)) { fail('Use uma URL http(s) ou uma imagem enviada.'); return; }
-                    profile.name = name;
-                    profile.bio = bio;
-                    profile.photoUrl = url || pendingPhoto;
-                    profile.updatedAt = new Date().toISOString();
-                    saveProfiles();
-                    syncProfileBubble();
-                    renderAdminMembers();
-                    showToast('Perfil salvo!');
-                    renderProfileWithSkeleton(renderMyProfile);
+                    let valid = true;
+                    if (name.length < 2) { setError('profileNameError', 'Informe pelo menos 2 caracteres.'); nameEl.classList.add('ps-inputError'); valid = false; }
+                    if (bio.length > PROFILE_LIMITS.bio) { setError('profileBioError', 'A bio pode ter até 180 caracteres.'); bioEl.classList.add('ps-inputError'); valid = false; }
+                    if (!selectedFileName && pendingPhoto && pendingPhoto.indexOf('data:') !== 0 && pendingPhoto !== '#asset-logo' && !/^https?:\/\//i.test(pendingPhoto)) {
+                        setError('profilePhotoError', 'Use uma URL http(s) ou uma imagem enviada.');
+                        valid = false;
+                    }
+                    if (!valid) return;
+                    const saveBtn = $('profileSaveBtn');
+                    saveBtn.disabled = true;
+                    saveBtn.innerHTML = '<span class="ps-buttonSpinner"></span>Salvando...';
+                    window.setTimeout(() => {
+                        profile.name = name;
+                        profile.bio = bio;
+                        profile.photoUrl = pendingPhoto;
+                        profile.updatedAt = new Date().toISOString();
+                        saveProfiles();
+                        syncProfileBubble();
+                        renderAdminMembers();
+                        renderProducts();
+                        renderMyProfile();
+                        psToast('Perfil atualizado com sucesso.', 'success');
+                    }, 450);
                 });
             };
             window.voltarMeuPerfil = function () { renderProfileWithSkeleton(renderMyProfile); };
 
             function renderCreateProfile() {
+                const preview = { userId: 'VS-••••-••••-••••', name: 'Seu nome', bio: 'Sua bio aparece aqui para todos que visitarem seu perfil.', photoUrl: '', role: 'user' };
+                const meta = roleMeta('user');
                 showProfileSystem(
-                    '<div style="padding:24px">'
-                    + '<button type="button" data-close="profileModal" aria-label="Fechar" style="float:right;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.18);cursor:pointer">✕</button>'
-                    + '<p style="margin:0;font-size:10px;font-weight:900;letter-spacing:.18em;color:#67ff86">CENTRAL DA CONTA</p>'
-                    + '<h2 style="margin:10px 0 4px;font-size:26px;color:#fff">Criar conta Virtus</h2>'
-                    + '<p style="margin:0;color:#8a9d92;font-size:13px;line-height:1.6">Nome, foto, bio, cargo e ID próprio, igual ao sistema de perfil da outra Virtus. A conta fica salva neste navegador.</p>'
-                    + '<form id="profileCreateForm" style="margin-top:20px;display:flex;flex-direction:column;gap:14px">'
-                    + '<input id="profileCreateName" maxlength="60" placeholder="Seu nome" style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none">'
-                    + '<input id="profileCreateEmail" type="email" placeholder="Seu e-mail" style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none">'
-                    + '<textarea id="profileCreateBio" maxlength="180" rows="2" placeholder="Bio (opcional): o que você faz, vende ou cria" style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none;resize:vertical"></textarea>'
-                    + '<input id="profileCreatePhoto" placeholder="URL da foto (opcional): https://..." style="background:rgba(9,13,10,.72);border:1px solid rgba(142,255,161,.2);border-radius:14px;padding:12px 14px;color:#fff;font-size:14px;outline:none">'
-                    + '<p id="profileCreateError" style="display:none;margin:0;color:#ff7d86;font-size:12px;font-weight:700"></p>'
-                    + '<button type="submit" class="neon-btn" style="padding:14px 20px;border-radius:14px;font-size:13px;font-weight:900;cursor:pointer">Criar minha conta</button>'
-                    + '</form>'
-                    + '<div style="margin-top:22px;border-top:1px solid #1e2c22;padding-top:18px"><p style="margin:0 0 12px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#7f9488">CONTAS NESTE NAVEGADOR</p>'
-                    + profiles.map(p => '<button type="button" onclick="window.entrarContaPerfil(\'' + esc(p.userId) + '\')" style="width:100%;display:flex;align-items:center;gap:11px;padding:9px 4px;background:transparent;border:0;text-align:left;cursor:pointer;color:#fff">'
-                        + avatarHtml(p, 42)
-                        + '<span style="flex:1;min-width:0"><strong style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + (p.role === 'verificado' ? ' ' + seloVerificado() : '') + '</strong>'
-                        + '<small style="color:#8a9d92">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(p.userId) + '</small></span>'
-                        + '<span style="color:#67ff86;font-size:12px;font-weight:900">Entrar</span></button>').join('')
-                    + '</div></div>'
+                    '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
+                    + '<section class="ps-stage">' + psIntroHtml()
+                    + '<div class="ps-shell">'
+                    + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                    + '<div class="ps-cover"><span class="ps-coverGlow"></span><span class="ps-coverGrid"></span>'
+                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span><span class="ps-coverId">Nova conta</span></div></div>'
+                    + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
+                    + psAvatarHtml('', 'Seu nome', 'user', 108, '', 'psIdentityAvatar')
+                    + '<span class="ps-avatarStatus"></span></div>'
+                    + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name" id="psCreateTitleName">Criar conta Virtus</h2>'
+                    + psRoleBadgeHtml('user', false) + '</div>'
+                    + '<p class="ps-email">Nome, foto, bio, cargo e ID próprio, igual ao sistema de perfil da outra Virtus.</p></div></div>'
+                    + '<div class="ps-divider"></div>'
+                    + '<form class="ps-form" id="profileCreateForm" novalidate>'
+                    + '<div class="ps-formGrid">'
+                    + '<div class="ps-field"><label class="ps-fieldLabel" for="profileCreateName">Nome de exibição</label>'
+                    + '<input id="profileCreateName" class="ps-input" maxlength="60" placeholder="Como você quer ser chamado" autocomplete="name">'
+                    + '<span class="ps-fieldError" id="profileCreateNameError" style="display:none"></span></div>'
+                    + '<div class="ps-field"><label class="ps-fieldLabel" for="profileCreateEmail">E-mail</label>'
+                    + '<input id="profileCreateEmail" class="ps-input" type="email" placeholder="Seu e-mail" autocomplete="email">'
+                    + '<span class="ps-fieldError" id="profileCreateEmailError" style="display:none"></span></div>'
+                    + '</div>'
+                    + '<div class="ps-field"><div class="ps-labelRow"><label class="ps-fieldLabel" for="profileCreateBio">Bio</label>'
+                    + '<span class="ps-counter" id="profileCreateBioCount">0/180</span></div>'
+                    + '<textarea id="profileCreateBio" class="ps-textarea" maxlength="180" rows="3" placeholder="Conte em poucas linhas o que você faz, vende ou cria."></textarea></div>'
+                    + '<div class="ps-field"><label class="ps-fieldLabel" for="profileCreatePhoto">Foto de perfil</label>'
+                    + '<input id="profileCreatePhoto" class="ps-input" placeholder="Ou cole uma URL: https://..." aria-label="URL da foto de perfil">'
+                    + '<span class="ps-fieldError" id="profileCreatePhotoError" style="display:none"></span></div>'
+                    + '<div class="ps-formActions">'
+                    + '<button type="button" class="ps-secondaryBtn" onclick="window.voltarMeuPerfil()">' + psIcon('close', 16) + 'Cancelar</button>'
+                    + '<button type="submit" class="ps-primaryBtn">' + psIcon('save', 16) + 'Criar minha conta</button>'
+                    + '</div></form>'
+                    + '<div class="ps-viewPane" style="padding-top:0"><div class="ps-rolesBlock" style="margin-top:0">'
+                    + '<div class="ps-rolesHead"><span class="ps-sectionLabel">Contas neste navegador</span><small>' + profiles.length + ' conta(s)</small></div>'
+                    + '<div style="display:flex;flex-direction:column;gap:8px">'
+                    + profiles.map(p => '<button type="button" onclick="window.entrarContaPerfil(\'' + esc(p.userId) + '\')" class="ps-idButton" style="justify-content:flex-start;width:100%;padding:10px 12px;border-radius:14px">'
+                        + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '')
+                        + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
+                        + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(p.userId) + '</small></span>'
+                        + (p.role === 'verificado' ? verifiedSealHtml(16) : '')
+                        + '<span style="color:#67ff86;font-size:11px;font-weight:800">Entrar</span></button>').join('')
+                    + '</div></div></div>'
+                    + '</section>'
+                    + psPreviewCardHtml(preview)
+                    + '</div></section></main>'
                 );
-                bindProfileClose();
+                const nameEl = $('profileCreateName');
+                const bioEl = $('profileCreateBio');
+                const photoEl = $('profileCreatePhoto');
+                function refreshCreatePreview() {
+                    const name = nameEl.value || 'Seu nome';
+                    const pn = $('psPreviewName'); if (pn) pn.textContent = name;
+                    const tn = $('psCreateTitleName'); if (tn) tn.textContent = nameEl.value || 'Criar conta Virtus';
+                    const pb = $('psPreviewBio'); if (pb) pb.textContent = bioEl.value || 'Sua bio aparece aqui para todos que visitarem seu perfil.';
+                    [['psPreviewAvatar', 84, 'ps-previewAvatar'], ['psIdentityAvatar', 108, '']].forEach(cfg => {
+                        const old = $(cfg[0]);
+                        if (old) old.outerHTML = psAvatarHtml(photoEl.value.trim(), nameEl.value, 'user', cfg[1], cfg[2], cfg[0]);
+                    });
+                }
+                nameEl.addEventListener('input', refreshCreatePreview);
+                bioEl.addEventListener('input', () => { $('profileCreateBioCount').textContent = bioEl.value.length + '/180'; refreshCreatePreview(); });
+                photoEl.addEventListener('input', refreshCreatePreview);
                 $('profileCreateForm').addEventListener('submit', e => {
                     e.preventDefault();
-                    const name = $('profileCreateName').value.replace(/\s+/g, ' ').trim();
+                    const name = nameEl.value.replace(/\s+/g, ' ').trim();
                     const email = $('profileCreateEmail').value.trim().toLowerCase();
-                    const bio = $('profileCreateBio').value.trim();
-                    const photoUrl = $('profileCreatePhoto').value.trim();
-                    const errorEl = $('profileCreateError');
-                    const fail = msg => { errorEl.textContent = msg; errorEl.style.display = 'block'; };
-                    if (name.length < 2) { fail('Informe pelo menos 2 caracteres no nome.'); return; }
-                    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Informe um e-mail válido.'); return; }
-                    if (photoUrl && !/^https?:\/\//i.test(photoUrl)) { fail('Use uma URL http(s) para a foto.'); return; }
+                    const bio = bioEl.value.trim();
+                    const photoUrl = photoEl.value.trim();
+                    let valid = true;
+                    const setErr = (id, msg) => { const el = $(id); el.textContent = msg; el.style.display = msg ? 'block' : 'none'; if (msg) valid = false; };
+                    setErr('profileCreateNameError', name.length < 2 ? 'Informe pelo menos 2 caracteres.' : '');
+                    setErr('profileCreateEmailError', email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Informe um e-mail válido.' : '');
+                    setErr('profileCreatePhotoError', photoUrl && !/^https?:\/\//i.test(photoUrl) ? 'Use uma URL http(s) ou uma imagem enviada.' : '');
+                    if (!valid) return;
                     const profile = { userId: makeUserId(), name, email, bio, photoUrl, role: 'user', createdAt: new Date().toISOString() };
                     profiles.push(profile);
                     currentProfileId = profile.userId;
                     saveProfiles();
                     syncProfileBubble();
                     renderAdminMembers();
-                    showToast('Conta criada! Teu ID é ' + profile.userId);
-                    renderProfileWithSkeleton(renderMyProfile);
+                    renderMyProfile();
+                    psToast('Conta criada! Teu ID é ' + profile.userId, 'success');
                 });
             }
             window.criarContaPerfil = function () { renderProfileWithSkeleton(renderCreateProfile); };
@@ -2697,95 +5209,159 @@
                 currentProfileId = userId;
                 saveProfiles();
                 syncProfileBubble();
-                showToast('Entrou como ' + profileById(userId).name);
                 renderProfileWithSkeleton(renderMyProfile);
             };
             window.copiarIdPerfil = function (userId) {
-                if (navigator.clipboard) navigator.clipboard.writeText(userId).then(() => showToast('ID copiado!')).catch(() => showToast(userId));
-                else showToast(userId);
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(userId)
+                        .then(() => psToast('ID copiado para a área de transferência.', 'success'))
+                        .catch(() => psToast('Não foi possível copiar o ID.', 'error'));
+                } else {
+                    psToast('Não foi possível copiar o ID.', 'error');
+                }
             };
 
+            // ----- perfil público: valores idênticos ao app/membro/[userId]/page.js -----
             window.abrirPerfilPublico = function (userId) {
                 const profile = profileById(userId);
                 renderProfileWithSkeleton(() => {
                     if (!profile) {
-                        showProfileSystem('<div style="padding:28px"><button type="button" data-close="profileModal" style="background:none;border:0;color:#67ff86;font-weight:800;cursor:pointer;padding:0">← Voltar à vitrine</button><p style="margin-top:28px;color:#9fb3a7">Membro não encontrado.</p></div>');
-                        bindProfileClose();
+                        showProfileSystem('<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
+                            + '<div style="max-width:780px;margin:0 auto">'
+                            + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
+                            + '<p style="margin-top:40px;color:#9fb3a7">Membro não encontrado.</p></div></main>');
                         return;
                     }
                     const meta = roleMeta(profile.role);
                     const products = profileProducts(profile.userId);
+                    const photo = profile.photoUrl ? resolveAsset(profile.photoUrl) : '';
+                    const avatar = photo
+                        ? '<img src="' + esc(photo) + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid ' + meta.tone + ';background:#0a140d;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
+                            + '<span style="display:none;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid ' + meta.tone + ';background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>'
+                        : '<span style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid ' + meta.tone + ';background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>';
                     const grid = products.length
                         ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px">' + products.map(p =>
                             '<article style="border:1px solid #1e2c22;border-radius:20px;background:rgba(11,18,14,.94);overflow:hidden">'
                             + (p.image ? '<img src="' + esc(p.image) + '" alt="" style="width:100%;height:140px;object-fit:cover;display:block">' : '')
-                            + '<div style="padding:13px 15px 16px"><strong style="display:block;font-size:13px;line-height:1.35;color:#fff">' + esc(p.name) + '</strong>'
-                            + '<span style="display:block;margin-top:5px;color:#8a9d92;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">' + esc(p.category || '') + '</span>'
+                            + '<div style="padding:13px 15px 16px"><strong style="display:block;font-size:13px;line-height:1.35">' + esc(p.name) + '</strong>'
+                            + (p.category ? '<span style="display:block;margin-top:5px;color:#8a9d92;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">' + esc(p.category) + '</span>' : '')
                             + '<span style="display:block;margin-top:9px;color:#67ff86;font-weight:900;font-size:16px">' + fmtBRL(p.price) + '</span>'
-                            + '<button type="button" onclick="document.getElementById(\'profileModal\').classList.add(\'hidden\');window.abrirProduto(\'' + esc(p.id) + '\')" style="margin-top:12px;color:#07130b;background:#67ff86;font-weight:900;font-size:12px;padding:9px 16px;border:0;border-radius:999px;cursor:pointer">Ver produto</button>'
+                            + '<button type="button" onclick="window.fecharSistemaPerfil();window.abrirProduto(\'' + esc(p.id) + '\')" style="display:inline-block;margin-top:12px;color:#07130b;background:#67ff86;font-weight:900;font-size:12px;padding:9px 16px;border:0;border-radius:999px;cursor:pointer">Ver produto</button>'
                             + '</div></article>').join('') + '</div>'
-                        : '<div style="border:1px dashed #2a3b30;border-radius:20px;padding:36px 20px;text-align:center;background:rgba(11,18,14,.6)"><p style="margin:0;font-size:15px;font-weight:800;color:#fff">Nenhum produto postado ainda</p><p style="margin:8px 0 0;color:#8a9d92;font-size:13px">Quando ' + esc(profile.name) + ' publicar um achado, ele aparece aqui.</p></div>';
+                        : '<div style="border:1px dashed #2a3b30;border-radius:20px;padding:36px 20px;text-align:center;background:rgba(11,18,14,.6)">'
+                            + '<p style="margin:0;font-size:15px;font-weight:800">Nenhum produto postado ainda</p>'
+                            + '<p style="margin:8px 0 0;color:#8a9d92;font-size:13px">Quando ' + esc(profile.name) + ' publicar um achado, ele aparece aqui.</p></div>';
                     showProfileSystem(
-                        '<div>'
-                        + '<div style="padding:16px 20px 0"><button type="button" data-close="profileModal" style="background:none;border:0;color:#67ff86;font-size:13px;font-weight:800;cursor:pointer;padding:0">← Voltar à vitrine</button></div>'
-                        + '<section style="margin:14px 16px 0;border:1px solid #1e2c22;border-radius:26px;background:rgba(11,18,14,.94);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)">'
-                        + coverHtml(profile, 'VIRTUS SHOP')
+                        '<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
+                        + '<div style="max-width:780px;margin:0 auto">'
+                        + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
+                        + '<section style="margin-top:18px;border:1px solid #1e2c22;border-radius:26px;background:rgba(11,18,14,.94);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)">'
+                        + '<div style="position:relative;height:150px;overflow:hidden;background:radial-gradient(420px 220px at 22% 18%, rgba(' + meta.rgb + ',.42), transparent 68%), radial-gradient(420px 220px at 88% 95%, rgba(103,255,134,.14), transparent 72%), linear-gradient(135deg, #0d1710, #050807)">'
+                        + '<span style="position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:44px 44px"></span>'
+                        + '<span style="position:absolute;right:-46px;bottom:-86px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(' + meta.rgb + ',.22)"></span>'
+                        + '<span style="position:absolute;right:26px;top:20px;font-size:10px;font-weight:900;letter-spacing:.18em;color:rgba(255,255,255,.55)">VIRTUS SHOP</span></div>'
                         + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
-                        + avatarHtml(profile, 96)
-                        + '<h2 style="margin:14px 0 6px;font-size:28px;line-height:1.15;color:#fff">' + esc(profile.name) + (profile.role === 'verificado' ? ' ' + seloVerificado() : '') + '</h2>'
-                        + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + roleChipHtml(profile)
+                        + avatar
+                        + '<h1 style="margin:14px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em">' + esc(profile.name)
+                        + (profile.role === 'verificado' ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
+                        + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+                        + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
                         + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(profile.userId) + '</span></div>'
                         + (profile.bio ? '<p style="margin:16px 0 0;color:#c9d6cd;font-size:15px;line-height:1.6;max-width:560px">' + esc(profile.bio) + '</p>' : '')
                         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
                         + [['Produtos postados', String(products.length)], ['Membro desde', memberSince(profile.createdAt)], ['Cargo', meta.label]]
                             .map(pair => '<div style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02)"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">' + pair[0] + '</span><strong style="display:block;margin-top:6px;font-size:18px;color:#f4f5f2">' + esc(pair[1]) + '</strong></div>').join('')
                         + '</div>'
-                        + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" class="neon-btn" style="margin-top:22px;padding:12px 20px;border-radius:999px;font-size:12px;font-weight:900;cursor:pointer">Compartilhar perfil</button>'
+                        + '<div style="margin-top:22px"><span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
+                        + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" style="color:#07130b;background:#67ff86;font-weight:900;font-size:13px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer">Compartilhar perfil</button>'
+                        + '<button type="button" id="psCopyProfileLink" onclick="window.copiarLinkPerfil(\'' + esc(profile.userId) + '\', this)" style="color:#c9d6cd;background:transparent;border:1px solid #2a3b30;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;cursor:pointer">Copiar link</button>'
+                        + '</span></div>'
                         + '</div></section>'
-                        + '<div style="padding:0 20px 26px"><h3 style="margin:28px 0 6px;font-size:19px;color:#fff">Produtos postados <span style="color:#67ff86">(' + products.length + ')</span></h3>'
+                        + '<h2 style="margin:32px 0 6px;font-size:19px;letter-spacing:-.01em">Produtos postados <span style="color:#67ff86">(' + products.length + ')</span></h2>'
                         + '<p style="margin:0 0 16px;color:#8a9d92;font-size:13px">Achados e tendências publicados por ' + esc(profile.name) + '.</p>'
-                        + grid + '</div></div>'
+                        + grid
+                        + '</div></main>'
                     );
-                    bindProfileClose();
                 });
             };
-
+            window.copiarLinkPerfil = function (userId, btn) {
+                const url = window.location.href.split('#')[0] + '#membro/' + encodeURIComponent(userId);
+                if (!navigator.clipboard) return;
+                navigator.clipboard.writeText(url).then(() => {
+                    if (btn) {
+                        btn.textContent = 'Link copiado';
+                        window.setTimeout(() => { btn.textContent = 'Copiar link'; }, 2000);
+                    }
+                }).catch(() => {});
+            };
             function bindProfileClose() {
                 document.querySelectorAll('#profileModal [data-close="profileModal"]').forEach(btn => {
-                    btn.addEventListener('click', () => $('profileModal')?.classList.add('hidden'));
+                    btn.addEventListener('click', () => window.fecharSistemaPerfil());
                 });
             }
 
-            // ===== ADMIN: MEMBROS (cargos, selo, remover) =====
-            function renderAdminMembers() {
+            // ===== ADMIN: MEMBROS — layout idêntico ao AdminScreen =====
+            function adminMembersSkeletonHtml() {
+                return '<div class="am-userList" aria-label="Carregando contas da Virtus Shop" aria-busy="true">'
+                    + ('<div class="am-skeletonCard"><span class="am-skeleton am-skeletonAvatar"></span>'
+                        + '<div class="am-skeletonLines"><span class="am-skeleton am-skeletonName"></span>'
+                        + '<span class="am-skeleton am-skeletonEmail"></span><span class="am-skeleton am-skeletonMeta"></span></div>'
+                        + '<span class="am-skeleton am-skeletonAction"></span></div>').repeat(4)
+                    + '</div>';
+            }
+            function renderAdminMembers(showSkeleton) {
                 const list = $('adminMembersList');
                 if (!list) return;
+                const identity = $('adminMembersIdentity');
+                const me = currentProfile();
+                if (identity && me) {
+                    identity.innerHTML = '<div class="am-identityMain"><span class="am-identityAvatar">' + esc(profileInitials(me.name)) + '</span>'
+                        + '<div><strong>' + esc(me.name || 'Administrador') + '</strong><span>' + esc(me.email || '—') + '</span></div></div>'
+                        + '<div class="am-identityMeta"><span><b>ID</b> ' + esc(me.userId || '—') + '</span>'
+                        + '<span><b>Acesso</b> Conta local vinculada</span></div>';
+                }
+                if (showSkeleton) {
+                    const countEl = $('adminMembersCount');
+                    if (countEl) countEl.textContent = 'Carregando usuários...';
+                    list.innerHTML = adminMembersSkeletonHtml();
+                    window.setTimeout(() => renderAdminMembers(false), 420);
+                    return;
+                }
                 const q = String(($('adminMemberSearch') || {}).value || '').trim().toLowerCase();
-                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, roleMeta(p.role).label].join(' ').toLowerCase().includes(q));
+                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, p.role, roleMeta(p.role).label].join(' ').toLowerCase().includes(q));
                 const count = $('adminMembersCount');
                 if (count) count.textContent = filtered.length + ' usuário(s)';
                 if (!filtered.length) {
-                    list.innerHTML = '<p class="text-xs text-zinc-500 text-center py-8">Nenhum usuário encontrado.</p>';
+                    list.innerHTML = '<div class="am-emptyCard"><p>Nenhum usuário encontrado.</p></div>';
                     return;
                 }
-                list.innerHTML = filtered.map(p => {
+                list.innerHTML = '<div class="am-userList">' + filtered.map(p => {
                     const meta = roleMeta(p.role);
-                    const protectedMember = p.userId === 'virtus' || p.userId === currentProfileId;
+                    const isProtectedAdmin = p.role === 'admin';
+                    const photo = p.photoUrl ? resolveAsset(p.photoUrl) : '';
                     const options = ['user', 'verificado', 'influencer'].map(roleId =>
                         '<option value="' + roleId + '"' + (p.role === roleId ? ' selected' : '') + '>' + PROFILE_ROLES[roleId].label + '</option>').join('');
-                    return '<div class="bg-obsidian border border-zinc-800 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-3">'
-                        + '<div class="flex items-center gap-3 flex-1 min-w-0">' + avatarHtml(p, 42)
-                        + '<div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + esc(p.name) + (p.role === 'verificado' ? ' ' + seloVerificado() : '') + '</p>'
-                        + '<p class="text-[11px] text-zinc-500 truncate">' + esc(p.email || 'sem e-mail') + ' · ID ' + esc(p.userId) + ' · ' + profileProducts(p.userId).length + ' produto(s)</p></div></div>'
-                        + '<label class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Cargo '
-                        + '<select onchange="window.alterarCargoMembro(\'' + esc(p.userId) + '\', this.value)" class="ml-1 bg-card border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-bold outline-none cursor-pointer" style="color:' + meta.tone + '">' + options + '</select></label>'
-                        + '<div class="flex gap-2">'
-                        + '<button type="button" onclick="window.abrirPerfilPublico(\'' + esc(p.userId) + '\')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-white cursor-pointer">Perfil</button>'
-                        + '<button type="button" onclick="window.removerProdutosMembro(\'' + esc(p.userId) + '\')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-white cursor-pointer">Remover produtos</button>'
-                        + (protectedMember ? '' : '<button type="button" onclick="window.removerMembro(\'' + esc(p.userId) + '\')" class="px-3 py-1.5 rounded-lg bg-transparent border border-red-500/50 text-[11px] font-bold text-red-400 cursor-pointer">Remover membro</button>')
-                        + '</div></div>';
-                }).join('');
+                    const action = isProtectedAdmin
+                        ? '<div class="am-lockedRole"><strong>Cargo protegido</strong><span>Vinculado à conta Google autorizada</span></div>'
+                        : '<label class="am-selectLabel" for="role-' + esc(p.userId) + '">Cargo</label>'
+                            + '<select id="role-' + esc(p.userId) + '" class="am-select" onchange="window.alterarCargoMembro(\'' + esc(p.userId) + '\', this.value)">' + options + '</select>'
+                            + '<div class="am-memberActions">'
+                            + '<button type="button" class="am-removeProductsBtn" onclick="window.removerProdutosMembro(\'' + esc(p.userId) + '\')">Remover produtos</button>'
+                            + (p.userId === 'virtus' || p.userId === currentProfileId ? '' : '<button type="button" class="am-removeMemberBtn" onclick="window.removerMembro(\'' + esc(p.userId) + '\')">Remover membro</button>')
+                            + '</div>';
+                    return '<article class="am-userCard' + (isProtectedAdmin ? ' am-userCardAdmin' : '') + '">'
+                        + '<div class="am-userMain"><span class="am-avatar" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
+                        + (photo ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
+                        + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
+                        + (p.role === 'verificado' ? verifiedSealHtml(16) : '')
+                        + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + esc(meta.label) + '</span></div>'
+                        + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
+                        + '<span class="am-userMeta">ID ' + esc(p.userId) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
+                        + '</div></div>'
+                        + '<div class="am-userAction">' + action + '</div></article>';
+                }).join('') + '</div>';
             }
+            window.atualizarMembrosAdmin = function () { renderAdminMembers(true); };
             window.alterarCargoMembro = function (userId, role) {
                 const profile = profileById(userId);
                 if (!profile || !['user', 'verificado', 'influencer'].includes(role)) return;
@@ -2795,7 +5371,7 @@
                 syncProfileBubble();
                 renderAdminMembers();
                 renderProducts();
-                showToast('Cargo de ' + profile.name + ' atualizado para ' + roleMeta(role).label + '.');
+                showToast('Cargo de ' + profile.name + ' atualizado.');
             };
             window.removerProdutosMembro = function (userId) {
                 const profile = profileById(userId);
@@ -2833,7 +5409,7 @@
                 renderWelcomeTrends();
                 syncProfileBubble();
                 renderAdminMembers();
-                $('adminMemberSearch')?.addEventListener('input', renderAdminMembers);
+                $('adminMemberSearch')?.addEventListener('input', () => renderAdminMembers(false));
                 if (window.location.hash.indexOf('#membro/') === 0) {
                     $('welcomeOverlay')?.classList.add('hidden');
                     $('mainStore')?.classList.remove('hidden');
