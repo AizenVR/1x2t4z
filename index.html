@@ -2566,9 +2566,6 @@
 .plan-card-social-verificado{--plan:#f5c542;--plan-2:#4da3ff;--plan-glow:rgba(245,197,66,.24);border-color:rgba(245,197,66,.6);animation-delay:.21s}
 .plan-card-social-criador .plan-btn,.plan-card-social-criador-pro .plan-btn,.plan-card-social-verificado .plan-btn{color:#fff}
 .plan-benefits li.plan-limit{color:#93a39a}.plan-benefits li.plan-limit svg{color:#ff7d86}
-.plans-social-head{position:relative;z-index:2;max-width:1040px;margin:34px auto 18px;text-align:left}
-.plans-social-head h2{margin:8px 0 6px;color:#f7faf7;font-size:28px;letter-spacing:-.03em}
-.plans-social-head p{margin:0;color:#9fb3a7;font-size:13px;line-height:1.6}
 
 .plans-stage{justify-content:flex-start!important;padding-top:8px}
 .plans-intro{margin-bottom:18px}
@@ -6193,13 +6190,6 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="plans-compare-item"><strong style="color:#ffe08a">Plano 2 · Nível 2 — Revendedor PRO</strong><span>R$ 29,90/mês: tudo do Nível 1 + rastreamento ML ao vivo, gerador em destaque e automação de vídeo viral. Novas automações Em Breve.</span></div>'
                     + '</div></div>'
                     + '<p class="plans-footnote">Planos pagos são ativados após a confirmação do pagamento com o suporte. Nenhuma cobrança é feita dentro desta página sem confirmação.</p>'
-                    + '<div class="plans-social-head"><span class="ps-eyebrow">VIRTUS SOCIAL</span>'
-                    + '<h2>Planos do Social, separados do Marketplace.</h2>'
-                    + '<p>Teu plano social atual: <strong style="color:#f4f7f3">' + esc(profileSocialPlan(profile).level) + ' · ' + esc(profileSocialPlan(profile).name) + '</strong> ' + socialPlanBadgeHtml(profile, false) + ' — o ID é o mesmo do Virtus Shop. Gratuito (R$ 0) interage e posta Story; Criador (R$ 1,99) libera Posts, Reels e banner em imagem; Criador Pro (R$ 4,99) soma Boost, GIF no avatar e no banner e cor do perfil; Verificado (R$ 9,90) é o selo máximo de usuário verdadeiro.</p></div>'
-                    + '<div class="plans-grid">'
-                    + ['gratuito', 'criador', 'criador-pro', 'verificado'].map(id => socialPlanCardHtml(SOCIAL_PLANS[id], profileSocialPlan(profile).id)).join('')
-                    + '</div>'
-                    + '<p class="plans-footnote">Planos sociais pagos (R$ 1,99 / R$ 4,99 / R$ 9,90 por mês): ativação com o suporte via Pix após confirmação, sem cobrança automática dentro do site.</p>'
                     + '</section></main>'
                 );
             }
@@ -6761,10 +6751,45 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 <style id="virtusSocialCss">
 #virtusSocialApp{position:fixed;inset:0;z-index:80;background:#050706;color:#f4f7f3;display:none;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif}
 #virtusSocialApp.open{display:flex}
-.vsoc-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(142,255,161,.14);background:rgba(9,13,10,.96);flex-wrap:wrap}
-.vsoc-logo{font-size:21px;font-weight:900;letter-spacing:-.5px}.vsoc-logo b{background:linear-gradient(90deg,#67ff86,#ff8ad8,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vsoc-back{margin-left:auto;background:linear-gradient(90deg,#67ff86,#10b83c);color:#04140a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;font-size:13px}
-.vsoc-iconbtn{background:#0c120e;border:1px solid rgba(142,255,161,.18);color:#f4f7f3;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:17px;position:relative}
+.vsoc-top{position:relative;z-index:6;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(142,255,161,.14);background:linear-gradient(180deg,rgba(13,20,15,.98),rgba(7,11,8,.97));box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.vsoc-logo{justify-self:center;text-align:center;font-size:22px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}.vsoc-logo b{background:linear-gradient(90deg,#67ff86,#ff8ad8,#ffb35c);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vsocSheen 6s ease infinite}
+.vsoc-iconbtn{justify-self:start;display:grid;place-items:center;background:rgba(12,18,14,.9);border:1px solid rgba(142,255,161,.18);color:#f4f7f3;border-radius:50%;width:42px;height:42px;cursor:pointer;position:relative;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.vsoc-iconbtn:hover,.vsoc-iconbtn:focus-visible{transform:translateY(-1px);border-color:rgba(103,255,134,.65);background:#101a12;box-shadow:0 0 0 3px rgba(103,255,134,.10),0 8px 22px rgba(0,0,0,.3);outline:none}
+.vsoc-iconbtn:active{transform:scale(.94)}
+.vsoc-iconbtn svg{width:23px;height:23px;display:block}
+.vsoc-heartbtn{justify-self:end}
+.vsoc-heartbtn svg{transition:transform .2s,color .2s}
+.vsoc-heartbtn:hover svg,.vsoc-heartbtn:focus-visible svg{color:#ff6b8a;transform:scale(1.12)}
+.vsoc-heartbtn.active{border-color:rgba(255,77,109,.65);color:#ff6b8a;background:rgba(255,77,109,.10)}
+.vsoc-actbadge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ff7d3c);color:#fff;font-size:10px;font-weight:900;line-height:18px;text-align:center;box-shadow:0 4px 14px rgba(255,77,109,.45);animation:vsocBadgePop .35s ease both}
+@keyframes vsocBadgePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.vsoc-drawerwrap{position:absolute;inset:0;z-index:20;visibility:hidden;pointer-events:none}
+.vsoc-drawerwrap.open{visibility:visible;pointer-events:auto}
+.vsoc-drawerscrim{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s ease}
+.vsoc-drawerwrap.open .vsoc-drawerscrim{opacity:1}
+.vsoc-drawer{position:absolute;top:0;bottom:0;left:0;width:min(318px,86vw);box-sizing:border-box;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(165deg,rgba(18,30,21,.99),rgba(5,8,6,.99) 58%);border-right:1px solid rgba(103,255,134,.28);box-shadow:28px 0 70px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .34s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;gap:12px}
+.vsoc-drawerwrap.open .vsoc-drawer{transform:none}
+.vsoc-drawerhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px;border-bottom:1px solid rgba(142,255,161,.14);margin-bottom:4px}
+.vsoc-drawertitle{font-size:17px;font-weight:900;letter-spacing:-.02em}.vsoc-drawertitle b{background:linear-gradient(90deg,#67ff86,#ff8ad8,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vsoc-drawerclose{width:36px;height:36px;border-radius:50%;border:1px solid rgba(142,255,161,.22);background:rgba(255,255,255,.04);color:#f4f7f3;font-size:17px;cursor:pointer;transition:transform .2s,border-color .2s}
+.vsoc-drawerclose:hover{transform:rotate(90deg);border-color:rgba(103,255,134,.65)}
+.vsoc-draweritem{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 14px;border-radius:18px;border:1px solid rgba(142,255,161,.18);background:linear-gradient(135deg,rgba(103,255,134,.10),rgba(255,255,255,.025));color:#f4f7f3;cursor:pointer;font-family:inherit;opacity:0;transform:translateX(-16px);transition:opacity .3s ease,transform .3s ease,border-color .18s,background .18s,box-shadow .18s}
+.vsoc-drawerwrap.open .vsoc-draweritem{opacity:1;transform:none}
+.vsoc-drawerwrap.open .vsoc-draweritem:nth-of-type(2){transition-delay:.06s,.06s,0s,0s,0s}
+.vsoc-drawerwrap.open .vsoc-draweritem:nth-of-type(3){transition-delay:.12s,.12s,0s,0s,0s}
+.vsoc-draweritem:hover,.vsoc-draweritem:focus-visible{border-color:rgba(103,255,134,.62);box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 0 0 1px rgba(103,255,134,.08);outline:none}
+.vsoc-draweritem:active{transform:scale(.985)}
+.vsoc-draweritem.plans{background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(255,77,141,.13),rgba(255,179,92,.10));border-color:rgba(255,138,216,.38)}
+.vsoc-draweritem.plans:hover,.vsoc-draweritem.plans:focus-visible{border-color:rgba(255,138,216,.75)}
+.vsoc-drawerico{flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(103,255,134,.13);border:1px solid rgba(103,255,134,.32);color:#67ff86}
+.vsoc-draweritem.plans .vsoc-drawerico{background:rgba(255,77,141,.14);border-color:rgba(255,138,216,.42);color:#ff9ec7}
+.vsoc-drawerico svg{width:22px;height:22px}
+.vsoc-draweritem strong{display:block;font-size:15px;line-height:1.2}
+.vsoc-draweritem small{display:block;margin-top:3px;color:#93a69a;font-size:11.5px;line-height:1.35;font-weight:700}
+.vsoc-drawerarrow{margin-left:auto;color:#67ff86;font-size:19px;font-weight:900;transition:transform .18s}
+.vsoc-draweritem.plans .vsoc-drawerarrow{color:#ff9ec7}
+.vsoc-draweritem:hover .vsoc-drawerarrow{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.vsoc-logo b,.vsoc-actbadge{animation:none}.vsoc-drawer,.vsoc-drawerscrim,.vsoc-draweritem,.vsoc-iconbtn,.vsoc-drawerclose{transition:none}}
 .vsoc-main{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .vsoc-wrap{max-width:620px;margin:0 auto;padding:14px 14px 96px}
 .vsoc-stories{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}.vsoc-stories::-webkit-scrollbar{display:none}
@@ -6947,11 +6972,18 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 </style>
 <div id="virtusSocialApp" aria-hidden="true">
   <header class="vsoc-top">
+    <button type="button" class="vsoc-iconbtn" id="vsocMenuBtn" title="Menu do Virtus Social" aria-label="Abrir menu do Virtus Social" aria-haspopup="true" aria-expanded="false" onclick="window.vsocAbrirGaveta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="vsoc-logo">Virtus <b>Social</b></div>
-    <button type="button" class="vsoc-iconbtn" title="Planos do Virtus Social" onclick="window.vsocGo('planos')">✦</button>
-    <button type="button" class="vsoc-iconbtn" title="Atividade" onclick="window.vsocGo('atividade')">♡</button>
-    <button type="button" class="vsoc-back" onclick="window.fecharVirtusSocial()">🛍️ Voltar ao Marketplace / Vitrine</button>
+    <button type="button" class="vsoc-iconbtn vsoc-heartbtn" id="vsocActivityBtn" title="Atividade" aria-label="Atividade: curtidas, comentários e seguidores" onclick="window.vsocGo('atividade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg><span class="vsoc-actbadge" id="vsocActivityBadge" hidden></span></button>
   </header>
+  <div class="vsoc-drawerwrap" id="vsocDrawerWrap" aria-hidden="true">
+    <div class="vsoc-drawerscrim" onclick="window.vsocFecharGaveta()"></div>
+    <aside class="vsoc-drawer" role="dialog" aria-modal="true" aria-label="Menu do Virtus Social">
+      <div class="vsoc-drawerhead"><div class="vsoc-drawertitle">Virtus <b>Social</b></div><button type="button" class="vsoc-drawerclose" aria-label="Fechar menu" onclick="window.vsocFecharGaveta()">✕</button></div>
+      <button type="button" class="vsoc-draweritem" onclick="window.vsocGavetaAcao('shop')"><span class="vsoc-drawerico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span><span><strong>Voltar Virtus Shop</strong><small>Marketplace e vitrine</small></span><span class="vsoc-drawerarrow">→</span></button>
+      <button type="button" class="vsoc-draweritem plans" onclick="window.vsocGavetaAcao('planos')"><span class="vsoc-drawerico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m9.5 9-2-6h4l1.5 4M14.5 9l2-6h-4"/><path d="m9.6 14.2 1.7 1.7 3.2-3.4"/></svg></span><span><strong>Planos &amp; Selos</strong><small>Planos do Virtus Social</small></span><span class="vsoc-drawerarrow">→</span></button>
+    </aside>
+  </div>
   <main class="vsoc-main" id="vsocMain"></main>
   <nav class="vsoc-nav" id="vsocNav">
     <button type="button" data-vsoc-nav="inicio" onclick="window.vsocGo('inicio')"><span>⌂</span>Início</button>
@@ -7145,17 +7177,21 @@ function renderActivity(){var d=data(),my=meId();var rows=[];
   rows.push('<div class="vsoc-actrow"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(a.from)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong> '+esc(txt)+'<div class="vsoc-sub">'+timeAgo(a.at)+'</div></div>'+followBtn(a.from)+'</div>');});
  followers(my).forEach(function(id){if(!d.activity.some(function(a){return a.type==='follow'&&a.from===id&&a.to===my;})){var p=profile(id);if(p)rows.push('<div class="vsoc-actrow"><div style="flex:1"><strong>'+esc(username(p))+'</strong> segue-te</div>'+followBtn(id)+'</div>');}});
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><h3 style="margin:2px 0 10px">Atividade</h3>'+(rows.length?rows.join(''):'<div class="vsoc-empty"><div style="font-size:40px">♡</div><h3>Sem atividade ainda</h3><p>Curtidas, comentários e novos seguidores aparecem aqui.</p></div>')+'</div>';}
-function render(){document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-vsoc-nav')===view||(view==='perfil'&&b.getAttribute('data-vsoc-nav')==='perfil'));});
+function syncActivityBadge(){var b=$('vsocActivityBadge'),btn=$('vsocActivityBtn');if(!b)return;var n=data().activity.filter(function(a){return a.to===meId()&&a.from!==meId();}).length;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='atividade';if(btn)btn.classList.toggle('active',view==='atividade');}
+function render(){syncActivityBadge();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-vsoc-nav')===view||(view==='perfil'&&b.getAttribute('data-vsoc-nav')==='perfil'));});
  if(reelObserver&&view!=='reels'){reelObserver.disconnect();reelObserver=null;}
  if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else if(view==='planos')renderSocialPlans();else renderFeed();}
-window.vsocGo=function(v){view=v;if(v==='perfil'){profileId=meId();profileTab='posts';}render();$('vsocMain').scrollTop=0;};
+window.vsocAbrirGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.add('open');w.setAttribute('aria-hidden','false');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','true');};
+window.vsocFecharGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.remove('open');w.setAttribute('aria-hidden','true');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','false');};
+window.vsocGavetaAcao=function(acao){window.vsocFecharGaveta();if(acao==='planos')window.vsocGo('planos');else window.fecharVirtusSocial();};
+window.vsocGo=function(v){window.vsocFecharGaveta();view=v;if(v==='perfil'){profileId=meId();profileTab='posts';}render();$('vsocMain').scrollTop=0;};
 window.vsocPerfil=function(id){profileId=id;profileTab='posts';view='perfil';$('vsocMain').innerHTML='<div class="vsoc-profile"><div class="vsoc-skel"></div><div class="vsoc-skel" style="height:180px"></div></div>';setTimeout(function(){if(view==='perfil')render();},320);$('vsocMain').scrollTop=0;};
 window.vsocTab=function(t){profileTab=t;renderProfile();};
 window.vsocBuscar=function(q){exploreQ=q;renderExplore();};
 window.abrirVirtusSocial=function(){var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><div class="vsoc-skel"></div><div class="vsoc-skel"></div></div>';
  setTimeout(function(){view='inicio';render();},450);};
-window.fecharVirtusSocial=function(){var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
+window.fecharVirtusSocial=function(){window.vsocFecharGaveta();var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
  if(reelObserver){reelObserver.disconnect();reelObserver=null;}document.querySelectorAll('.vsoc-reel video').forEach(function(v){v.pause();});};
 function pushActivity(d,type,to,text){if(to===meId())return;d.activity.push({id:uid('act'),type:type,from:meId(),to:to,text:text||'',at:Date.now()});d.activity=d.activity.slice(-200);}
 window.vsocLike=function(id,force,el){var d=data(),item=findItem(id);var list=d.likes[id]||[];var has=list.indexOf(meId())>-1;
@@ -7317,7 +7353,7 @@ window.vsocPublicar=function(){var d=data();
  $('vsocCreateModal').classList.remove('open');pendingMedia=null;
  toast(createType==='story'?'Story publicado por 24h.':createType==='reel'?'Reel publicado.':'Post publicado.');
  view=createType==='reel'?'reels':'inicio';render();};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(storyCtx)window.vsocFecharStory();else if($('virtusSocialApp').classList.contains('open'))window.fecharVirtusSocial();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var w=$('vsocDrawerWrap');if(w&&w.classList.contains('open'))window.vsocFecharGaveta();else if(storyCtx)window.vsocFecharStory();else if($('virtusSocialApp').classList.contains('open'))window.fecharVirtusSocial();}});
 if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtusSocial();
  var parts=location.hash.split('/');setTimeout(function(){if(parts[1]==='perfil'&&parts[2])window.vsocPerfil(parts[2]);else if(parts[1])window.vsocAbrirItem(parts[1]);},700);},400);}
 })();
