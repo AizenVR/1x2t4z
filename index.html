@@ -2502,6 +2502,69 @@
 .ps-coverGlow{display:none!important}
 .admin-logo svg{filter:none!important}
 .profile-bubble-avatar{border-color:rgba(103,255,134,.65)!important;box-shadow:none!important}
+
+/* ===== Virtus Social: perfil direto estilo Instagram (verde/preto) ===== */
+.vs-wrap{max-width:640px;margin:0 auto;position:relative;z-index:2}
+.vs-card{border:1px solid rgba(103,255,134,.16);border-radius:26px;background:linear-gradient(160deg,rgba(13,22,16,.96),rgba(5,9,7,.98));overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.85);color:#f4f7f3}
+.vs-cover{height:104px;background-image:linear-gradient(rgba(5,8,6,.05),rgba(5,8,6,.45)),var(--asset-banner-fundo);background-size:cover;background-position:center}
+.vs-body{padding:18px 20px 22px}
+.vs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vs-handle{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1;word-break:break-word}
+.vs-id{margin-top:4px;color:#67ff86;font-size:13px;font-weight:800;letter-spacing:.04em}
+.vs-plus{flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:1px solid rgba(103,255,134,.3);background:rgba(103,255,134,.08);color:#67ff86;font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.vs-plus:hover{background:rgba(103,255,134,.18)}
+.vs-row{display:flex;align-items:center;gap:16px;margin-top:18px}
+.vs-avatarWrap{position:relative;flex:0 0 auto}
+.vs-avatarPlus{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;border:3px solid #08100b;background:#67ff86;color:#07130b;font-size:18px;font-weight:900;cursor:pointer;line-height:1;display:grid;place-items:center;padding:0}
+.vs-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:0}
+.vs-stat{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.045);padding:14px 6px;text-align:center;color:#f4f7f3;cursor:pointer;font-family:inherit}
+.vs-stat strong{display:block;font-size:19px;font-weight:900;line-height:1.1}
+.vs-stat span{display:block;margin-top:3px;color:#9fb3a7;font-size:12px}
+.vs-name{margin-top:16px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vs-role{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.vs-bio{margin-top:5px;color:#c9d6cd;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.vs-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.vs-btn{border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.07);color:#f4f7f3;font-weight:800;font-size:14px;padding:13px 10px;cursor:pointer;font-family:inherit}
+.vs-btn:hover{background:rgba(255,255,255,.13)}
+.vs-btnPrimary{background:#67ff86;border-color:#67ff86;color:#07130b}
+.vs-btnPrimary:hover{background:#8affa3}
+.vs-btnFollowing{background:rgba(103,255,134,.14);border-color:rgba(103,255,134,.45);color:#67ff86}
+.vs-highlights{margin-top:20px}
+.vs-highlightsHead{display:flex;align-items:center;justify-content:space-between}
+.vs-highlightsHead strong{font-size:15px;font-weight:900}
+.vs-newHighlight{background:none;border:0;color:#67ff86;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;padding:4px}
+.vs-highlightRow{display:flex;gap:14px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.vs-highlight{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#c9d6cd;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto;max-width:76px}
+.vs-highlight i{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(103,255,134,.45);background:rgba(103,255,134,.07);display:grid;place-items:center;font-style:normal;font-size:22px;color:#67ff86;overflow:hidden}
+.vs-highlight i img{width:100%;height:100%;object-fit:cover}
+.vs-highlight span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.vs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.vs-tab{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04);color:#c9d6cd;font-weight:900;font-size:14px;padding:12px;cursor:pointer;font-family:inherit}
+.vs-tabActive{background:rgba(103,255,134,.16);border-color:rgba(103,255,134,.5);color:#fff}
+.vs-pane{margin-top:16px}
+.vs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vs-post{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:#0b140e;cursor:pointer;aspect-ratio:1;text-align:left;font-family:inherit}
+.vs-post img{width:100%;height:100%;object-fit:cover;display:block}
+.vs-postNoImg{width:100%;height:100%;display:grid;place-items:center;color:#67ff86;font-size:26px}
+.vs-postInfo{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.vs-postInfo strong{display:block;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-postInfo span{color:#67ff86;font-size:12px;font-weight:900}
+.vs-empty{border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(255,255,255,.04);padding:28px 20px;text-align:center}
+.vs-empty strong{display:block;font-size:17px;font-weight:900}
+.vs-empty p{margin:8px auto 0;color:#9fb3a7;font-size:13px;line-height:1.55;max-width:420px}
+.vs-empty .vs-btn{margin-top:16px;padding-left:22px;padding-right:22px}
+.vs-about{display:grid;gap:10px}
+.vs-aboutItem{display:flex;justify-content:space-between;gap:14px;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.03);font-size:13px}
+.vs-aboutItem span{color:#8a9d92;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:10px;padding-top:2px}
+.vs-aboutItem strong{text-align:right;word-break:break-word}
+.vs-previewLabel{margin:26px 0 12px;text-align:center;color:#8a9d92;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.vs-editCard{max-width:640px;margin:0 auto;position:relative;z-index:2;border:1px solid rgba(103,255,134,.16);border-radius:26px;background:linear-gradient(160deg,rgba(13,22,16,.96),rgba(5,9,7,.98));overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.85);color:#f4f7f3}
+.vs-editBody{padding:22px 20px 24px}
+.vs-editTitle{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.vs-editSub{margin-top:4px;color:#9fb3a7;font-size:13px}
+.vs-editAvatar{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px 0 6px}
+.vs-editPhotoActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media (max-width:560px){.vs-body{padding:16px 14px 18px}.vs-handle{font-size:21px}.vs-stat{padding:11px 2px}.vs-stat strong{font-size:16px}.vs-stat span{font-size:11px}.vs-row{gap:12px}}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -5029,21 +5092,84 @@
                 showProfileSystem(profileSkeletonHtml());
                 window.setTimeout(renderFn, 380);
             }
+
+            function vsHandle(name) {
+                const slug = String(name || 'virtus').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '');
+                return slug || 'virtus';
+            }
+            window.vsTab = function (btn, pane) {
+                const card = btn.closest('.vs-card');
+                if (!card) return;
+                card.querySelectorAll('.vs-tab').forEach(t => t.classList.toggle('vs-tabActive', t === btn));
+                card.querySelectorAll('.vs-pane').forEach(p => { p.style.display = p.getAttribute('data-vs-pane') === pane ? '' : 'none'; });
+            };
+            window.vsNovoDestaque = function () { psToast('Publique um produto e ele entra nos teus destaques.', 'success'); };
+            function vsCardHtml(profile, mode) {
+                const meta = roleMeta(profile.role);
+                const own = mode === 'own';
+                const preview = mode === 'preview';
+                const products = profileProducts(profile.userId);
+                const seal = (profile.role === 'verificado' || profile.role === 'owner') ? verifiedSealHtml(20) : '';
+                const cats = [];
+                products.forEach(p => { if (p.category && !cats.includes(p.category)) cats.push(p.category); });
+                const highlights = (own ? '<button type="button" class="vs-highlight" onclick="window.vsNovoDestaque()"><i>+</i><span>Novo</span></button>' : '')
+                    + cats.slice(0, 6).map(c => {
+                        const prod = products.find(p => p.category === c && p.image);
+                        return '<span class="vs-highlight"><i>' + (prod ? '<img src="' + esc(prod.image) + '" alt="">' : '◆') + '</i><span>' + esc(c) + '</span></span>';
+                    }).join('')
+                    + (!own && !cats.length ? '<span class="vs-highlight"><i>◆</i><span>Virtus</span></span>' : '');
+                const grid = products.length
+                    ? '<div class="vs-grid">' + products.map(p =>
+                        '<button type="button" class="vs-post" onclick="window.fecharSistemaPerfil();window.abrirProduto(\'' + esc(p.id) + '\')" title="' + esc(p.name) + '">'
+                        + (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : '<span class="vs-postNoImg">◆</span>')
+                        + '<span class="vs-postInfo"><strong>' + esc(p.name) + '</strong><span>' + fmtBRL(p.price) + '</span></span></button>').join('') + '</div>'
+                    : '<div class="vs-empty"><strong>' + (own ? 'Comece a publicar na Virtus' : 'Nenhum post por aqui ainda') + '</strong>'
+                        + '<p>' + (own ? 'Lance o seu primeiro produto na grade e ele aparece aqui no teu perfil.' : 'Quando ' + esc(profile.name) + ' publicar um achado, ele aparece aqui.') + '</p>'
+                        + (own ? '<button type="button" class="vs-btn vs-btnPrimary" onclick="window.abrirAdminDoPerfil()">+ Lançar primeiro produto</button>' : '')
+                        + '</div>';
+                const actions = own
+                    ? '<button type="button" class="vs-btn" onclick="window.editarMeuPerfil()">Editar perfil</button>'
+                        + '<button type="button" class="vs-btn" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')">Compartilhar perfil</button>'
+                    : preview
+                        ? '<button type="button" class="vs-btn vs-btnPrimary">Seguir</button>'
+                            + '<button type="button" class="vs-btn">Compartilhar perfil</button>'
+                        : (profile.userId !== currentProfileId
+                            ? '<button type="button" class="vs-btn ' + (isFollowing(profile.userId) ? 'vs-btnFollowing' : 'vs-btnPrimary') + '" onclick="window.alternarSeguir(\'' + esc(profile.userId) + '\')">' + (isFollowing(profile.userId) ? 'Seguindo' : 'Seguir') + '</button>'
+                            : '<button type="button" class="vs-btn" onclick="window.editarMeuPerfil()">Editar perfil</button>')
+                            + '<button type="button" class="vs-btn" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')">Compartilhar perfil</button>';
+                return '<section class="vs-card" aria-label="Perfil de ' + esc(profile.name) + '">'
+                    + '<div class="vs-cover"></div><div class="vs-body">'
+                    + '<div class="vs-top"><div><div class="vs-handle">' + (preview ? '<span id="psPreviewHandle">' + esc(vsHandle(profile.name)) + '</span>' : esc(vsHandle(profile.name))) + seal + '</div>'
+                    + '<div class="vs-id">ID ' + esc(profile.userId) + '</div></div>'
+                    + '<button type="button" class="vs-plus" aria-label="' + (own ? 'Criar outra conta' : 'Compartilhar perfil') + '" onclick="' + (own ? 'window.criarContaPerfil()' : 'window.compartilharPerfil(\'' + esc(profile.userId) + '\')') + '">+</button></div>'
+                    + '<div class="vs-row"><div class="vs-avatarWrap">'
+                    + psAvatarHtml(profile.photoUrl, profile.name, profile.role, 96, '', preview ? 'psPreviewAvatar' : '')
+                    + (own ? '<button type="button" class="vs-avatarPlus" aria-label="Trocar foto" onclick="window.editarMeuPerfil()">+</button>' : '')
+                    + '</div><div class="vs-stats">'
+                    + '<button type="button" class="vs-stat" onclick="this.closest(\'.vs-card\').querySelector(\'.vs-tabs\').scrollIntoView({behavior:\'smooth\',block:\'center\'})"><strong>' + products.length + '</strong><span>posts</span></button>'
+                    + '<button type="button" class="vs-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')"><strong>' + followerIds(profile.userId).length + '</strong><span>seguidores</span></button>'
+                    + '<button type="button" class="vs-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')"><strong>' + followingIds(profile.userId).length + '</strong><span>seguindo</span></button>'
+                    + '</div></div>'
+                    + '<div class="vs-name">' + (preview ? '<span id="psPreviewName">' + esc(profile.name) + '</span>' : esc(profile.name))
+                    + '<span class="vs-role" style="color:' + meta.tone + '">' + esc(meta.label) + '</span></div>'
+                    + '<p class="vs-bio"' + (preview ? ' id="psPreviewBio"' : '') + '>' + esc(profile.bio || '') + '</p>'
+                    + '<div class="vs-actions">' + actions + '</div>'
+                    + '<div class="vs-highlights"><div class="vs-highlightsHead"><strong>Destaques</strong>'
+                    + (own ? '<button type="button" class="vs-newHighlight" onclick="window.vsNovoDestaque()">+ Novo</button>' : '')
+                    + '</div><div class="vs-highlightRow">' + highlights + '</div></div>'
+                    + '<div class="vs-tabs"><button type="button" class="vs-tab vs-tabActive" onclick="window.vsTab(this, \'posts\')">▦ Posts (' + products.length + ')</button>'
+                    + '<button type="button" class="vs-tab" onclick="window.vsTab(this, \'sobre\')">Sobre</button></div>'
+                    + '<div class="vs-pane" data-vs-pane="posts">' + grid + '</div>'
+                    + '<div class="vs-pane" data-vs-pane="sobre" style="display:none"><div class="vs-about">'
+                    + '<div class="vs-aboutItem"><span>Cargo</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong></div>'
+                    + '<div class="vs-aboutItem"><span>Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong></div>'
+                    + '<div class="vs-aboutItem"><span>ID</span><strong>' + esc(profile.userId) + '</strong></div>'
+                    + (own && profile.email ? '<div class="vs-aboutItem"><span>E-mail</span><strong>' + esc(profile.email) + '</strong></div>' : '')
+                    + '</div></div>'
+                    + '</div></section>';
+            }
             function psPreviewCardHtml(preview) {
-                const meta = roleMeta(preview.role);
-                return '<aside class="ps-previewCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '" aria-label="Prévia pública do perfil">'
-                    + '<div class="ps-previewHeader"><span>PRÉVIA PÚBLICA</span></div>'
-                    + '<div class="ps-previewCover"><span class="ps-previewCoverGrid"></span></div>'
-                    + '<div class="ps-previewBody">'
-                    + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar')
-                    + '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span></div>'
-                    + '<div class="ps-previewNameRow"><h3 id="psPreviewName">' + esc(preview.name) + '</h3>'
-                    + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true) + '</span></div>'
-                    + '<p class="ps-previewBio" id="psPreviewBio">' + esc(preview.bio) + '</p>'
-                    + '<div class="ps-previewMeta"><div><span>ID</span><strong>' + esc(preview.userId) + '</strong></div>'
-                    + '<div><span>Cargo</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong></div></div>'
-                    + '<div class="ps-previewFooter"><span><i></i>Perfil ativo na Virtus Shop</span></div>'
-                    + '</div></aside>';
+                return vsCardHtml(preview, 'preview');
             }
             function psIntroHtml() {
                 return '<div class="ps-intro"><span class="ps-eyebrow">CENTRAL DA CONTA</span>'
@@ -5079,42 +5205,12 @@
             function renderMyProfile() {
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
-                const meta = roleMeta(profile.role);
-                const preview = {
-                    userId: profile.userId,
-                    name: profile.name || '',
-                    bio: profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.',
-                    photoUrl: profile.photoUrl || '',
-                    role: profile.role
-                };
-                const rolesStrip = ['owner'].map(roleId => {
-                    const role = PROFILE_ROLES[roleId];
-                    const active = profile.role === roleId;
-                    return '<span class="ps-roleChip' + (active ? ' ps-roleChipActive' : '') + '" style="--tone:' + role.tone + ';--tone-rgb:' + role.rgb + '">'
-                        + roleGlyph(roleId, 13) + esc(role.label) + (active ? psIcon('check', 12) : '') + '</span>';
-                }).join('');
                 showProfileSystem(
                     '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
-                    + '<section class="ps-stage">' + psIntroHtml()
-                    + '<div class="ps-shell">'
-                    + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
-                    + psEditorHeadHtml(profile, false, null)
-                    + '<div class="ps-viewPane">'
-                    + '<div class="ps-block"><span class="ps-sectionLabel">Bio</span>'
-                    + '<p class="ps-bioText">' + esc(profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.') + '</p></div>'
-                    + '<div class="ps-metaGrid">'
-                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
-                    + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong></div>'
-                    + '<div class="ps-metaItem"><span class="ps-metaKey">Status</span><strong class="ps-statusText"><i></i>Ativa</strong><small>Perfil protegido por sessão</small></div>'
-                    + '</div>'
-                    + followStatsHtml(profile)
-                    + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Cargo do perfil</span><small>Cargo exclusivo do perfil</small></div>'
-                    + '<div class="ps-roleStrip">' + rolesStrip + '</div></div>'
-                    + '</div></section>'
-                    + psPreviewCardHtml(preview)
-                    + '</div>'
+                    + '<section class="ps-stage"><div class="vs-wrap">'
+                    + vsCardHtml(profile, 'own')
                     + psExtraActionsHtml(profile)
-                    + '</section></main>'
+                    + '</div></section></main>'
                 );
             }
 
@@ -5134,43 +5230,34 @@
                 };
                 showProfileSystem(
                     '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
-                    + '<section class="ps-stage">' + psIntroHtml()
-                    + '<div class="ps-shell">'
-                    + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
-                    + psEditorHeadHtml(profile, true, form)
-                    + '<form class="ps-form" id="profileEditForm" novalidate>'
-                    + '<div class="ps-formGrid">'
+                    + '<section class="ps-stage"><div class="vs-wrap">'
+                    + '<section class="vs-editCard"><div class="vs-cover"></div><div class="vs-editBody">'
+                    + '<div class="vs-editTitle">Editar perfil</div>'
+                    + '<p class="vs-editSub">Direto ao ponto: foto, nome e bio. Cargo <strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong> travado, só admin muda.</p>'
+                    + '<form id="profileEditForm" novalidate>'
+                    + '<div class="vs-editAvatar"><div class="vs-avatarWrap">'
+                    + psAvatarHtml(form.photoUrl, form.name, form.role, 96, '', 'psPhotoAvatar')
+                    + '<label class="vs-avatarPlus" title="Trocar foto">+<input type="file" id="profilePhotoFileCamera" accept="image/jpeg,image/png,image/webp" style="display:none"></label></div>'
+                    + '<div class="vs-editPhotoActions">'
+                    + '<label class="ps-smallBtn">' + psIcon('upload', 14) + 'Trocar foto'
+                    + '<input type="file" id="profilePhotoFile" accept="image/jpeg,image/png,image/webp"></label>'
+                    + '<button type="button" class="ps-smallBtn ps-dangerBtn" id="profileRemovePhoto"' + (form.photoUrl ? '' : ' style="display:none"') + '>' + psIcon('trash', 14) + 'Remover foto</button>'
+                    + '</div></div>'
                     + '<div class="ps-field"><label class="ps-fieldLabel" for="profile-name">Nome de exibição</label>'
                     + '<input id="profile-name" class="ps-input" maxlength="60" value="' + esc(form.name) + '" placeholder="Como você quer ser chamado" autocomplete="name">'
                     + '<span class="ps-fieldError" id="profileNameError" style="display:none"></span></div>'
-                    + '<div class="ps-field"><span class="ps-fieldLabel">Cargo</span>'
-                    + '<div class="ps-roleLockedCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
-                    + '<span class="ps-roleLockedIcon">' + roleGlyph(form.role, 16) + '</span>'
-                    + '<span class="ps-roleLockedText"><strong>' + esc(meta.label) + '</strong>'
-                    + '<small>Somente administradores podem alterar cargos.</small></span></div></div>'
-                    + '</div>'
                     + '<div class="ps-field"><div class="ps-labelRow"><label class="ps-fieldLabel" for="profile-bio">Bio</label>'
                     + '<span class="ps-counter" id="profileBioCount">' + form.bio.length + '/180</span></div>'
                     + '<textarea id="profile-bio" class="ps-textarea" maxlength="180" rows="3" placeholder="Conte em poucas linhas o que você faz, vende ou cria.">' + esc(form.bio) + '</textarea>'
                     + '<span class="ps-fieldError" id="profileBioError" style="display:none"></span></div>'
-                    + '<div class="ps-photoEditor"><div class="ps-photoAvatar">'
-                    + psAvatarHtml(form.photoUrl, form.name, form.role, 92, '', 'psPhotoAvatar')
-                    + '<label class="ps-cameraButton" title="Escolher imagem">' + psIcon('camera', 16)
-                    + '<input type="file" id="profilePhotoFileCamera" accept="image/jpeg,image/png,image/webp"></label></div>'
-                    + '<div class="ps-photoText"><span class="ps-fieldLabel">Foto de perfil</span>'
-                    + '<p class="ps-photoHint">JPG, PNG ou WebP. Até 2 MB. A prévia é atualizada na hora.</p>'
-                    + '<div class="ps-photoActions">'
-                    + '<label class="ps-smallBtn">' + psIcon('upload', 14) + 'Escolher imagem'
-                    + '<input type="file" id="profilePhotoFile" accept="image/jpeg,image/png,image/webp"></label>'
-                    + '<button type="button" class="ps-smallBtn ps-dangerBtn" id="profileRemovePhoto"' + (form.photoUrl ? '' : ' style="display:none"') + '>' + psIcon('trash', 14) + 'Remover</button>'
-                    + '</div>'
+                    + '<div class="ps-field"><label class="ps-fieldLabel" for="profilePhotoUrl">Foto por URL</label>'
                     + '<input class="ps-input" id="profilePhotoUrl" value="' + esc(form.photoUrl.indexOf('data:') === 0 ? '' : form.photoUrl) + '" placeholder="Ou cole uma URL: https://..." aria-label="URL da foto de perfil">'
-                    + '<span class="ps-fieldError" id="profilePhotoError" style="display:none"></span>'
-                    + '</div></div>'
-                    + '<div class="ps-formActions">'
-                    + '<button type="button" class="ps-secondaryBtn" id="profileCancelEdit">' + psIcon('close', 16) + 'Cancelar</button>'
-                    + '<button type="submit" class="ps-primaryBtn" id="profileSaveBtn">' + psIcon('save', 16) + 'Salvar alterações</button>'
-                    + '</div></form></section>'
+                    + '<span class="ps-fieldError" id="profilePhotoError" style="display:none"></span></div>'
+                    + '<div class="vs-actions">'
+                    + '<button type="button" class="vs-btn" id="profileCancelEdit">Cancelar</button>'
+                    + '<button type="submit" class="vs-btn vs-btnPrimary" id="profileSaveBtn">Salvar</button>'
+                    + '</div></form></div></section>'
+                    + '<p class="vs-previewLabel">Prévia · como as outras pessoas veem</p>'
                     + psPreviewCardHtml(preview)
                     + '</div></section></main>'
                 );
@@ -5189,8 +5276,9 @@
                     const bio = bioEl.value || 'Sua bio aparece aqui para todos que visitarem seu perfil.';
                     const photo = pendingPhoto || '';
                     const pn = $('psPreviewName'); if (pn) pn.textContent = name;
+                    const ph = $('psPreviewHandle'); if (ph) ph.textContent = vsHandle(nameEl.value || name);
                     const pb = $('psPreviewBio'); if (pb) pb.textContent = bio;
-                    [['psPreviewAvatar', 84, 'ps-previewAvatar'], ['psIdentityAvatar', 108, ''], ['psPhotoAvatar', 92, '']].forEach(cfg => {
+                    [['psPreviewAvatar', 96, ''], ['psPhotoAvatar', 96, '']].forEach(cfg => {
                         const old = $(cfg[0]);
                         if (old) old.outerHTML = psAvatarHtml(photo, nameEl.value, form.role, cfg[1], cfg[2], cfg[0]);
                     });
@@ -5341,7 +5429,7 @@
                     const pn = $('psPreviewName'); if (pn) pn.textContent = name;
                     const tn = $('psCreateTitleName'); if (tn) tn.textContent = nameEl.value || 'Criar conta Virtus';
                     const pb = $('psPreviewBio'); if (pb) pb.textContent = bioEl.value || 'Sua bio aparece aqui para todos que visitarem seu perfil.';
-                    [['psPreviewAvatar', 84, 'ps-previewAvatar'], ['psIdentityAvatar', 108, '']].forEach(cfg => {
+                    [['psPreviewAvatar', 96, ''], ['psIdentityAvatar', 108, '']].forEach(cfg => {
                         const old = $(cfg[0]);
                         if (old) old.outerHTML = psAvatarHtml(photoEl.value.trim(), nameEl.value, 'user', cfg[1], cfg[2], cfg[0]);
                     });
@@ -5396,65 +5484,21 @@
                 renderProfileWithSkeleton(() => {
                     if (!profile) {
                         showProfileSystem('<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
-                            + '<div style="max-width:780px;margin:0 auto">'
+                            + '<div style="max-width:640px;margin:0 auto">'
                             + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
                             + '<p style="margin-top:40px;color:#9fb3a7">Membro não encontrado.</p></div></main>');
                         return;
                     }
-                    const meta = roleMeta(profile.role);
-                    const products = profileProducts(profile.userId);
-                    const photo = profile.photoUrl ? resolveAsset(profile.photoUrl) : '';
-                    const avatar = photo
-                        ? '<img src="' + esc(photo) + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #67ff86;background:#0a140d;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
-                            + '<span style="display:none;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #67ff86;background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>'
-                        : '<span style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #67ff86;background:#0a140d;color:' + meta.tone + ';font-weight:900;font-size:30px;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)">' + esc(profileInitials(profile.name)) + '</span>';
-                    const grid = products.length
-                        ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px">' + products.map(p =>
-                            '<article style="border:1px solid #1e2c22;border-radius:20px;background:rgba(11,18,14,.94);overflow:hidden">'
-                            + (p.image ? '<img src="' + esc(p.image) + '" alt="" style="width:100%;height:140px;object-fit:cover;display:block">' : '')
-                            + '<div style="padding:13px 15px 16px"><strong style="display:block;font-size:13px;line-height:1.35">' + esc(p.name) + '</strong>'
-                            + (p.category ? '<span style="display:block;margin-top:5px;color:#8a9d92;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">' + esc(p.category) + '</span>' : '')
-                            + '<span style="display:block;margin-top:9px;color:#67ff86;font-weight:900;font-size:16px">' + fmtBRL(p.price) + '</span>'
-                            + '<button type="button" onclick="window.fecharSistemaPerfil();window.abrirProduto(\'' + esc(p.id) + '\')" style="display:inline-block;margin-top:12px;color:#07130b;background:#67ff86;font-weight:900;font-size:12px;padding:9px 16px;border:0;border-radius:999px;cursor:pointer">Ver produto</button>'
-                            + '</div></article>').join('') + '</div>'
-                        : '<div style="border:1px dashed #2a3b30;border-radius:20px;padding:36px 20px;text-align:center;background:rgba(11,18,14,.6)">'
-                            + '<p style="margin:0;font-size:15px;font-weight:800">Nenhum produto postado ainda</p>'
-                            + '<p style="margin:8px 0 0;color:#8a9d92;font-size:13px">Quando ' + esc(profile.name) + ' publicar um achado, ele aparece aqui.</p></div>';
                     showProfileSystem(
-                        '<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
-                        + '<div style="max-width:780px;margin:0 auto">'
-                        + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
-                        + '<section style="margin-top:18px;border:1px solid #1e2c22;border-radius:26px;background:rgba(11,18,14,.94);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)">'
-                        + '<div class="profile-cover" style="position:relative;height:150px;overflow:hidden;background:radial-gradient(420px 220px at 22% 18%, rgba(' + meta.rgb + ',.42), transparent 68%), radial-gradient(420px 220px at 88% 95%, rgba(103,255,134,.14), transparent 72%), linear-gradient(135deg, #0d1710, #050807)">'
-                        + '<span style="position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:44px 44px"></span>'
-                        + '<span style="position:absolute;right:-46px;bottom:-86px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(' + meta.rgb + ',.22)"></span>'
-                        + '<span style="position:absolute;right:26px;top:20px;font-size:10px;font-weight:900;letter-spacing:.18em;color:rgba(255,255,255,.55)">VIRTUS SHOP</span></div>'
-                        + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
-                        + avatar
-                        + '<h1 style="margin:14px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em">' + esc(profile.name)
-                        + ((profile.role === 'verificado' || profile.role === 'owner') ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
-                        + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
-                        + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
-                        + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(profile.userId) + '</span></div>'
-                        + (profile.bio ? '<p style="margin:16px 0 0;color:#c9d6cd;font-size:15px;line-height:1.6;max-width:560px">' + esc(profile.bio) + '</p>' : '')
-                        + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
-                        + [['Produtos postados', String(products.length)], ['Membro desde', memberSince(profile.createdAt)], ['Cargo', meta.label]]
-                            .map(pair => '<div style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02)"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">' + pair[0] + '</span><strong style="display:block;margin-top:6px;font-size:18px;color:#f4f5f2">' + esc(pair[1]) + '</strong></div>').join('')
-                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguidores</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followerIds(profile.userId).length + '</strong></button>'
-                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguindo</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followingIds(profile.userId).length + '</strong></button>'
+                        '<main class="ps-page">' + psBackdropHtml() + psTopbarHtml()
+                        + '<section class="ps-stage"><div class="vs-wrap">'
+                        + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0 0 14px;position:relative;z-index:2">← Voltar à vitrine</button>'
+                        + vsCardHtml(profile, 'public')
+                        + '<div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px;position:relative;z-index:2">'
+                        + '<button type="button" class="ps-ghostBtn" id="psCopyProfileLink" onclick="window.copiarLinkPerfil(\'' + esc(profile.userId) + '\', this)">' + psIcon('copy', 16) + '<span>Copiar link do perfil</span></button>'
+                        + (profile.userId === currentProfileId ? '<button type="button" class="ps-ghostBtn" onclick="window.voltarMeuPerfil()">' + psIcon('back', 16) + '<span>Voltar ao meu perfil</span></button>' : '')
                         + '</div>'
-                        + '<div style="margin-top:22px"><span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
-                        + (profile.userId !== currentProfileId
-                            ? '<button type="button" class="follow-btn' + (isFollowing(profile.userId) ? ' is-following' : '') + '" onclick="window.alternarSeguir(\'' + esc(profile.userId) + '\')">' + (isFollowing(profile.userId) ? 'Seguindo' : 'Seguir') + '</button>'
-                            : '')
-                        + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" style="color:#07130b;background:#67ff86;font-weight:900;font-size:13px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer">Compartilhar perfil</button>'
-                        + '<button type="button" id="psCopyProfileLink" onclick="window.copiarLinkPerfil(\'' + esc(profile.userId) + '\', this)" style="color:#c9d6cd;background:transparent;border:1px solid #2a3b30;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;cursor:pointer">Copiar link</button>'
-                        + '</span></div>'
-                        + '</div></section>'
-                        + '<h2 style="margin:32px 0 6px;font-size:19px;letter-spacing:-.01em">Produtos postados <span style="color:#67ff86">(' + products.length + ')</span></h2>'
-                        + '<p style="margin:0 0 16px;color:#8a9d92;font-size:13px">Achados e tendências publicados por ' + esc(profile.name) + '.</p>'
-                        + grid
-                        + '</div></main>'
+                        + '</div></section></main>'
                     );
                 });
             };
