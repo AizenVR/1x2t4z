@@ -3353,24 +3353,29 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
     <!-- ==================== 8. ADMIN PANEL MODAL ==================== -->
     <div id="adminModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div class="w-full max-w-5xl max-h-[92vh] bg-obsidian border border-emeraldNeon/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-            <div class="px-5 py-4 bg-card border-b border-zinc-800 flex items-center justify-between gap-3">
-                <div>
-                    <h3 class="text-base sm:text-lg font-black text-white">Painel <span class="text-neonLight">Admin</span></h3>
-                    <p class="text-[11px] text-zinc-400">Gerencie produtos, cliques, identidade visual e backup</p>
+        <div class="va-panel w-full max-w-5xl max-h-[94vh] rounded-[26px] flex flex-col overflow-hidden">
+            <div class="va-head px-5 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="va-headIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="8" cy="15" r="4.5" stroke="#67ff86" stroke-width="2"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5" stroke="#67ff86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-black text-white leading-tight">Painel <span class="text-neonLight">Admin</span></h3>
+                        <p class="text-[11px] text-zinc-400 truncate">Produtos, membros, planos, métricas e loja em um só lugar</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="va-badge">♛ Fundador</span><span class="va-badge green">● Acesso total</span></div>
+                    </div>
                 </div>
-                <button type="button" data-close="adminModal" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer">✕</button>
+                <button type="button" data-close="adminModal" aria-label="Fechar painel admin" class="va-close">✕</button>
             </div>
+            <div id="adminStatsGrid" class="va-stats" aria-label="Resumo da loja"></div>
 
             <!-- Tabs -->
-            <div class="px-5 pt-3 bg-card/60 border-b border-zinc-800 flex gap-2 overflow-x-auto">
-                <button type="button" onclick="window.mudarAbaAdmin('produtos')" id="tabAdminProdutos" class="px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-neonLight text-neonLight cursor-pointer">Produtos</button>
-                <button type="button" onclick="window.mudarAbaAdmin('metricas')" id="tabAdminMetricas" class="px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-white cursor-pointer">Cliques &amp; Métricas</button>
-                <button type="button" onclick="window.mudarAbaAdmin('membros')" id="tabAdminMembros" class="px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-white cursor-pointer">Membros</button>
-                <button type="button" onclick="window.mudarAbaAdmin('loja')" id="tabAdminLoja" class="px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-white cursor-pointer">Loja &amp; Backup</button>
+            <div class="va-tabs" role="tablist" aria-label="Seções do painel admin">
+                <button type="button" role="tab" onclick="window.mudarAbaAdmin('produtos')" id="tabAdminProdutos" class="va-tab active">🛍️ Produtos</button>
+                <button type="button" role="tab" onclick="window.mudarAbaAdmin('metricas')" id="tabAdminMetricas" class="va-tab">📈 Cliques &amp; Métricas</button>
+                <button type="button" role="tab" onclick="window.mudarAbaAdmin('membros')" id="tabAdminMembros" class="va-tab">👥 Membros &amp; Planos</button>
+                <button type="button" role="tab" onclick="window.mudarAbaAdmin('loja')" id="tabAdminLoja" class="va-tab">🏪 Loja &amp; Backup</button>
             </div>
 
-            <div class="p-5 overflow-y-auto flex-1 scrollbar-thin space-y-5">
+            <div class="va-body p-5 overflow-y-auto flex-1 scrollbar-thin space-y-5">
                 <!-- TAB MEMBROS -->
                 <div id="paneAdminMembros" class="hidden">
                     <div class="am-page">
@@ -3402,26 +3407,41 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
                 <!-- TAB 1: PRODUTOS -->
                 <div id="paneAdminProdutos" class="space-y-5">
-                    <form id="productForm" class="bg-card border border-zinc-800 rounded-2xl p-4 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h4 id="productFormTitle" class="text-sm font-black text-white">Adicionar Novo Produto</h4>
-                            <button type="button" id="cancelEditBtn" class="hidden text-xs text-zinc-400 hover:text-white cursor-pointer">Cancelar edição</button>
+                    <form id="productForm" class="va-card p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <h4 id="productFormTitle" class="text-sm sm:text-base font-black text-white">Adicionar Novo Produto</h4>
+                                <p class="text-[11px] text-zinc-400">Preencha e veja a prévia ao lado antes de salvar.</p>
+                            </div>
+                            <button type="button" id="cancelEditBtn" class="hidden va-btn">Cancelar edição</button>
                         </div>
                         <input type="hidden" id="pfId">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                            <input id="pfName" required placeholder="Título do produto *" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <select id="pfCategory" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none"></select>
-                            <input id="pfPrice" type="number" step="0.01" required placeholder="Preço atual (ex: 199.90) *" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <input id="pfOldPrice" type="number" step="0.01" placeholder="Preço original (opcional)" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <input id="pfUrl" type="url" required placeholder="Link de afiliado *" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none sm:col-span-2">
-                            <input id="pfImage" type="url" placeholder="URL da imagem (opcional)" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none sm:col-span-2">
-                            <label class="flex items-center gap-2 text-xs text-zinc-300 px-2">
-                                <input id="pfFlash" type="checkbox" class="accent-emeraldNeon w-4 h-4"> Oferta Relâmpago
-                            </label>
+                        <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" required placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Categoria<select id="pfCategory" onchange="window.atualizarPreviaProdutoAdmin()"></select></label>
+                                <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" required placeholder="199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Preço original (R$)<input id="pfOldPrice" type="number" step="0.01" min="0" placeholder="Opcional" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="va-field">Link de afiliado *<input id="pfUrl" type="url" required placeholder="https://..."></label>
+                                <label class="va-field sm:col-span-2">URL da imagem<input id="pfImage" type="url" placeholder="https://... (opcional)" oninput="window.atualizarPreviaProdutoAdmin()"></label>
+                                <label class="flex items-center gap-2 text-xs font-bold text-zinc-200 px-1 py-2 cursor-pointer">
+                                    <input id="pfFlash" type="checkbox" class="accent-emeraldNeon w-4 h-4" onchange="window.atualizarPreviaProdutoAdmin()"> ⚡ Oferta Relâmpago
+                                </label>
+                            </div>
+                            <div class="va-preview self-start" aria-label="Prévia do produto">
+                                <img id="adminProductPreviewImg" alt="Prévia do produto" onerror="this.style.opacity=.25">
+                                <div class="p-3 space-y-1">
+                                    <span id="adminProductPreviewCat" class="va-chip">Categoria</span>
+                                    <span id="adminProductPreviewFlash" class="va-chip flash hidden">⚡ Relâmpago</span>
+                                    <p id="adminProductPreviewName" class="text-[13px] font-black text-white leading-snug">Nome do produto</p>
+                                    <p class="text-[11px] text-zinc-500 line-through" id="adminProductPreviewOld"></p>
+                                    <p class="text-lg font-black text-neonLight leading-none" id="adminProductPreviewPrice">R$ 0,00</p>
+                                </div>
+                            </div>
                         </div>
-                        <textarea id="pfDesc" rows="2" placeholder="Descrição / especificações do produto" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
+                        <label class="va-field">Descrição / especificações<textarea id="pfDesc" rows="2" placeholder="Detalhes que aparecem na página do produto" class="w-full px-3 py-2.5 text-[13px] font-semibold normal-case tracking-normal"></textarea></label>
                         <div class="flex justify-end">
-                            <button type="submit" class="neon-btn px-5 py-2 rounded-xl text-xs font-black cursor-pointer">Salvar Produto</button>
+                            <button type="submit" class="va-btn primary px-6 py-2.5">💾 Salvar Produto</button>
                         </div>
                     </form>
                     <div id="adminProductsList" class="space-y-2"></div>
@@ -5239,14 +5259,51 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const btn = $('tabAdmin' + t[0].toUpperCase() + t.slice(1));
                     if (pane) pane.classList.toggle('hidden', t !== tab);
                     if (btn) {
-                        btn.className = t === tab
-                            ? 'px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-neonLight text-neonLight cursor-pointer'
-                            : 'px-4 py-2 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-white cursor-pointer';
+                        btn.classList.toggle('active', t === tab);
+                        btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
                     }
                 });
+                renderAdminStats();
                 if (tab === 'metricas') renderAdminMetrics();
                 if (tab === 'membros') renderAdminMembers(true);
                 if (tab === 'loja') { syncBrandingInputs(); atualizarStatusBackupUI(); }
+            };
+
+
+            function renderAdminStats() {
+                const grid = $('adminStatsGrid');
+                if (!grid) return;
+                let members = [], paid = 0;
+                try {
+                    members = Array.isArray(profiles) ? profiles : [];
+                    paid = members.filter(p => ['revendedor', 'revendedor-pro'].includes(normalizePlanId(p.plan)) || ['criador', 'criador-pro', 'verificado'].includes(p.socialPlan)).length;
+                } catch (e) {}
+                const clicks = Object.values(state.clicks || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+                const sales = Object.values(state.sales || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+                const flash = state.products.filter(p => p.flash).length;
+                const icon = d => '<span class="va-statIcon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg></span>';
+                grid.innerHTML =
+                    '<div class="va-stat">' + icon('<path d="M4 10v9h16v-9M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.4 1.2 2.9 2.9 0 0 1-7.2 0A2.8 2.8 0 0 1 3 6.5Z"/>') + '<b>' + state.products.length + '</b><span>Produtos</span><small>' + flash + ' em oferta relâmpago</small></div>'
+                    + '<div class="va-stat">' + icon('<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6"/>') + '<b>' + members.length + '</b><span>Membros</span><small>contas locais da Virtus</small></div>'
+                    + '<div class="va-stat">' + icon('<path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/>') + '<b>' + clicks + '</b><span>Cliques</span><small>' + sales + ' venda(s) registrada(s)</small></div>'
+                    + '<div class="va-stat">' + icon('<path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7L12 3Z"/>') + '<b>' + paid + '</b><span>Planos pagos</span><small>Marketplace + Social ativos</small></div>';
+            }
+            window.atualizarPreviaProdutoAdmin = function () {
+                const name = ($('pfName') || {}).value || '';
+                const img = $('adminProductPreviewImg');
+                if (img) {
+                    const src = (($('pfImage') || {}).value || '').trim();
+                    img.style.opacity = '1';
+                    img.src = src || 'https://placehold.co/600x400/090d0a/67ff86?text=' + encodeURIComponent((name.trim().slice(0, 14) || 'Virtus Shop'));
+                }
+                const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
+                set('adminProductPreviewName', name.trim() || 'Nome do produto');
+                set('adminProductPreviewCat', ($('pfCategory') || {}).value || 'Categoria');
+                const price = parseFloat(($('pfPrice') || {}).value) || 0;
+                const old = parseFloat(($('pfOldPrice') || {}).value) || 0;
+                set('adminProductPreviewPrice', fmtBRL(price));
+                set('adminProductPreviewOld', old > price && price > 0 ? fmtBRL(old) : '');
+                $('adminProductPreviewFlash')?.classList.toggle('hidden', !($('pfFlash') || {}).checked);
             };
 
             function renderAdminProducts() {
@@ -5258,16 +5315,19 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const list = $('adminProductsList');
                 if (!list) return;
                 list.innerHTML = state.products.length ? state.products.map(p => `
-                    <div class="bg-card border border-zinc-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="va-prod">
+                        <img src="${esc(resolveAsset(p.image || ''))}" alt="" loading="lazy" onerror="this.style.opacity=.25">
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold text-white truncate">${esc(p.name)}</p>
-                            <p class="text-[11px] text-zinc-400">${esc(p.category)} • <span class="text-neonLight font-bold">${fmtBRL(p.price)}</span> • ${state.clicks[p.id] || 0} cliques</p>
+                            <p class="text-[13px] font-black text-white truncate">${esc(p.name)}</p>
+                            <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${state.clicks[p.id] || 0} cliques · ${state.sales[p.id] || 0} vendas</span></p>
+                            <p class="text-sm font-black text-neonLight mt-1">${fmtBRL(p.price)}${p.oldPrice > p.price ? ` <span class="text-[11px] font-bold text-zinc-500 line-through">${fmtBRL(p.oldPrice)}</span>` : ''}</p>
                         </div>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="window.editarProduto('${p.id}')" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white cursor-pointer">Editar</button>
-                            <button type="button" onclick="window.excluirProduto('${p.id}')" class="px-3 py-1 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-xs font-bold text-red-300 cursor-pointer">Excluir</button>
+                        <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+                            <button type="button" onclick="window.editarProduto('${p.id}')" class="va-btn">✏️ Editar</button>
+                            <button type="button" onclick="window.excluirProduto('${p.id}')" class="va-btn danger">Excluir</button>
                         </div>
-                    </div>`).join('') : `<p class="text-xs text-zinc-500 text-center py-4">Nenhum produto cadastrado ainda.</p>`;
+                    </div>`).join('') : `<div class="va-card p-6 text-center"><p class="text-2xl">🛍️</p><p class="text-sm font-black text-white mt-1">Nenhum produto cadastrado ainda</p><p class="text-xs text-zinc-400 mt-1">Use o formulário acima para colocar o primeiro na vitrine.</p></div>`;
+                renderAdminStats();
             }
 
             window.editarProduto = function (id) {
@@ -5285,6 +5345,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('pfFlash').checked = Boolean(p.flash);
                 $('productFormTitle').textContent = 'Editar Produto';
                 $('cancelEditBtn').classList.remove('hidden');
+                window.atualizarPreviaProdutoAdmin();
+                $('productForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             };
 
             window.excluirProduto = function (id) {
@@ -5305,7 +5367,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('adminMetricsTable').innerHTML = `
                     <table class="w-full text-left text-xs">
                         <thead class="border-b border-zinc-800 text-zinc-400"><tr><th class="p-3">Produto</th><th class="p-3">Categoria</th><th class="p-3">Cliques</th><th class="p-3">Vendas</th></tr></thead>
-                        <tbody>${state.products.length ? state.products.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-zinc-400">${esc(p.category)}</td><td class="p-3 text-neonLight font-bold">${state.clicks[p.id] || 0}</td><td class="p-3">${state.sales[p.id] || 0}</td></tr>`).join('') : `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Sem métricas registradas ainda.</td></tr>`}</tbody>
+                        <tbody>${state.products.length ? state.products.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-zinc-400">${esc(p.category)}</td><td class="p-3 text-neonLight font-bold">${state.clicks[p.id] || 0}<span class="va-bar"><i style="width:${totalClicks ? Math.round(((state.clicks[p.id] || 0) / totalClicks) * 100) : 0}%"></i></span></td><td class="p-3">${state.sales[p.id] || 0}</td></tr>`).join('') : `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Sem métricas registradas ainda.</td></tr>`}</tbody>
                     </table>`;
             }
 
@@ -6026,6 +6088,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 window.fecharSistemaPerfil();
                 renderAdminProducts();
                 renderAdminMembers();
+                renderAdminStats();
                 $('adminModal')?.classList.remove('hidden');
             };
             window.sairContaPerfil = function () { renderProfileWithSkeleton(renderCreateProfile); };
@@ -6943,7 +7006,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('cartOverlay').addEventListener('click', closeCart);
                 $('cartClearBtn').addEventListener('click', () => { state.cart = []; saveState(); renderCart(); });
 
-                const openAdmin = () => { if (!IS_ADMIN) return; renderAdminProducts(); syncBrandingInputs(); atualizarStatusBackupUI(); $('adminModal')?.classList.remove('hidden'); };
+                const openAdmin = () => { if (!IS_ADMIN) return; renderAdminProducts(); renderAdminStats(); window.atualizarPreviaProdutoAdmin(); syncBrandingInputs(); atualizarStatusBackupUI(); $('adminModal')?.classList.remove('hidden'); };
                 $('adminBtnHeader')?.addEventListener('click', openAdmin);
                 $('brandLogoBtn').addEventListener('click', () => {
                     if (!IS_ADMIN) return;
@@ -6980,6 +7043,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     $('productForm').reset(); $('pfId').value = '';
                     $('productFormTitle').textContent = 'Adicionar Novo Produto';
                     $('cancelEditBtn').classList.add('hidden');
+                    window.atualizarPreviaProdutoAdmin();
                 });
 
                 $('productForm')?.addEventListener('submit', e => {
@@ -7009,6 +7073,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     $('productForm').reset(); $('pfId').value = '';
                     $('productFormTitle').textContent = 'Adicionar Novo Produto';
                     $('cancelEditBtn').classList.add('hidden');
+                    window.atualizarPreviaProdutoAdmin();
                     showToast('Produto salvo com sucesso!');
                 });
 
@@ -8068,5 +8133,67 @@ if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtu
  var parts=location.hash.split('/');setTimeout(function(){if(parts[1]==='perfil'&&parts[2])window.vsocPerfil(parts[2]);else if(parts[1])window.vsocAbrirItem(parts[1]);},700);},400);}
 })();
 </script>
+
+<style id="virtusAdminPro">
+#adminModal{background:radial-gradient(60% 50% at 15% 0%,rgba(103,255,134,.16),transparent 60%),radial-gradient(50% 45% at 90% 100%,rgba(16,184,60,.14),transparent 60%),rgba(2,6,4,.86)}
+.va-panel{position:relative;background:linear-gradient(165deg,#0b130d,#050806 55%,#081009);border:1px solid rgba(103,255,134,.35);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(103,255,134,.08),0 0 44px rgba(103,255,134,.12);animation:vaIn .38s cubic-bezier(.2,.9,.25,1.2) both}
+.va-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(103,255,134,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(103,255,134,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 55%);animation:vaGrid 14s linear infinite}
+@keyframes vaIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes vaGrid{to{background-position:34px 34px,34px 34px}}
+.va-head{position:relative;background:linear-gradient(120deg,rgba(103,255,134,.14),rgba(9,13,10,.4) 55%);border-bottom:1px solid rgba(142,255,161,.16)}
+.va-headIcon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#12351e,#07130b);border:1px solid rgba(103,255,134,.5);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);animation:vaFloat 3.4s ease-in-out infinite}
+@keyframes vaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.va-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.06em;padding:3px 9px;border-radius:999px;color:#ff8b96;background:rgba(255,59,78,.12);border:1px solid rgba(255,59,78,.45)}
+.va-badge.green{color:#67ff86;background:rgba(103,255,134,.1);border-color:rgba(103,255,134,.4)}
+.va-close{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(142,255,161,.2);color:#cfe8d4;cursor:pointer;transition:.25s}
+.va-close:hover{background:rgba(255,59,78,.16);color:#fff;transform:rotate(90deg)}
+.va-stats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 20px 4px}
+@media(min-width:760px){.va-stats{grid-template-columns:repeat(4,1fr)}}
+.va-stat{position:relative;overflow:hidden;border-radius:18px;padding:13px 14px;background:linear-gradient(160deg,rgba(103,255,134,.1),rgba(9,13,10,.75) 60%);border:1px solid rgba(142,255,161,.18);box-shadow:0 12px 26px rgba(0,0,0,.35);animation:vaUp .5s both}
+.va-stat:nth-child(2){animation-delay:.06s}.va-stat:nth-child(3){animation-delay:.12s}.va-stat:nth-child(4){animation-delay:.18s}
+@keyframes vaUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.va-stat::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 48%,transparent 62%);transform:translateX(-120%);animation:vaShine 4.6s ease-in-out infinite}
+@keyframes vaShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.va-statIcon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#67ff86;background:rgba(103,255,134,.12);border:1px solid rgba(103,255,134,.35);margin-bottom:8px}
+.va-stat b{display:block;font-size:23px;line-height:1;color:#fff;font-weight:900}
+.va-stat span{display:block;margin-top:4px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#93a69a}
+.va-stat small{display:block;margin-top:2px;font-size:11px;color:#b9d6c0}
+.va-tabs{position:relative;display:flex;gap:8px;padding:14px 20px 12px;overflow-x:auto;scrollbar-width:none}
+.va-tabs::-webkit-scrollbar{display:none}
+.va-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:900;color:#a9bcae;background:rgba(255,255,255,.04);border:1px solid rgba(142,255,161,.16);cursor:pointer;transition:.25s}
+.va-tab:hover{color:#fff;border-color:rgba(103,255,134,.45);transform:translateY(-1px)}
+.va-tab.active{color:#04140a;background:linear-gradient(120deg,#67ff86,#10b83c);border-color:transparent;box-shadow:0 8px 22px rgba(16,184,60,.35)}
+.va-body{position:relative}
+.va-body>div:not(.hidden){animation:vaPane .35s ease both}
+@keyframes vaPane{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#adminModal input:not([type=checkbox]):not([type=file]),#adminModal select,#adminModal textarea{background:rgba(4,10,6,.75)!important;border:1px solid rgba(142,255,161,.2)!important;border-radius:13px!important;color:#f4f7f3!important;transition:.2s}
+#adminModal input:focus,#adminModal select:focus,#adminModal textarea:focus{border-color:#67ff86!important;box-shadow:0 0 0 3px rgba(103,255,134,.16);outline:none}
+.va-field{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#93a69a}
+.va-field input,.va-field select{padding:10px 12px;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;width:100%}
+.va-card{background:linear-gradient(165deg,rgba(103,255,134,.06),rgba(9,13,10,.85) 55%);border:1px solid rgba(142,255,161,.18);border-radius:20px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.va-preview{border-radius:18px;overflow:hidden;background:#090d0a;border:1px solid rgba(142,255,161,.22)}
+.va-preview img{width:100%;height:150px;object-fit:cover;display:block;background:#0c120e}
+.va-prod{display:flex;gap:12px;align-items:center;padding:11px;border-radius:18px;background:linear-gradient(160deg,rgba(103,255,134,.05),rgba(9,13,10,.85));border:1px solid rgba(142,255,161,.16);transition:.25s;animation:vaUp .4s both}
+.va-prod:hover{border-color:rgba(103,255,134,.45);transform:translateY(-1px)}
+.va-prod img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:#0c120e}
+.va-chip{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:900;color:#67ff86;background:rgba(103,255,134,.1);border:1px solid rgba(103,255,134,.3)}
+.va-chip.flash{color:#ffd166;background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.4)}
+.va-btn{padding:8px 14px;border-radius:12px;font-size:12px;font-weight:900;cursor:pointer;transition:.22s;border:1px solid rgba(142,255,161,.25);background:rgba(255,255,255,.05);color:#e8f5ea}
+.va-btn:hover{transform:translateY(-1px);border-color:rgba(103,255,134,.55)}
+.va-btn.danger{color:#ff9aa4;background:rgba(255,59,78,.1);border-color:rgba(255,59,78,.35)}
+.va-btn.primary{color:#04140a;background:linear-gradient(120deg,#67ff86,#10b83c);border-color:transparent;box-shadow:0 8px 22px rgba(16,184,60,.3)}
+#adminMetricsTable{border-radius:18px!important;border:1px solid rgba(142,255,161,.18)!important;background:rgba(9,13,10,.85)!important}
+#adminMetricsTable th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#93a69a}
+#adminMetricsTable tr{transition:.2s}#adminMetricsTable tbody tr:hover{background:rgba(103,255,134,.05)}
+.va-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px;min-width:90px}
+.va-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b83c,#67ff86);transition:width .6s ease}
+#adminModal .am-userCard{border:1px solid rgba(142,255,161,.16);border-radius:20px;background:linear-gradient(160deg,rgba(103,255,134,.05),rgba(9,13,10,.88));box-shadow:0 14px 30px rgba(0,0,0,.32);transition:.25s}
+#adminModal .am-userCard:hover{border-color:rgba(103,255,134,.42);transform:translateY(-1px)}
+#adminModal .am-select{width:100%;padding:9px 11px;font-size:12.5px;font-weight:700}
+#adminModal .am-removeProductsBtn,#adminModal .am-removeMemberBtn{border-radius:11px;font-weight:900;transition:.22s}
+#adminModal .am-removeProductsBtn:hover,#adminModal .am-removeMemberBtn:hover{transform:translateY(-1px)}
+#paneAdminLoja>div{border-radius:20px!important;border:1px solid rgba(142,255,161,.18)!important;background:linear-gradient(165deg,rgba(103,255,134,.06),rgba(9,13,10,.88) 55%)!important;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){.va-panel,.va-panel::before,.va-headIcon,.va-stat,.va-stat::after,.va-body>div:not(.hidden),.va-prod{animation:none}.va-close:hover,.va-tab:hover,.va-prod:hover,.va-btn:hover{transform:none}}
+</style>
 </body>
 </html>
