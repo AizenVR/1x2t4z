@@ -2436,10 +2436,24 @@
 <style id="virtus-fundo-banner">
 /* Fundo tech com coroa no site inteiro e no perfil; banner de ofertas na tela inicial */
 body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--asset-banner-fundo);background-size:cover;background-position:center;background-attachment:fixed}
-.ps-backdrop{background-image:linear-gradient(rgba(5,7,6,.58),rgba(5,7,6,.72)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
 .ps-cover,.ps-previewCover{background-image:linear-gradient(rgba(5,8,6,.10),rgba(5,8,6,.48)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
 .welcome-hero{background-image:linear-gradient(90deg,rgba(7,6,5,.84),rgba(7,6,5,.34) 58%,rgba(7,6,5,.52)),var(--asset-banner)!important;background-size:cover!important;background-position:center!important}
 #heroBannerCaption{display:none!important}
+.welcome-hero__top{justify-content:center!important;padding-top:22px!important;padding-bottom:6px!important}
+.welcome-hero__top p{display:none!important}
+.welcome-brand img{width:148px!important;height:148px!important;object-fit:cover!important;border-radius:50%;box-shadow:0 0 42px rgba(103,255,134,.35)}
+.pay-badges{display:flex;flex-wrap:wrap;gap:8px}
+.pay-badge{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:9px;background:#f4f6f4;color:#111;font-weight:900;font-size:12px;letter-spacing:.02em;border:1px solid rgba(255,255,255,.25)}
+.pay-badge small{font-weight:700;color:#555}
+.pay-visa{color:#1a1f71;font-style:italic;font-size:15px}
+.pay-pix{color:#00a99d}
+.pay-elo{color:#000}.pay-elo b{color:#ffcb05;background:#000;border-radius:50%;padding:1px 5px}
+.pay-amex{background:#2e77bc;color:#fff}
+.pay-hiper{background:#b3131b;color:#fff}
+.pay-diners{color:#004b8d}
+.pay-discover{color:#111}.pay-discover b{color:#f48120}
+.pay-boleto{color:#333}
+.mc-circles{display:inline-flex}.mc-circles i{width:18px;height:18px;border-radius:50%;display:block}.mc-circles i:first-child{background:#eb001b}.mc-circles i:last-child{background:#f79e1b;margin-left:-8px;mix-blend-mode:multiply}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -2677,6 +2691,28 @@ body{background-image:linear-gradient(rgba(5,7,6,.66),rgba(5,7,6,.78)),var(--ass
                         <button type="button" class="hover:text-neonLight cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao topo</button>
                     </div>
                 </nav>
+            </div>
+            
+            <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900">
+                <p class="font-black uppercase tracking-widest text-zinc-300 mb-3">Formas de pagamento</p>
+                <div class="pay-badges" aria-label="Bandeiras e formas de pagamento aceitas">
+                    <span class="pay-badge pay-pix">◆ Pix</span>
+                    <span class="pay-badge pay-visa">VISA</span>
+                    <span class="pay-badge"><span class="mc-circles"><i></i><i></i></span>Mastercard</span>
+                    <span class="pay-badge pay-elo"><b>elo</b></span>
+                    <span class="pay-badge pay-amex">AMEX</span>
+                    <span class="pay-badge pay-hiper">Hipercard</span>
+                    <span class="pay-badge">Hiper</span>
+                    <span class="pay-badge pay-diners">Diners Club</span>
+                    <span class="pay-badge pay-discover">DISC<b>O</b>VER</span>
+                    <span class="pay-badge">JCB</span>
+                    <span class="pay-badge">Aura</span>
+                    <span class="pay-badge">Cabal</span>
+                    <span class="pay-badge">Mercado Pago</span>
+                    <span class="pay-badge">PicPay</span>
+                    <span class="pay-badge pay-boleto">▦ Boleto</span>
+                </div>
+                <p class="mt-3">Cartão de crédito e débito, Pix e boleto nas lojas parceiras oficiais.</p>
             </div>
             <div class="max-w-7xl mx-auto mt-8 pt-5 border-t border-zinc-900 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
                 <p class="font-bold text-zinc-400">Virtus Shop © 2026</p>
