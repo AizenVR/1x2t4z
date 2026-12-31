@@ -2494,6 +2494,8 @@
 .pay-jcb i:nth-child(1){background:#0b4ea2}.pay-jcb i:nth-child(2){background:#d22630}.pay-jcb i:nth-child(3){background:#009a44}
 .pay-mp{background:#00b1ea;color:#fff;text-transform:lowercase}
 .pay-picpay{background:#11c76f;color:#fff}
+.ps-cover,.ps-previewCover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
+.profile-cover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -4658,7 +4660,7 @@
 
             // ===== PROFILE SHELL BRIDGE =====
             const PROFILE_ROLE_META = {
-                owner: { label: 'Owner', color: '#ffd166' },
+                owner: { label: 'Owner', color: '#ff3b4e' },
                 user: { label: 'Usuário', color: '#a7b0ab' },
                 verificado: { label: 'Verificado', color: '#67ff86' },
                 influencer: { label: 'Influencer', color: '#ffd166' },
@@ -4786,7 +4788,7 @@
             const PROFILES_KEY = 'virtus_profiles_v1';
             const CURRENT_PROFILE_KEY = 'virtus_current_profile';
             const PROFILE_ROLES = {
-                owner: { label: 'Owner', description: 'Dono da Virtus', tone: '#ffd166', rgb: '255, 209, 102' },
+                owner: { label: 'Owner', description: 'Dono da Virtus', tone: '#ff3b4e', rgb: '255, 59, 78' },
                 user: { label: 'Usuário', description: 'Conta padrão da Virtus', tone: '#a7b0ab', rgb: '167, 176, 171' },
                 verificado: { label: 'Verificado', description: 'Identidade confirmada', tone: '#67ff86', rgb: '103, 255, 134' },
                 influencer: { label: 'Influencer', description: 'Criador de conteúdo', tone: '#ffd166', rgb: '255, 209, 102' },
@@ -5079,7 +5081,7 @@
                     photoUrl: profile.photoUrl || '',
                     role: profile.role
                 };
-                const rolesStrip = Object.keys(PROFILE_ROLES).map(roleId => {
+                const rolesStrip = ['owner'].map(roleId => {
                     const role = PROFILE_ROLES[roleId];
                     const active = profile.role === roleId;
                     return '<span class="ps-roleChip' + (active ? ' ps-roleChipActive' : '') + '" style="--tone:' + role.tone + ';--tone-rgb:' + role.rgb + '">'
@@ -5100,7 +5102,7 @@
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Status</span><strong class="ps-statusText"><i></i>Ativa</strong><small>Perfil protegido por sessão</small></div>'
                     + '</div>'
                     + followStatsHtml(profile)
-                    + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Níveis de conta</span><small>5 cargos disponíveis</small></div>'
+                    + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Cargo do perfil</span><small>Cargo exclusivo do perfil</small></div>'
                     + '<div class="ps-roleStrip">' + rolesStrip + '</div></div>'
                     + '</div></section>'
                     + psPreviewCardHtml(preview)
