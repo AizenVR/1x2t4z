@@ -4079,10 +4079,7 @@
                 closeMenu();
                 if (acao === 'marketplace') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
                 else if (acao === 'social') {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    const input = $('storeSearchInput');
-                    if (input) { input.focus(); }
-                    showToast('Virtus Social: busque um membro pelo nome ou ID para ver o perfil e seguir.');
+                    if (window.abrirVirtusSocial) window.abrirVirtusSocial();
                 }
                 else if (acao === 'planos') { if (window.abrirPlanosVirtus) window.abrirPlanosVirtus(); }
                 else if (acao === 'perfil') { const btn = $('profileBubbleBtn'); if (btn) btn.click(); }
@@ -6204,6 +6201,366 @@ document.querySelectorAll('img').forEach(function(img){var s=img.getAttribute('s
 document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var s=l.getAttribute('href')||'';if(s.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS[s.slice(7)])l.href=window.__VIRTUS_ASSETS[s.slice(7)];});
 document.querySelectorAll('[style]').forEach(function(el){if(el.style.backgroundImage&&el.style.backgroundImage.indexOf('#asset-')>-1){el.style.backgroundImage=el.style.backgroundImage.replace('#asset-banner-fundo',window.__VIRTUS_ASSETS['banner-fundo']);}});
 });
+</script>
+<style id="virtusSocialCss">
+#virtusSocialApp{position:fixed;inset:0;z-index:80;background:#050706;color:#f4f7f3;display:none;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif}
+#virtusSocialApp.open{display:flex}
+.vsoc-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(142,255,161,.14);background:rgba(9,13,10,.96);flex-wrap:wrap}
+.vsoc-logo{font-size:21px;font-weight:900;letter-spacing:-.5px}.vsoc-logo b{background:linear-gradient(90deg,#67ff86,#ff8ad8,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vsoc-back{margin-left:auto;background:linear-gradient(90deg,#67ff86,#10b83c);color:#04140a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;font-size:13px}
+.vsoc-iconbtn{background:#0c120e;border:1px solid rgba(142,255,161,.18);color:#f4f7f3;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:17px;position:relative}
+.vsoc-main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.vsoc-wrap{max-width:620px;margin:0 auto;padding:14px 14px 96px}
+.vsoc-stories{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}.vsoc-stories::-webkit-scrollbar{display:none}
+.vsoc-story{background:none;border:0;color:#f4f7f3;cursor:pointer;text-align:center;width:72px;flex:0 0 auto;font-size:11px}
+.vsoc-ring{width:66px;height:66px;border-radius:50%;padding:3px;margin:0 auto 5px;background:conic-gradient(from 210deg,#ffb35c,#ff4d8d,#a855f7,#67ff86,#ffb35c);position:relative}
+.vsoc-ring.seen{background:#3a443e}.vsoc-ring.none{background:rgba(142,255,161,.25)}
+.vsoc-ring img,.vsoc-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#0c120e}
+.vsoc-ring .vsoc-initial,.vsoc-ava .vsoc-initial{width:100%;height:100%;border-radius:50%;background:#111a14;color:#67ff86;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px}
+.vsoc-plus{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#67ff86;color:#04140a;font-weight:900;border:2px solid #050706;line-height:18px}
+.vsoc-card{background:#090d0a;border:1px solid rgba(142,255,161,.13);border-radius:20px;margin:0 0 18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.vsoc-posthead{display:flex;align-items:center;gap:10px;padding:11px 13px}
+.vsoc-ava{width:42px;height:42px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#67ff86,#ff4d8d,#ffb35c);border:0;cursor:pointer;flex:0 0 auto}
+.vsoc-ava .vsoc-initial{font-size:17px}
+.vsoc-user{background:none;border:0;color:#f4f7f3;font-weight:900;cursor:pointer;text-align:left;padding:0;font-size:14px}
+.vsoc-sub{color:#89928d;font-size:11px}
+.vsoc-follow{margin-left:auto;background:#67ff86;color:#04140a;border:0;border-radius:10px;padding:7px 13px;font-weight:900;cursor:pointer}
+.vsoc-follow.on{background:#17211a;color:#f4f7f3;border:1px solid rgba(142,255,161,.25)}
+.vsoc-media{width:100%;max-height:72vh;object-fit:cover;display:block;background:#000;cursor:pointer}
+.vsoc-actions{display:flex;gap:6px;padding:8px 10px 2px;align-items:center}
+.vsoc-act{background:none;border:0;color:#f4f7f3;font-size:23px;cursor:pointer;padding:4px 6px;line-height:1}
+.vsoc-act.liked{color:#ff4d6d}.vsoc-act.saved{color:#ffd166}
+.vsoc-meta{padding:4px 14px 14px;font-size:14px;line-height:1.45}.vsoc-meta .vsoc-likes{font-weight:900}
+.vsoc-comments-link{background:none;border:0;color:#89928d;cursor:pointer;padding:0;font-size:13px}
+.vsoc-empty{text-align:center;padding:44px 22px;border:1px dashed rgba(142,255,161,.3);border-radius:22px;background:radial-gradient(420px 200px at 50% 0%,rgba(103,255,134,.12),transparent),#090d0a}
+.vsoc-empty h3{font-size:20px;margin:10px 0 6px}.vsoc-empty p{color:#89928d;font-size:14px;line-height:1.5}
+.vsoc-cta{background:linear-gradient(90deg,#a855f7,#ff4d8d,#ffb35c);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;margin-top:14px}
+.vsoc-nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:rgba(5,7,6,.97);border-top:1px solid rgba(142,255,161,.16);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.vsoc-nav button{background:none;border:0;color:#89928d;cursor:pointer;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px}
+.vsoc-nav button span{font-size:21px;line-height:1}.vsoc-nav button.active{color:#67ff86}
+.vsoc-nav .vsoc-create span{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.vsoc-search{width:100%;background:#0c120e;border:1px solid rgba(142,255,161,.2);color:#f4f7f3;border-radius:14px;padding:12px 14px;font-size:15px;outline:none;margin-bottom:14px}
+.vsoc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.vsoc-tile{aspect-ratio:1;background:#0c120e;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.vsoc-tile img,.vsoc-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.vsoc-tile i{position:absolute;top:6px;right:8px;color:#fff;font-style:normal;text-shadow:0 1px 6px #000}
+.vsoc-member{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid rgba(142,255,161,.08)}
+.vsoc-reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.vsoc-reels::-webkit-scrollbar{display:none}
+.vsoc-reel{height:100%;scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
+.vsoc-reel video,.vsoc-reel img{width:100%;height:100%;object-fit:contain;background:#000}
+.vsoc-reel-side{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.vsoc-reel-side button{background:rgba(0,0,0,.45);border:0;color:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
+.vsoc-reel-side small{color:#fff;font-weight:800;text-shadow:0 1px 5px #000;margin-top:-12px}
+.vsoc-reel-info{position:absolute;left:14px;right:76px;bottom:92px;color:#fff;text-shadow:0 1px 8px #000}
+.vsoc-profile{max-width:680px;margin:0 auto;padding:16px 16px 100px}
+.vsoc-profhead{display:flex;gap:18px;align-items:center}
+.vsoc-profava{width:92px;height:92px;flex:0 0 auto}
+.vsoc-profava .vsoc-initial{font-size:36px}
+.vsoc-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.vsoc-stats button{background:none;border:0;color:#f4f7f3;cursor:pointer}.vsoc-stats strong{display:block;font-size:18px}.vsoc-stats span{color:#89928d;font-size:12px}
+.vsoc-profbtns{display:flex;gap:8px;margin:16px 0}
+.vsoc-profbtns button{flex:1;border-radius:12px;padding:10px;border:1px solid rgba(142,255,161,.25);background:#17211a;color:#f4f7f3;font-weight:900;cursor:pointer}
+.vsoc-profbtns button.primary{background:#67ff86;color:#04140a;border-color:#67ff86}
+.vsoc-highlights{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 16px;scrollbar-width:none}
+.vsoc-highlight{background:none;border:0;color:#f4f7f3;cursor:pointer;text-align:center;width:70px;flex:0 0 auto;font-size:11px}
+.vsoc-highlight .vsoc-ring{width:62px;height:62px;background:rgba(142,255,161,.35)}
+.vsoc-tabs{display:flex;border-top:1px solid rgba(142,255,161,.14)}
+.vsoc-tabs button{flex:1;background:none;border:0;border-top:2px solid transparent;color:#89928d;padding:12px;font-weight:900;cursor:pointer}
+.vsoc-tabs button.active{color:#67ff86;border-top-color:#67ff86}
+.vsoc-modal{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center}
+.vsoc-modal.open{display:flex}
+.vsoc-sheet{background:#090d0a;border:1px solid rgba(142,255,161,.2);border-radius:24px 24px 0 0;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:18px}
+@media(min-width:700px){.vsoc-modal{align-items:center}.vsoc-sheet{border-radius:24px}}
+.vsoc-sheet h3{margin:0 0 14px;font-size:19px}
+.vsoc-typetabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.vsoc-typetabs button{background:#0c120e;border:1px solid rgba(142,255,161,.2);color:#89928d;border-radius:13px;padding:11px 4px;font-weight:900;cursor:pointer}
+.vsoc-typetabs button.active{background:linear-gradient(135deg,rgba(103,255,134,.22),rgba(255,77,141,.22));color:#fff;border-color:#67ff86}
+.vsoc-field{width:100%;background:#0c120e;border:1px solid rgba(142,255,161,.2);color:#f4f7f3;border-radius:13px;padding:12px;font-size:15px;margin-bottom:11px;outline:none;box-sizing:border-box}
+.vsoc-preview{width:100%;max-height:320px;object-fit:cover;border-radius:16px;display:none;margin-bottom:11px;background:#000}
+.vsoc-publish{width:100%;background:linear-gradient(90deg,#67ff86,#10b83c);color:#04140a;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
+.vsoc-ghost{width:100%;background:none;border:0;color:#89928d;padding:11px;font-weight:800;cursor:pointer}
+.vsoc-comment{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(142,255,161,.07);font-size:14px}
+.vsoc-commentform{display:flex;gap:8px;margin-top:12px}.vsoc-commentform input{flex:1}
+.vsoc-send{background:#67ff86;color:#04140a;border:0;border-radius:12px;padding:0 16px;font-weight:900;cursor:pointer}
+#vsocStoryViewer{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
+#vsocStoryViewer.open{display:flex}
+.vsoc-storybars{display:flex;gap:5px;padding:12px 12px 8px}
+.vsoc-storybars i{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.vsoc-storybars i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.vsoc-storybars i.done b{transform:scaleX(1)}
+.vsoc-storymedia{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.vsoc-storymedia img,.vsoc-storymedia video{max-width:100%;max-height:100%;object-fit:contain}
+.vsoc-storytext{position:absolute;left:18px;right:18px;bottom:34px;text-align:center;font-size:22px;font-weight:900;text-shadow:0 2px 14px #000}
+.vsoc-tap{position:absolute;top:0;bottom:0;width:38%;background:none;border:0;cursor:pointer;z-index:2}
+.vsoc-skel{height:340px;border-radius:20px;margin-bottom:16px;background:linear-gradient(100deg,#14201a 40%,#1e3025 50%,#14201a 60%);background-size:200% 100%;animation:vsocShimmer 1.2s infinite}
+@keyframes vsocShimmer{to{background-position:-200% 0}}
+.vsoc-heartpop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;color:#fff;text-shadow:0 4px 30px rgba(255,77,109,.8);pointer-events:none;animation:vsocPop .7s ease forwards}
+@keyframes vsocPop{0%{transform:scale(.4);opacity:0}35%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.vsoc-badge{display:inline-flex;vertical-align:-2px;margin-left:4px}
+.vsoc-actrow{display:flex;gap:11px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(142,255,161,.08);font-size:14px}
+</style>
+<div id="virtusSocialApp" aria-hidden="true">
+  <header class="vsoc-top">
+    <div class="vsoc-logo">Virtus <b>Social</b></div>
+    <button type="button" class="vsoc-iconbtn" title="Atividade" onclick="window.vsocGo('atividade')">♡</button>
+    <button type="button" class="vsoc-back" onclick="window.fecharVirtusSocial()">🛍️ Voltar ao Marketplace / Vitrine</button>
+  </header>
+  <main class="vsoc-main" id="vsocMain"></main>
+  <nav class="vsoc-nav" id="vsocNav">
+    <button type="button" data-vsoc-nav="inicio" onclick="window.vsocGo('inicio')"><span>⌂</span>Início</button>
+    <button type="button" data-vsoc-nav="explorar" onclick="window.vsocGo('explorar')"><span>◎</span>Explorar</button>
+    <button type="button" class="vsoc-create" onclick="window.vsocAbrirCriar()"><span>+</span>Criar</button>
+    <button type="button" data-vsoc-nav="reels" onclick="window.vsocGo('reels')"><span>▷</span>Reels</button>
+    <button type="button" data-vsoc-nav="perfil" onclick="window.vsocGo('perfil')"><span>◉</span>Perfil</button>
+  </nav>
+</div>
+<div class="vsoc-modal" id="vsocCreateModal"><div class="vsoc-sheet" id="vsocCreateSheet"></div></div>
+<div class="vsoc-modal" id="vsocSheetModal"><div class="vsoc-sheet" id="vsocSheetContent"></div></div>
+<div id="vsocStoryViewer"></div>
+<script>
+(function(){
+'use strict';
+var KEY='virtus_social_v1';
+var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
+function loadJSON(k,f){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v;}catch(e){return f;}}
+function profiles(){var p=loadJSON('virtus_profiles_v1',[]);if(!Array.isArray(p)||!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'#asset-logo',role:'owner',plan:'pro'}];return p;}
+function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return profiles().some(function(p){return p.userId===id;})?id:profiles()[0].userId;}
+function profile(id){return profiles().find(function(p){return p.userId===id;})||null;}
+function me(){return profile(meId());}
+function photo(p){var u=(p&&p.photoUrl)||'';if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)u=window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;}
+function username(p){return String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';}
+function roleInfo(p){var r={owner:['Owner','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
+function planOf(p){if(!p)return null;if(p.userId==='virtus'||p.role==='owner')return 'pro';return ['comprador','reels','pro'].indexOf(p.plan)>-1?p.plan:null;}
+function seal(p){if(!p)return '';var out='';if(p.role==='owner'||p.role==='verificado'||p.role==='admin')out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg></span>';
+ var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);return out;}
+function avatarHtml(p,cls){var u=photo(p);return '<span class="vsoc-ring '+(cls||'')+'" style="display:block">'+(u?'<img src="'+esc(u)+'" alt="">':'<span class="vsoc-initial">'+esc(String((p&&p.name)||'V').trim().charAt(0).toUpperCase())+'</span>')+'</span>';}
+function data(){var d=loadJSON(KEY,null);if(!d||typeof d!=='object')d={};['posts','reels','stories','highlights','activity'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});['likes','comments','saves','seenStories','messages'].forEach(function(k){if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={};});
+ var cutoff=Date.now()-24*3600*1000;d.stories=d.stories.filter(function(s){return s.createdAt>cutoff;});return d;}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true;}catch(e){toast('Não coube no armazenamento do navegador. Apaga mídia antiga ou usa uma URL. Nada foi fingido: não salvou.');return false;}}
+function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function follows(){var f=loadJSON('virtus_follows_v1',{});return f&&typeof f==='object'?f:{};}
+function following(id){return follows()[id]||[];}
+function followers(id){var f=follows();return Object.keys(f).filter(function(k){return (f[k]||[]).indexOf(id)>-1;});}
+function isFollowing(id){return following(meId()).indexOf(id)>-1;}
+function productPosts(){var ps=loadJSON('virtus_products',[]);if(!Array.isArray(ps))return [];return ps.filter(function(p){return p&&p.image;}).map(function(p){return {id:'prod_'+p.id,authorId:p.ownerUserId||'virtus',media:p.image,mediaType:'image',caption:(p.name||'')+(p.price?' · '+Number(p.price).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''),createdAt:p.createdAt?new Date(p.createdAt).getTime():0,product:true,productUrl:p.url||''};});}
+function allPosts(){return data().posts.concat(productPosts()).sort(function(a,b){return b.createdAt-a.createdAt;});}
+function findItem(id){var d=data();return d.posts.concat(d.reels).concat(productPosts()).find(function(x){return x.id===id;})||null;}
+function likesOf(d,id){return d.likes[id]||[];}
+function timeAgo(ts){if(!ts)return '';var s=Math.max(1,Math.floor((Date.now()-ts)/1000));if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';return Math.floor(s/86400)+' d';}
+function mediaHtml(item,cls,auto){if(item.mediaType==='video')return '<video class="'+(cls||'')+'" src="'+esc(item.media)+'" '+(auto?'autoplay muted loop playsinline':'controls playsinline preload="metadata"')+'></video>';return '<img class="'+(cls||'')+'" src="'+esc(item.media)+'" alt="">';}
+function followBtn(id){if(id===meId())return '';var on=isFollowing(id);return '<button type="button" class="vsoc-follow'+(on?' on':'')+'" onclick="window.vsocToggleFollow(\''+esc(id)+'\')">'+(on?'Seguindo':'Seguir')+'</button>';}
+function postCard(item){var d=data(),p=profile(item.authorId)||{name:'Membro',userId:item.authorId};var liked=likesOf(d,item.id).indexOf(meId())>-1;var saved=(d.saves[meId()]||[]).indexOf(item.id)>-1;var comments=d.comments[item.id]||[];
+ return '<article class="vsoc-card"><div class="vsoc-posthead"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(item.authorId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button>'
+ +'<div><button type="button" class="vsoc-user" onclick="window.vsocPerfil(\''+esc(item.authorId)+'\')">'+esc(username(p))+seal(p)+'</button><div class="vsoc-sub">'+esc(roleInfo(p)[0])+(item.product?' · produto da loja':'')+' · '+timeAgo(item.createdAt)+'</div></div>'+followBtn(item.authorId)+'</div>'
+ +'<div style="position:relative" ondblclick="window.vsocLike(\''+esc(item.id)+'\',true,this)">'+mediaHtml(item,'vsoc-media')+'</div>'
+ +'<div class="vsoc-actions"><button type="button" class="vsoc-act'+(liked?' liked':'')+'" onclick="window.vsocLike(\''+esc(item.id)+'\')">'+(liked?'♥':'♡')+'</button>'
+ +'<button type="button" class="vsoc-act" onclick="window.vsocComentarios(\''+esc(item.id)+'\')">💬</button>'
+ +'<button type="button" class="vsoc-act" onclick="window.vsocShare(\''+esc(item.id)+'\')">➤</button>'
+ +'<button type="button" class="vsoc-act'+(saved?' saved':'')+'" style="margin-left:auto" onclick="window.vsocSave(\''+esc(item.id)+'\')">'+(saved?'🔖':'🏷')+'</button></div>'
+ +'<div class="vsoc-meta"><div class="vsoc-likes">'+likesOf(d,item.id).length+' curtida(s)</div>'
+ +(item.caption?'<div><strong>'+esc(username(p))+'</strong> '+esc(item.caption)+'</div>':'')
+ +(item.product&&item.productUrl?'<div><a href="'+esc(item.productUrl)+'" target="_blank" rel="noopener" style="color:#67ff86;font-weight:900">Ver produto na loja ↗</a></div>':'')
+ +'<button type="button" class="vsoc-comments-link" onclick="window.vsocComentarios(\''+esc(item.id)+'\')">'+(comments.length?'Ver '+comments.length+' comentário(s)':'Comentar')+'</button></div></article>';}
+function storiesRow(){var d=data(),seen=d.seenStories[meId()]||[];var byAuthor={};d.stories.forEach(function(s){(byAuthor[s.authorId]=byAuthor[s.authorId]||[]).push(s);});
+ var mine=byAuthor[meId()]||[];var html='<div class="vsoc-stories">';
+ html+='<button type="button" class="vsoc-story" onclick="'+(mine.length?'window.vsocVerStories(\''+esc(meId())+'\')':'window.vsocAbrirCriar(\'story\')')+'"><span class="vsoc-ring '+(mine.length?(mine.every(function(s){return seen.indexOf(s.id)>-1;})?'seen':''):'none')+'" style="display:block">'+(photo(me())?'<img src="'+esc(photo(me()))+'" alt="">':'<span class="vsoc-initial">'+esc(String(me().name||'V').charAt(0).toUpperCase())+'</span>')+'<span class="vsoc-plus">+</span></span>Seu story</button>';
+ Object.keys(byAuthor).filter(function(id){return id!==meId();}).forEach(function(id){var p=profile(id);if(!p)return;var allSeen=byAuthor[id].every(function(s){return seen.indexOf(s.id)>-1;});
+  html+='<button type="button" class="vsoc-story" onclick="window.vsocVerStories(\''+esc(id)+'\')">'+avatarHtml(p,allSeen?'seen':'')+esc(username(p))+'</button>';});
+ return html+'</div>';}
+function renderFeed(){var posts=allPosts();var html='<div class="vsoc-wrap">'+storiesRow();
+ if(!posts.length)html+='<div class="vsoc-empty"><div style="font-size:44px">✦</div><h3>O feed está começando</h3><p>Ainda não há posts dos membros neste navegador. Publica a primeira foto ou vídeo, cria um story ou lança um reel — sem conteúdo inventado, só o real.</p><button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar(\'post\')">+ Publicar primeiro post</button></div>';
+ else html+=posts.map(postCard).join('');
+ $('vsocMain').innerHTML=html+'</div>';}
+function renderExplore(){var q=exploreQ.toLowerCase();var members=profiles().filter(function(p){return !q||(p.name+' '+username(p)+' '+p.userId).toLowerCase().indexOf(q)>-1;});
+ var items=allPosts().concat(data().reels).filter(function(x){return !q||String(x.caption||'').toLowerCase().indexOf(q)>-1||username(profile(x.authorId)||{}).indexOf(q)>-1;}).sort(function(a,b){return b.createdAt-a.createdAt;});
+ var html='<div class="vsoc-wrap"><input class="vsoc-search" placeholder="Buscar membros, posts e reels…" value="'+esc(exploreQ)+'" oninput="window.vsocBuscar(this.value)">'
+ +'<h3 style="margin:4px 0 8px">Membros</h3>'+members.map(function(p){return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1;min-width:0"><button type="button" class="vsoc-user" onclick="window.vsocPerfil(\''+esc(p.userId)+'\')">'+esc(username(p))+seal(p)+'</button><div class="vsoc-sub">'+esc(p.name)+' · '+esc(roleInfo(p)[0])+'</div></div>'+followBtn(p.userId)+'</div>';}).join('')
+ +'<h3 style="margin:20px 0 10px">Descobrir</h3>';
+ if(!items.length)html+='<div class="vsoc-empty"><h3>Nada por aqui ainda</h3><p>Quando os membros publicarem posts e reels, eles aparecem nesta grade.</p></div>';
+ else html+='<div class="vsoc-grid">'+items.map(function(x){return '<button type="button" class="vsoc-tile" onclick="window.vsocAbrirItem(\''+esc(x.id)+'\')">'+mediaHtml(x)+(x.mediaType==='video'?'<i>▷</i>':'')+'</button>';}).join('')+'</div>';
+ $('vsocMain').innerHTML=html+'</div>';var inp=document.querySelector('.vsoc-search');if(inp&&exploreQ){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}
+function renderReels(){var d=data();var reels=d.reels.slice().sort(function(a,b){return b.createdAt-a.createdAt;});
+ if(!reels.length){$('vsocMain').innerHTML='<div class="vsoc-wrap">'+storiesRow()+'<div class="vsoc-empty"><div style="font-size:44px">▷</div><h3>Nenhum reel ainda</h3><p>Publica o primeiro reel do Virtus Social: vídeo vertical, legenda e comunidade.</p><button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar(\'reel\')">+ Publicar reel</button></div></div>';return;}
+ $('vsocMain').innerHTML='<div class="vsoc-reels" id="vsocReels">'+reels.map(function(r){var p=profile(r.authorId)||{name:'Membro'};var liked=likesOf(d,r.id).indexOf(meId())>-1;var saved=(d.saves[meId()]||[]).indexOf(r.id)>-1;
+  return '<section class="vsoc-reel" data-reel="'+esc(r.id)+'">'+mediaHtml(r,'',r.mediaType==='video')
+  +'<div class="vsoc-reel-info"><button type="button" class="vsoc-user" style="color:#fff" onclick="window.vsocPerfil(\''+esc(r.authorId)+'\')">@'+esc(username(p))+seal(p)+'</button>'
+  +(r.caption?'<div>'+esc(r.caption)+'</div>':'')+'<div style="margin-top:8px">'+followBtn(r.authorId)+'</div></div>'
+  +'<div class="vsoc-reel-side"><button type="button" onclick="window.vsocLike(\''+esc(r.id)+'\')" style="color:'+(liked?'#ff4d6d':'#fff')+'">'+(liked?'♥':'♡')+'</button><small>'+likesOf(d,r.id).length+'</small>'
+  +'<button type="button" onclick="window.vsocComentarios(\''+esc(r.id)+'\')">💬</button><small>'+(d.comments[r.id]||[]).length+'</small>'
+  +'<button type="button" onclick="window.vsocShare(\''+esc(r.id)+'\')">➤</button>'
+  +'<button type="button" onclick="window.vsocSave(\''+esc(r.id)+'\')" style="color:'+(saved?'#ffd166':'#fff')+'">🔖</button></div></section>';}).join('')+'</div>';
+ if(reelObserver)reelObserver.disconnect();
+ reelObserver=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(!v)return;if(en.isIntersecting&&en.intersectionRatio>0.6){v.muted=true;v.play().catch(function(){});}else v.pause();});},{root:$('vsocReels'),threshold:[0.6]});
+ document.querySelectorAll('.vsoc-reel').forEach(function(el){reelObserver.observe(el);});}
+function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profileId=meId();p=me();}
+ var d=data();var posts=allPosts().filter(function(x){return x.authorId===id;});var reels=d.reels.filter(function(x){return x.authorId===id;});
+ var savedIds=d.saves[meId()]||[];var saved=allPosts().concat(d.reels).filter(function(x){return savedIds.indexOf(x.id)>-1;});
+ var own=id===meId();var ri=roleInfo(p);
+ var html='<div class="vsoc-profile"><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><strong style="font-size:19px">'+esc(username(p))+'</strong>'+seal(p)+'<span class="vsoc-sub">ID '+esc(p.userId)+'</span></div>'
+ +'<div class="vsoc-profhead">'+avatarHtml(p,'vsoc-profava')
+ +'<div class="vsoc-stats"><button type="button"><strong>'+(posts.length+reels.length)+'</strong><span>posts</span></button>'
+ +'<button type="button" onclick="window.vsocListaPessoas(\''+esc(id)+'\',\'seguidores\')"><strong>'+followers(id).length+'</strong><span>seguidores</span></button>'
+ +'<button type="button" onclick="window.vsocListaPessoas(\''+esc(id)+'\',\'seguindo\')"><strong>'+following(id).length+'</strong><span>seguindo</span></button></div></div>'
+ +'<div style="margin-top:14px"><strong>'+esc(p.name)+'</strong> <span style="color:'+ri[1]+';font-weight:900;font-size:13px">'+esc(ri[0])+'</span>'+seal(p)
+ +(p.bio?'<div style="color:#d7ded9;margin-top:3px;line-height:1.45">'+esc(p.bio)+'</div>':'')+'</div>'
+ +'<div class="vsoc-profbtns">'
+ +(own?'<button type="button" class="primary" onclick="window.vsocEditarPerfil()">Editar perfil</button><button type="button" onclick="window.vsocShareProfile(\''+esc(id)+'\')">Compartilhar perfil</button>'
+      :'<button type="button" class="primary" onclick="window.vsocToggleFollow(\''+esc(id)+'\')">'+(isFollowing(id)?'Seguindo':'Seguir')+'</button><button type="button" onclick="window.vsocMensagem(\''+esc(id)+'\')">Mensagem</button><button type="button" onclick="window.vsocShareProfile(\''+esc(id)+'\')">Compartilhar</button>')
+ +'</div><h4 style="margin:6px 0 2px">Destaques</h4><div class="vsoc-highlights">';
+ if(own)html+='<button type="button" class="vsoc-highlight" onclick="window.vsocAbrirCriar(\'destaque\')"><span class="vsoc-ring none" style="display:flex;align-items:center;justify-content:center;font-size:28px;color:#67ff86">+</span>Novo</button>';
+ var hs=d.highlights.filter(function(h){return h.authorId===id;});
+ html+=hs.map(function(h){return '<button type="button" class="vsoc-highlight" onclick="window.vsocVerDestaque(\''+esc(h.id)+'\')"><span class="vsoc-ring" style="display:block">'+(h.cover?'<img src="'+esc(h.cover)+'" alt="">':'<span class="vsoc-initial">✦</span>')+'</span>'+esc(h.title)+'</button>';}).join('');
+ if(!hs.length&&!own)html+='<span class="vsoc-sub">Sem destaques ainda.</span>';
+ html+='</div><div class="vsoc-tabs">'
+ +'<button type="button" class="'+(profileTab==='posts'?'active':'')+'" onclick="window.vsocTab(\'posts\')">▦ Posts</button>'
+ +'<button type="button" class="'+(profileTab==='reels'?'active':'')+'" onclick="window.vsocTab(\'reels\')">▷ Reels</button>'
+ +(own?'<button type="button" class="'+(profileTab==='salvos'?'active':'')+'" onclick="window.vsocTab(\'salvos\')">🔖 Salvos</button>':'')
+ +'</div>';
+ var items=profileTab==='reels'?reels:(profileTab==='salvos'&&own?saved:posts);
+ if(!items.length)html+='<div class="vsoc-empty" style="margin-top:16px"><h3>'+(profileTab==='salvos'?'Nada salvo ainda':'Nada publicado ainda')+'</h3><p>'+(own?'Toca no + para publicar e preencher o teu perfil social.':'Quando publicar, aparece aqui.')+'</p>'+(own?'<button type="button" class="vsoc-cta" onclick="window.vsocAbrirCriar()">+ Criar</button>':'')+'</div>';
+ else html+='<div class="vsoc-grid">'+items.map(function(x){return '<button type="button" class="vsoc-tile" onclick="window.vsocAbrirItem(\''+esc(x.id)+'\')">'+mediaHtml(x)+(x.mediaType==='video'?'<i>▷</i>':'')+'</button>';}).join('')+'</div>';
+ $('vsocMain').innerHTML=html+'</div>';}
+function renderActivity(){var d=data(),my=meId();var rows=[];
+ d.activity.filter(function(a){return a.to===my&&a.from!==my;}).slice().reverse().forEach(function(a){var p=profile(a.from);if(!p)return;
+  var txt=a.type==='like'?'curtiu a tua publicação':a.type==='comment'?'comentou: “'+a.text+'”':a.type==='follow'?'começou a seguir-te':'interagiu contigo';
+  rows.push('<div class="vsoc-actrow"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+esc(a.from)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong> '+esc(txt)+'<div class="vsoc-sub">'+timeAgo(a.at)+'</div></div>'+followBtn(a.from)+'</div>');});
+ followers(my).forEach(function(id){if(!d.activity.some(function(a){return a.type==='follow'&&a.from===id&&a.to===my;})){var p=profile(id);if(p)rows.push('<div class="vsoc-actrow"><div style="flex:1"><strong>'+esc(username(p))+'</strong> segue-te</div>'+followBtn(id)+'</div>');}});
+ $('vsocMain').innerHTML='<div class="vsoc-wrap"><h3 style="margin:2px 0 10px">Atividade</h3>'+(rows.length?rows.join(''):'<div class="vsoc-empty"><div style="font-size:40px">♡</div><h3>Sem atividade ainda</h3><p>Curtidas, comentários e novos seguidores aparecem aqui.</p></div>')+'</div>';}
+function render(){document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-vsoc-nav')===view||(view==='perfil'&&b.getAttribute('data-vsoc-nav')==='perfil'));});
+ if(reelObserver&&view!=='reels'){reelObserver.disconnect();reelObserver=null;}
+ if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else renderFeed();}
+window.vsocGo=function(v){view=v;if(v==='perfil'){profileId=meId();profileTab='posts';}render();$('vsocMain').scrollTop=0;};
+window.vsocPerfil=function(id){profileId=id;profileTab='posts';view='perfil';render();$('vsocMain').scrollTop=0;};
+window.vsocTab=function(t){profileTab=t;renderProfile();};
+window.vsocBuscar=function(q){exploreQ=q;renderExplore();};
+window.abrirVirtusSocial=function(){var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ $('vsocMain').innerHTML='<div class="vsoc-wrap"><div class="vsoc-skel"></div><div class="vsoc-skel"></div></div>';
+ setTimeout(function(){view='inicio';render();},450);};
+window.fecharVirtusSocial=function(){var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ if(reelObserver){reelObserver.disconnect();reelObserver=null;}document.querySelectorAll('.vsoc-reel video').forEach(function(v){v.pause();});};
+function pushActivity(d,type,to,text){if(to===meId())return;d.activity.push({id:uid('act'),type:type,from:meId(),to:to,text:text||'',at:Date.now()});d.activity=d.activity.slice(-200);}
+window.vsocLike=function(id,force,el){var d=data(),item=findItem(id);var list=d.likes[id]||[];var has=list.indexOf(meId())>-1;
+ if(force&&has){/* duplo toque só curte */}
+ else if(has)list=list.filter(function(x){return x!==meId();});
+ else{list=list.concat(meId());if(item)pushActivity(d,'like',item.authorId);}
+ d.likes[id]=list;if(!save(d))return;
+ if(el){var pop=document.createElement('div');pop.className='vsoc-heartpop';pop.textContent='♥';el.appendChild(pop);setTimeout(render,650);}else render();};
+window.vsocSave=function(id){var d=data();var list=d.saves[meId()]||[];var has=list.indexOf(id)>-1;d.saves[meId()]=has?list.filter(function(x){return x!==id;}):list.concat(id);if(save(d)){toast(has?'Removido dos salvos.':'Salvo no teu perfil social.');render();}};
+window.vsocToggleFollow=function(id){if(id===meId())return;var f=follows();var list=f[meId()]||[];var has=list.indexOf(id)>-1;f[meId()]=has?list.filter(function(x){return x!==id;}):list.concat(id);
+ try{localStorage.setItem('virtus_follows_v1',JSON.stringify(f));}catch(e){toast('Não foi possível salvar.');return;}
+ if(!has){var d=data();pushActivity(d,'follow',id);save(d);}
+ toast(has?'Deixaste de seguir.':'Agora segues '+(profile(id)?username(profile(id)):'o membro')+'.');render();};
+function shareText(title,text,url){if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});return;}
+ if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){toast('Link copiado.');});else toast(url);}
+window.vsocShare=function(id){var item=findItem(id);shareText('Virtus Social',(item&&item.caption)||'Vê isto no Virtus Social',location.origin+location.pathname+'#social/'+id);};
+window.vsocShareProfile=function(id){var p=profile(id);shareText('Virtus Social','Perfil de @'+username(p)+' no Virtus Social',location.origin+location.pathname+'#social/perfil/'+id);};
+window.vsocEditarPerfil=function(){window.fecharVirtusSocial();var b=$('profileBubbleBtn');if(b)b.click();};
+function openSheet(html){$('vsocSheetContent').innerHTML=html;$('vsocSheetModal').classList.add('open');}
+window.vsocFecharSheet=function(){$('vsocSheetModal').classList.remove('open');};
+$('vsocSheetModal').addEventListener('click',function(e){if(e.target===this)window.vsocFecharSheet();});
+$('vsocCreateModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+window.vsocAbrirItem=function(id){var item=findItem(id);if(!item)return;var isReel=data().reels.some(function(r){return r.id===id;});
+ if(isReel){view='reels';render();setTimeout(function(){var el=document.querySelector('[data-reel="'+id+'"]');if(el)el.scrollIntoView();},60);return;}
+ openSheet(postCard(item)+'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
+window.vsocComentarios=function(id){var d=data();var comments=d.comments[id]||[];
+ openSheet('<h3>Comentários</h3>'+(comments.length?comments.map(function(c){var p=profile(c.user)||{name:'Membro'};return '<div class="vsoc-comment"><button type="button" class="vsoc-ava" onclick="window.vsocFecharSheet();window.vsocPerfil(\''+esc(c.user)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div><strong>'+esc(username(p))+'</strong> '+esc(c.text)+'<div class="vsoc-sub">'+timeAgo(c.at)+'</div></div></div>';}).join(''):'<p class="vsoc-sub">Ainda sem comentários. Sê o primeiro.</p>')
+ +'<div class="vsoc-commentform"><input class="vsoc-field" id="vsocCommentInput" placeholder="Comentar como @'+esc(username(me()))+'…" style="margin:0" onkeydown="if(event.key===\'Enter\')window.vsocComentar(\''+esc(id)+'\')"><button type="button" class="vsoc-send" onclick="window.vsocComentar(\''+esc(id)+'\')">Enviar</button></div>'
+ +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
+window.vsocComentar=function(id){var inp=$('vsocCommentInput');var text=(inp.value||'').trim();if(!text)return;var d=data(),item=findItem(id);
+ (d.comments[id]=d.comments[id]||[]).push({user:meId(),text:text.slice(0,300),at:Date.now()});
+ if(item)pushActivity(d,'comment',item.authorId,text.slice(0,80));
+ if(save(d)){window.vsocComentarios(id);}};
+window.vsocListaPessoas=function(id,tipo){var ids=tipo==='seguidores'?followers(id):following(id);
+ openSheet('<h3>'+(tipo==='seguidores'?'Seguidores':'Seguindo')+'</h3>'+(ids.length?ids.map(function(x){var p=profile(x);if(!p)return '';return '<div class="vsoc-member"><button type="button" class="vsoc-ava" onclick="window.vsocFecharSheet();window.vsocPerfil(\''+esc(x)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button><div style="flex:1"><strong>'+esc(username(p))+'</strong>'+seal(p)+'<div class="vsoc-sub">'+esc(p.name)+'</div></div>'+followBtn(x)+'</div>';}).join(''):'<p class="vsoc-sub">Ninguém aqui ainda.</p>')
+ +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
+window.vsocMensagem=function(id){var d=data();var key=[meId(),id].sort().join('|');var msgs=d.messages[key]||[];var p=profile(id);
+ openSheet('<h3>Mensagem · @'+esc(username(p))+'</h3><p class="vsoc-sub">Conversa guardada neste navegador.</p>'
+ +'<div style="display:flex;flex-direction:column;gap:7px;margin:12px 0">'+msgs.map(function(m){var own=m.from===meId();return '<div style="align-self:'+(own?'flex-end':'flex-start')+';background:'+(own?'#14532d':'#17211a')+';border-radius:15px;padding:9px 13px;max-width:82%">'+esc(m.text)+'</div>';}).join('')+'</div>'
+ +'<div class="vsoc-commentform"><input class="vsoc-field" id="vsocMsgInput" placeholder="Escreve uma mensagem…" style="margin:0" onkeydown="if(event.key===\'Enter\')window.vsocEnviarMsg(\''+esc(id)+'\')"><button type="button" class="vsoc-send" onclick="window.vsocEnviarMsg(\''+esc(id)+'\')">Enviar</button></div>'
+ +'<button type="button" class="vsoc-ghost" onclick="window.vsocFecharSheet()">Fechar</button>');};
+window.vsocEnviarMsg=function(id){var inp=$('vsocMsgInput');var text=(inp.value||'').trim();if(!text)return;var d=data();var key=[meId(),id].sort().join('|');
+ (d.messages[key]=d.messages[key]||[]).push({from:meId(),text:text.slice(0,500),at:Date.now()});if(save(d))window.vsocMensagem(id);};
+/* ===== Stories / Destaques viewer ===== */
+function showStory(){var v=$('vsocStoryViewer');if(!storyCtx){v.classList.remove('open');v.innerHTML='';return;}
+ var items=storyCtx.items,i=storyCtx.index;if(i<0)i=0;if(i>=items.length){storyCtx=null;clearTimeout(storyTimer);v.classList.remove('open');v.innerHTML='';render();return;}
+ storyCtx.index=i;var s=items[i];var p=profile(s.authorId)||{name:'Membro'};
+ if(!storyCtx.highlight){var d=data();var seen=d.seenStories[meId()]||[];if(seen.indexOf(s.id)<0){seen.push(s.id);d.seenStories[meId()]=seen;save(d);}}
+ v.innerHTML='<div class="vsoc-storybars">'+items.map(function(_,j){return '<i class="'+(j<i?'done':'')+'"><b '+(j===i?'id="vsocStoryBar"':'')+'></b></i>';}).join('')+'</div>'
+ +'<div style="display:flex;align-items:center;gap:10px;padding:2px 14px 8px;color:#fff"><strong>@'+esc(username(p))+'</strong>'+seal(p)+'<span class="vsoc-sub">'+(storyCtx.highlight?esc(storyCtx.title||'Destaque'):timeAgo(s.createdAt))+'</span>'
+ +'<button type="button" onclick="window.vsocFecharStory()" style="margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer">✕</button></div>'
+ +'<div class="vsoc-storymedia">'+mediaHtml(s,'',s.mediaType==='video')
+ +(s.text?'<div class="vsoc-storytext">'+esc(s.text)+'</div>':'')
+ +'<button type="button" class="vsoc-tap" style="left:0" onclick="window.vsocStoryNav(-1)"></button>'
+ +'<button type="button" class="vsoc-tap" style="right:0" onclick="window.vsocStoryNav(1)"></button></div>';
+ v.classList.add('open');
+ clearTimeout(storyTimer);var bar=$('vsocStoryBar');var dur=s.mediaType==='video'?12000:5000;
+ if(bar){bar.style.transition='transform '+dur+'ms linear';requestAnimationFrame(function(){bar.style.transform='scaleX(1)';});}
+ storyTimer=setTimeout(function(){window.vsocStoryNav(1);},dur);}
+window.vsocVerStories=function(authorId){var items=data().stories.filter(function(s){return s.authorId===authorId;}).sort(function(a,b){return a.createdAt-b.createdAt;});
+ if(!items.length){toast('Sem stories ativos (expiram em 24h).');return;}storyCtx={items:items,index:0};showStory();};
+window.vsocVerDestaque=function(id){var h=data().highlights.find(function(x){return x.id===id;});if(!h||!h.items.length)return;
+ storyCtx={items:h.items,index:0,highlight:true,title:h.title};showStory();};
+window.vsocStoryNav=function(dir){if(!storyCtx)return;storyCtx.index+=dir;showStory();};
+window.vsocFecharStory=function(){storyCtx=null;clearTimeout(storyTimer);var v=$('vsocStoryViewer');v.classList.remove('open');v.innerHTML='';render();};
+/* ===== Criar ===== */
+function canReel(){var pl=planOf(me());return pl==='reels'||pl==='pro';}
+window.vsocAbrirCriar=function(type){createType=type||'post';pendingMedia=null;renderCreate();$('vsocCreateModal').classList.add('open');};
+function renderCreate(){var types=[['post','▦ Post'],['reel','▷ Reel'],['story','◉ Story'],['destaque','✦ Destaque']];
+ var html='<h3>Criar no Virtus Social</h3><div class="vsoc-typetabs">'+types.map(function(t){return '<button type="button" class="'+(createType===t[0]?'active':'')+'" onclick="window.vsocCreateType(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
+ if(createType==='reel'&&!canReel())html+='<div class="vsoc-empty" style="padding:24px"><h3>Reels são do plano Comunidade Reels</h3><p>Publicar reels faz parte do Nível 2 (R$ 1,99/mês) ou do PRO. Posts e stories continuam livres.</p><button type="button" class="vsoc-cta" onclick="window.vsocIrPlanos()">Ver Planos &amp; Selos</button></div>';
+ else if(createType==='destaque'){var d=data();var mine=d.stories.filter(function(s){return s.authorId===meId();});
+  html+='<input class="vsoc-field" id="vsocHlTitle" placeholder="Título do destaque (ex.: Ofertas)" maxlength="24">'
+  +(mine.length?'<p class="vsoc-sub">Escolhe os teus stories ativos que entram no destaque:</p>'+mine.map(function(s){return '<label class="vsoc-member" style="cursor:pointer"><input type="checkbox" class="vsoc-hl-check" value="'+esc(s.id)+'" checked><img src="'+esc(s.mediaType==='image'?s.media:'')+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px;background:#000" alt=""><span>'+esc(s.text||'Story')+' · '+timeAgo(s.createdAt)+'</span></label>';}).join('')
+   :'<p class="vsoc-sub">Ainda não tens stories ativos. Cria um story primeiro — o destaque guarda-o para sempre no perfil.</p><button type="button" class="vsoc-cta" onclick="window.vsocCreateType(\'story\')">+ Criar story</button>')
+  +'<button type="button" class="vsoc-publish" style="margin-top:12px" onclick="window.vsocPublicar()">Criar destaque</button>';}
+ else{html+='<img class="vsoc-preview" id="vsocPreviewImg" alt=""><video class="vsoc-preview" id="vsocPreviewVid" controls playsinline></video>'
+  +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#67ff86">📁 Enviar foto ou vídeo<input type="file" id="vsocFile" accept="image/*,video/*" style="display:none" onchange="window.vsocFile(this)"></label>'
+  +'<input class="vsoc-field" id="vsocUrl" placeholder="…ou cola a URL da foto/vídeo" oninput="window.vsocUrl(this.value)">'
+  +'<textarea class="vsoc-field" id="vsocCaption" rows="3" maxlength="500" placeholder="'+(createType==='story'?'Texto do story (opcional)':'Legenda…')+'"></textarea>'
+  +'<p class="vsoc-sub">Fotos grandes são comprimidas para caber no navegador. Vídeos muito grandes podem não caber — nesse caso usa uma URL.</p>'
+  +'<button type="button" class="vsoc-publish" onclick="window.vsocPublicar()">Publicar '+(createType==='post'?'post':createType)+'</button>';}
+ html+='<button type="button" class="vsoc-ghost" onclick="document.getElementById(\'vsocCreateModal\').classList.remove(\'open\')">Cancelar</button>';
+ $('vsocCreateSheet').innerHTML=html;}
+window.vsocCreateType=function(t){createType=t;pendingMedia=null;renderCreate();};
+window.vsocIrPlanos=function(){$('vsocCreateModal').classList.remove('open');window.fecharVirtusSocial();if(window.abrirPlanosVirtus)window.abrirPlanosVirtus();};
+function showPreview(){var img=$('vsocPreviewImg'),vid=$('vsocPreviewVid');if(!pendingMedia){img.style.display='none';vid.style.display='none';return;}
+ if(pendingMedia.type==='video'){vid.src=pendingMedia.src;vid.style.display='block';img.style.display='none';}
+ else{img.src=pendingMedia.src;img.style.display='block';vid.style.display='none';}}
+window.vsocUrl=function(url){url=(url||'').trim();if(!url){pendingMedia=null;showPreview();return;}
+ var isVideo=/\.(mp4|webm|mov)(\?|#|$)/i.test(url);pendingMedia={src:url,type:isVideo?'video':'image'};showPreview();};
+window.vsocFile=function(input){var file=input.files&&input.files[0];if(!file)return;
+ if(file.type.indexOf('video/')===0){if(file.size>3*1024*1024){toast('Vídeo grande demais para guardar no navegador ('+Math.round(file.size/1048576)+' MB). Usa um vídeo curto ou cola uma URL.');input.value='';return;}
+  var r=new FileReader();r.onload=function(){pendingMedia={src:r.result,type:'video'};showPreview();};r.readAsDataURL(file);return;}
+ var img=new Image();var url=URL.createObjectURL(file);
+ img.onload=function(){var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  pendingMedia={src:c.toDataURL('image/jpeg',0.82),type:'image'};showPreview();};
+ img.onerror=function(){toast('Não consegui ler essa imagem.');};img.src=url;};
+window.vsocPublicar=function(){var d=data();
+ if(createType==='destaque'){var title=(($('vsocHlTitle')||{}).value||'').trim()||'Destaque';
+  var ids=Array.prototype.map.call(document.querySelectorAll('.vsoc-hl-check:checked'),function(c){return c.value;});
+  var items=d.stories.filter(function(s){return ids.indexOf(s.id)>-1;});
+  if(!items.length){toast('Escolhe pelo menos um story.');return;}
+  var coverItem=items.find(function(s){return s.mediaType==='image';})||items[0];
+  d.highlights.unshift({id:uid('hl'),authorId:meId(),title:title.slice(0,24),cover:coverItem.mediaType==='image'?coverItem.media:'',items:items.map(function(s){return {id:s.id,authorId:s.authorId,media:s.media,mediaType:s.mediaType,text:s.text||'',createdAt:s.createdAt};}),createdAt:Date.now()});
+  if(!save(d))return;$('vsocCreateModal').classList.remove('open');toast('Destaque «'+title+'» criado no teu perfil.');profileId=meId();view='perfil';render();return;}
+ if(createType==='reel'&&!canReel()){toast('Reels fazem parte do plano Comunidade Reels ou PRO.');return;}
+ if(!pendingMedia){toast('Escolhe uma foto/vídeo ou cola uma URL primeiro.');return;}
+ var caption=(($('vsocCaption')||{}).value||'').trim();
+ var item={id:uid(createType),authorId:meId(),media:pendingMedia.src,mediaType:pendingMedia.type,caption:caption,text:caption,createdAt:Date.now()};
+ if(createType==='post')d.posts.unshift(item);else if(createType==='reel')d.reels.unshift(item);else d.stories.push(item);
+ if(!save(d))return;
+ $('vsocCreateModal').classList.remove('open');pendingMedia=null;
+ toast(createType==='story'?'Story publicado por 24h.':createType==='reel'?'Reel publicado.':'Post publicado.');
+ view=createType==='reel'?'reels':'inicio';render();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(storyCtx)window.vsocFecharStory();else if($('virtusSocialApp').classList.contains('open'))window.fecharVirtusSocial();}});
+if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtusSocial();
+ var parts=location.hash.split('/');setTimeout(function(){if(parts[1]==='perfil'&&parts[2])window.vsocPerfil(parts[2]);else if(parts[1])window.vsocAbrirItem(parts[1]);},700);},400);}
+})();
 </script>
 </body>
 </html>
