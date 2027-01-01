@@ -20,7 +20,8 @@ window.virtusFotoPadrao=function(){return (window.__VIRTUS_ASSETS&&window.__VIRT
 window.virtusRankSocialPerfil=function(p){if(!p)return 1;if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 4;return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[p.socialPlan]||1;};
 window.virtusResolveAsset=function(u){u=String(u||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)return window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;};
 window.virtusFotoPerfil=function(p){if(!p)return window.virtusFotoPadrao();var u=(window.virtusRankSocialPerfil(p)>=3&&p.socialAvatarGif)?p.socialAvatarGif:(p.photoUrl||'');if(!u||u==='#asset-logo')return window.virtusFotoPadrao();u=window.virtusResolveAsset(window.virtusSafeMedia(u));return u||window.virtusFotoPadrao();};
-window.virtusBannerPerfil=function(p){if(!p||window.virtusRankSocialPerfil(p)<2)return '';var u=p.socialBanner||'';if(window.virtusRankSocialPerfil(p)<3&&(/^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u)))return '';return window.virtusResolveAsset(window.virtusSafeMedia(u));};
+window.virtusBannerTech=function(u){u=String(u||'').trim();return u==='#asset-banner-fundo'||u==='assets/banner-fundo.jpg'||u==='/assets/banner-fundo.jpg'||Boolean(window.__VIRTUS_ASSETS&&u&&u===window.__VIRTUS_ASSETS['banner-fundo']);};
+window.virtusBannerPerfil=function(p){if(!p)return '';var u=String(p.socialBanner||'').trim();var tech=window.virtusBannerTech(u);if(p.userId==='virtus'&&(!u||tech))return window.virtusResolveAsset('#asset-banner-fundo');if(tech||window.virtusRankSocialPerfil(p)<2)return '';if(window.virtusRankSocialPerfil(p)<3&&(/^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u)))return '';return window.virtusResolveAsset(window.virtusSafeMedia(u));};
 window.virtusStoryEstado=function(userId){try{var d=JSON.parse(localStorage.getItem('virtus_social_v1')||'{}')||{};var cutoff=Date.now()-24*3600*1000;var list=(Array.isArray(d.stories)?d.stories:[]).filter(function(x){return x&&x.authorId===userId&&x.createdAt>cutoff;});if(!list.length)return 'none';var cur='';try{cur=localStorage.getItem('virtus_current_profile')||'';}catch(e){}var seen=(d.seenStories&&Array.isArray(d.seenStories[cur]))?d.seenStories[cur]:[];return list.every(function(x){return seen.indexOf(x.id)>-1;})?'seen':'story-unseen';}catch(e){return 'none';}};
 window.virtusSyncPerfilGlobal=function(){try{if(window.__virtusSyncPerfilUI)window.__virtusSyncPerfilUI();}catch(e){}try{if(window.syncMenuVirtus)window.syncMenuVirtus();}catch(e){}try{if(window.__virtusSyncSocialUI)window.__virtusSyncSocialUI();}catch(e){}};
 
@@ -2565,8 +2566,7 @@ window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())retur
 .pay-jcb i:nth-child(1){background:#0b4ea2}.pay-jcb i:nth-child(2){background:#d22630}.pay-jcb i:nth-child(3){background:#009a44}
 .pay-mp{background:#00b1ea;color:#fff;text-transform:lowercase}
 .pay-picpay{background:#11c76f;color:#fff}
-.ps-cover,.ps-previewCover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
-.profile-cover{background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),var(--asset-banner-fundo)!important;background-size:cover!important;background-position:center!important}
+.ps-cover,.ps-previewCover,.profile-cover{background-image:linear-gradient(120deg,#04140a,#0a2e18,#1d7a3a,#67ff86,#0a2e18)!important;background-size:280% 280%!important;background-position:center!important}
 .ps-avatar{border-color:rgba(103,255,134,.55)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
 .ps-badge{box-shadow:none!important}
 .ps-roleChip{box-shadow:none!important}
@@ -6839,6 +6839,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
             let profiles = [];
             let currentProfileId = '';
+            let profileSystemView = '';
+            let profileSystemUserId = '';
             let psToastTimer = null;
 
             function seedProfiles() {
@@ -6861,6 +6863,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 profiles.forEach(p => {
                     if (p.userId === 'virtus') { p.role = 'owner'; p.plan = 'revendedor-pro'; p.socialPlan = 'verificado'; }
                     else {
+                        if (window.virtusBannerTech(p.socialBanner)) p.socialBanner = '';
                         p.plan = planMeta(p.plan) ? normalizePlanId(p.plan) : 'cliente';
                         p.socialPlan = socialPlanMeta(p.socialPlan) ? p.socialPlan : 'gratuito';
                     }
@@ -7050,7 +7053,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<button type="button" class="ps-ghostBtn ps-logoutBtn" onclick="window.sairContaPerfil()">' + psIcon('logout', 16) + '<span>Sair</span></button>'
                     + '</div></header>';
             }
-            window.fecharSistemaPerfil = function () { $('profileModal')?.classList.add('hidden'); if (window.resetBottomNavInicio) window.resetBottomNavInicio(); };
+            window.fecharSistemaPerfil = function () { profileSystemView = ''; profileSystemUserId = ''; $('profileModal')?.classList.add('hidden'); if (window.resetBottomNavInicio) window.resetBottomNavInicio(); };
             window.abrirAdminDoPerfil = function () {
                 window.fecharSistemaPerfil();
                 window.abrirPainelAdmin();
@@ -7072,10 +7075,21 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (profile) updateProfileBubble(profile);
             }
             window.__virtusSyncPerfilUI = function () {
+                try {
+                    const savedProfiles = safeGetJSON(PROFILES_KEY, null);
+                    if (Array.isArray(savedProfiles) && JSON.stringify(savedProfiles) !== JSON.stringify(profiles)) {
+                        const keepCurrentId = currentProfileId;
+                        loadProfiles();
+                        if (profileById(keepCurrentId)) currentProfileId = keepCurrentId;
+                    }
+                } catch (e) {}
                 syncProfileBubble();
                 if (typeof renderProducts === 'function') renderProducts();
                 if (typeof renderAdminMembers === 'function') renderAdminMembers();
-                if (document.querySelector('.plans-current') && typeof renderPlansVirtus === 'function') renderPlansVirtus();
+                const modalAberto = $('profileModal') && !$('profileModal').classList.contains('hidden');
+                if (modalAberto && profileSystemView === 'central') renderMyProfile();
+                else if (modalAberto && profileSystemView === 'planos') renderPlansVirtus();
+                else if (modalAberto && profileSystemView === 'publico' && profileSystemUserId && typeof window.abrirPerfilPublico === 'function') window.abrirPerfilPublico(profileSystemUserId);
             };
             function showProfileSystem(html) {
                 const body = $('profileSystemBody');
@@ -7084,6 +7098,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (modal) { modal.classList.remove('hidden'); modal.scrollTop = 0; }
             }
             function renderProfileWithSkeleton(renderFn) {
+                profileSystemView = 'carregando';
                 showProfileSystem(profileSkeletonHtml());
                 window.setTimeout(renderFn, 380);
             }
@@ -7091,7 +7106,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const meta = roleMeta(preview.role);
                 return '<aside class="ps-previewCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '" aria-label="Prévia pública do perfil">'
                     + '<div class="ps-previewHeader"><span>PRÉVIA PÚBLICA</span></div>'
-                    + '<div class="ps-previewCover"' + (window.virtusBannerPerfil(preview) ? ' style="background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url(&quot;' + esc(window.virtusBannerPerfil(preview)) + '&quot;)!important"' : '') + '><span class="ps-previewCoverGrid"></span></div>'
+                    + '<div class="ps-previewCover"' + (window.virtusBannerPerfil(preview) ? ' style="background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url(&quot;' + esc(window.virtusBannerPerfil(preview)) + '&quot;)!important;background-size:cover!important;background-position:center!important"' : '') + '><span class="ps-previewCoverGrid"></span></div>'
                     + '<div class="ps-previewBody">'
                     + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar', preview.userId)
                     + '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span></div>'
@@ -7138,6 +7153,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
 
             function renderMyProfile() {
+                profileSystemView = 'central'; profileSystemUserId = currentProfileId;
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
                 const meta = roleMeta(profile.role);
@@ -7182,12 +7198,18 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
 
             window.editarMeuPerfil = function () {
+                profileSystemView = 'editar'; profileSystemUserId = currentProfileId;
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
                 const form = { name: profile.name || '', bio: profile.bio || '', photoUrl: profile.photoUrl || '', role: profile.role || 'user' };
                 const meta = roleMeta(form.role);
                 let pendingPhoto = form.photoUrl;
                 let selectedFileName = '';
+                const bannerRank = window.virtusRankSocialPerfil(profile);
+                let pendingBanner = profile.userId !== 'virtus' && window.virtusBannerTech(profile.socialBanner) ? '' : (profile.socialBanner || '');
+                const initialBanner = pendingBanner;
+                const initialStoreName = profile.storeName || '';
+                let selectedBannerFileName = '';
                 const preview = {
                     userId: profile.userId,
                     numericId: displayId(profile),
@@ -7236,6 +7258,15 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<input class="ps-input" id="profilePhotoUrl" value="' + esc(form.photoUrl.indexOf('data:') === 0 ? '' : form.photoUrl) + '" placeholder="Ou cole uma URL: https://..." aria-label="URL da foto de perfil">'
                     + '<span class="ps-fieldError" id="profilePhotoError" style="display:none"></span>'
                     + '</div></div>'
+                    + (bannerRank >= 2
+                        ? '<div class="ps-field"><span class="ps-fieldLabel">Banner do perfil</span>'
+                        + '<img id="profileBannerPreview" src="' + esc(window.virtusBannerPerfil(Object.assign({}, profile, { socialBanner: pendingBanner }))) + '" alt="" style="width:100%;height:96px;object-fit:cover;border-radius:16px;border:1px solid rgba(103,255,134,.28);display:' + (window.virtusBannerPerfil(Object.assign({}, profile, { socialBanner: pendingBanner })) ? 'block' : 'none') + '">'
+                        + '<div class="ps-photoActions"><label class="ps-smallBtn">' + psIcon('upload', 14) + 'Escolher banner<input type="file" id="profileBannerFile" accept="image/*"></label>'
+                        + '<button type="button" class="ps-smallBtn ps-dangerBtn" id="profileRemoveBanner"' + (pendingBanner ? '' : ' style="display:none"') + '>' + psIcon('trash', 14) + 'Remover</button></div>'
+                        + '<input class="ps-input" id="profileBannerUrl" value="' + esc(/^https?:/.test(pendingBanner) ? pendingBanner : '') + '" placeholder="Ou cole uma URL: https://..." aria-label="URL do banner do perfil">'
+                        + '<span class="ps-fieldError" id="profileBannerError" style="display:none"></span>'
+                        + '<p class="ps-photoHint">Atualiza na hora o menu lateral, Social, Planos e perfil público.' + (bannerRank >= 3 ? ' Imagem ou GIF.' : ' Apenas imagem; GIF é do Criador Pro.') + '</p></div>'
+                        : '<div class="ps-field"><span class="ps-fieldLabel">Banner do perfil</span><p class="ps-photoHint">Por enquanto fica o gradiente verde do menu. Banner personalizado é liberado no Plano Criador do Social.</p></div>')
                     + '<div class="ps-formActions">'
                     + '<button type="button" class="ps-secondaryBtn" id="profileCancelEdit">' + psIcon('close', 16) + 'Cancelar</button>'
                     + '<button type="submit" class="ps-primaryBtn" id="profileSaveBtn">' + psIcon('save', 16) + 'Salvar alterações</button>'
@@ -7247,6 +7278,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const nameEl = $('profile-name');
                 const bioEl = $('profile-bio');
                 const urlEl = $('profilePhotoUrl');
+                const bannerUrlEl = $('profileBannerUrl');
                 function setError(id, message) {
                     const el = $(id);
                     if (!el) return;
@@ -7265,6 +7297,22 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     });
                     const removeBtn = $('profileRemovePhoto');
                     if (removeBtn) removeBtn.style.display = photo ? '' : 'none';
+                    const bannerAtual = window.virtusBannerPerfil(Object.assign({}, profile, { socialBanner: pendingBanner }));
+                    document.querySelectorAll('.ps-cover,.ps-previewCover').forEach(el => {
+                        if (bannerAtual) {
+                            el.style.setProperty('background-image', 'linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url("' + bannerAtual.replace(/["\\]/g, '') + '")', 'important');
+                            el.style.setProperty('background-size', 'cover', 'important');
+                            el.style.setProperty('background-position', 'center', 'important');
+                        } else {
+                            el.style.removeProperty('background-image');
+                            el.style.removeProperty('background-size');
+                            el.style.removeProperty('background-position');
+                        }
+                    });
+                    const bannerPrev = $('profileBannerPreview');
+                    if (bannerPrev) { bannerPrev.src = bannerAtual; bannerPrev.style.display = bannerAtual ? 'block' : 'none'; }
+                    const removeBannerBtn = $('profileRemoveBanner');
+                    if (removeBannerBtn) removeBannerBtn.style.display = pendingBanner ? '' : 'none';
                 }
                 nameEl.addEventListener('input', () => { setError('profileNameError', ''); nameEl.classList.remove('ps-inputError'); refreshPreview(); });
                 bioEl.addEventListener('input', () => {
@@ -7320,6 +7368,38 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     urlEl.disabled = false;
                     refreshPreview();
                 });
+                if (bannerUrlEl) bannerUrlEl.addEventListener('input', () => {
+                    if (selectedBannerFileName) return;
+                    pendingBanner = bannerUrlEl.value.trim();
+                    setError('profileBannerError', '');
+                    refreshPreview();
+                });
+                const bannerFileEl = $('profileBannerFile');
+                if (bannerFileEl) bannerFileEl.addEventListener('change', event => {
+                    const file = event.target.files && event.target.files[0];
+                    event.target.value = '';
+                    if (!file) return;
+                    if (!/^image\//.test(file.type || '')) { setError('profileBannerError', 'Use uma imagem para o banner.'); return; }
+                    if (bannerRank < 3 && (file.type === 'image/gif' || /\.gif$/i.test(file.name || ''))) { setError('profileBannerError', 'Banner em GIF é do Criador Pro.'); return; }
+                    if (file.size > 2 * 1024 * 1024) { setError('profileBannerError', 'O banner deve ter no máximo 2 MB.'); return; }
+                    setError('profileBannerError', '');
+                    selectedBannerFileName = file.name;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        pendingBanner = reader.result;
+                        if (bannerUrlEl) { bannerUrlEl.value = 'Arquivo selecionado: ' + selectedBannerFileName; bannerUrlEl.disabled = true; }
+                        refreshPreview();
+                    };
+                    reader.readAsDataURL(file);
+                });
+                const removeBannerEl = $('profileRemoveBanner');
+                if (removeBannerEl) removeBannerEl.addEventListener('click', () => {
+                    pendingBanner = '';
+                    selectedBannerFileName = '';
+                    if (bannerUrlEl) { bannerUrlEl.value = ''; bannerUrlEl.disabled = false; }
+                    setError('profileBannerError', '');
+                    refreshPreview();
+                });
                 $('profileCancelEdit').addEventListener('click', () => renderProfileWithSkeleton(renderMyProfile));
                 $('profileEditForm').addEventListener('submit', e => {
                     e.preventDefault();
@@ -7332,21 +7412,33 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         setError('profilePhotoError', 'Use uma URL http(s) ou uma imagem enviada.');
                         valid = false;
                     }
+                    if (bannerRank >= 2 && pendingBanner && pendingBanner.indexOf('data:image/') !== 0 && !/^https?:\/\//i.test(pendingBanner)) {
+                        setError('profileBannerError', 'Use uma URL http(s) ou uma imagem enviada.');
+                        valid = false;
+                    }
+                    if (bannerRank >= 2 && bannerRank < 3 && (/^data:image\/gif/i.test(pendingBanner) || /\.gif(\?|#|$)/i.test(pendingBanner))) {
+                        setError('profileBannerError', 'Banner em GIF é do Criador Pro.');
+                        valid = false;
+                    }
                     if (!valid) return;
                     const saveBtn = $('profileSaveBtn');
                     saveBtn.disabled = true;
                     saveBtn.innerHTML = '<span class="ps-buttonSpinner"></span>Salvando...';
                     window.setTimeout(() => {
-                        profile.name = name;
-                        profile.bio = bio;
+                        const atual = profileById(profile.userId) || profile;
+                        atual.name = name === form.name ? (atual.name || name) : name;
+                        atual.bio = bio === form.bio ? (atual.bio || bio) : bio;
                         const storeEl = $('profile-store');
                         if (storeEl) {
-                            profile.storeName = storeEl.value.replace(/\s+/g, ' ').trim().slice(0, 60);
-                            state.products.forEach(x => { if ((x.ownerUserId || 'virtus') === profile.userId) x.storeName = profile.storeName; });
+                            const storeName = storeEl.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+                            atual.storeName = storeName === initialStoreName ? (atual.storeName || storeName) : storeName;
+                            state.products.forEach(x => { if ((x.ownerUserId || 'virtus') === atual.userId) x.storeName = atual.storeName; });
                             saveState();
                         }
-                        profile.photoUrl = pendingPhoto;
-                        profile.updatedAt = new Date().toISOString();
+                        atual.photoUrl = pendingPhoto === form.photoUrl ? (atual.photoUrl || pendingPhoto) : pendingPhoto;
+                        if (bannerRank >= 2) atual.socialBanner = pendingBanner === initialBanner ? (atual.socialBanner || '') : pendingBanner;
+                        if (atual.userId !== 'virtus' && window.virtusBannerTech(atual.socialBanner)) atual.socialBanner = '';
+                        atual.updatedAt = new Date().toISOString();
                         saveProfiles();
                         syncProfileBubble();
                         renderAdminMembers();
@@ -7359,6 +7451,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.voltarMeuPerfil = function () { renderProfileWithSkeleton(renderMyProfile); };
 
             function renderCreateProfile() {
+                profileSystemView = 'criar'; profileSystemUserId = '';
                 const preview = { userId: '••••••••', numericId: '••••••••', name: 'Seu nome', bio: 'Sua bio aparece aqui para todos que visitarem seu perfil.', photoUrl: '', role: 'user', plan: 'cliente' };
                 const meta = roleMeta('user');
                 showProfileSystem(
@@ -7465,7 +7558,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     p = { userId: TESTE_CLIENTE_ID, numericId: window.virtusNewNumericId(profiles), name: 'Cliente Virtus', email: '', bio: 'Cliente da Virtus Shop.', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', testClient: true, createdAt: new Date().toISOString() };
                     profiles.push(p);
                 }
-                p.name = 'Cliente Virtus'; if (!p.bio || /teste/i.test(p.bio)) p.bio = 'Cliente da Virtus Shop.'; p.testClient = true;
+                p.name = 'Cliente Virtus'; if (!p.bio || /teste/i.test(p.bio)) p.bio = 'Cliente da Virtus Shop.'; if (window.virtusBannerTech(p.socialBanner)) p.socialBanner = ''; p.testClient = true;
                 return p;
             }
             function syncBannerTeste() {
@@ -7667,9 +7760,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
             
             window.abrirPerfilPublico = function (userId) {
-                const profile = profileById(userId);
+                profileSystemView = 'publico'; profileSystemUserId = userId;
+                let profile = profileById(userId);
                 if (profile && userId === currentProfileId) window.setTimeout(() => verificarSeloConquista(profileById(userId), true), 540);
                 renderProfileWithSkeleton(() => {
+                    profileSystemView = 'publico'; profileSystemUserId = userId;
+                    profile = profileById(userId) || profile;
                     if (!profile) {
                         showProfileSystem('<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
                             + '<div style="max-width:780px;margin:0 auto">'
@@ -7778,6 +7874,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + button + '</article>';
             }
             function renderPlansVirtus() {
+                profileSystemView = 'planos'; profileSystemUserId = currentProfileId;
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
                 const current = profilePlan(profile);
@@ -8948,7 +9045,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
  var savedIds=d.saves[meId()]||[];var saved=allPosts().concat(d.reels).filter(function(x){return savedIds.indexOf(x.id)>-1;});
  var own=id===meId();var ri=roleInfo(p);
  var accent=(socialRank(p)>=3&&/^#[0-9a-fA-F]{6}$/.test(p.socialColor||''))?p.socialColor:'#67ff86';
- var banner=(socialRank(p)>=2&&p.socialBanner&&!(socialRank(p)<3&&isGifMedia(p.socialBanner)))?p.socialBanner:'';
+ var banner=window.virtusBannerPerfil(p);
  var likesRecv=posts.concat(reels).reduce(function(s,x){return s+likesOf(d,x.id).length;},0);
  var socialName=(window.VIRTUS_SOCIAL_PLANS&&window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'Gratuito';
  var mkt=planOf(p);var mktName={cliente:'Cliente',revendedor:'Revendedor ML','revendedor-pro':'Revendedor PRO'}[mkt]||'';
@@ -8957,7 +9054,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
   +'<span class="vsoc-rolechip" style="color:#ff9ec7">'+window.virtusCargoIcon(socialPlanOf(p),15)+'Social · '+esc(socialName)+'</span>'
   +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86">'+window.virtusCargoIcon(mkt,15)+'Marketplace · '+esc(mktName)+'</span>':'');
  var html='<div class="vsoc-profile" style="--vsoc-accent:'+accent+'"><div class="vsoc-pcard">'
- +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(window.virtusSafeMedia(banner))+'" alt="">':'')
+ +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(banner)+'" alt="">':'')
  +(own?'<button type="button" class="vsoc-plansbtn" onclick="window.vsocGo(\'planos\')">✦ Planos do Social</button>':'')+'</div>'
  +'<div class="vsoc-pbody"><div class="vsoc-pava-wrap"><div class="vsoc-pava '+window.virtusStoryEstado(p.userId)+'">'+'<img src="'+esc(photo(p))+'" alt="">'+'</div>'
  +'<span class="vsoc-status'+(own?' on':'')+'" title="'+(own?'Online agora':'Membro Virtus')+'"></span></div>'
@@ -9169,10 +9266,10 @@ window.vsocShareProfile=function(id){var p=profile(id);shareText('Virtus Social'
 var editMedia={banner:null,avatarGif:null};
 window.vsocEditarPerfil=function(){var p=me();var rank=socialRank(p);editMedia={banner:null,avatarGif:null};
  var colors=['#67ff86','#ff4d8d','#a855f7','#4da3ff','#f5c542','#ff7d3c','#2dd4bf','#f4f7f3'];
- var cur=/^#[0-9a-fA-F]{6}$/.test(p.socialColor||'')?p.socialColor:'#67ff86';
+ var cur=/^#[0-9a-fA-F]{6}$/.test(p.socialColor||'')?p.socialColor:'#67ff86';var bannerAtual=window.virtusBannerPerfil(p);
  var html='<h3>Editar perfil social</h3><p class="vsoc-editnote">ID '+esc(numId(p))+' · Plano Social <strong style="color:#f4f7f3">'+esc((window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'')+'</strong>'+socialPill(p)+'</p>'
  +'<label class="vsoc-editlabel">Banner do perfil '+(rank>=3?'· imagem ou GIF':rank>=2?'· apenas imagem (GIF no Criador Pro)':'· Plano Criador')+'</label>'
- +(rank>=2?'<img class="vsoc-preview" id="vsocEditBannerPrev" src="'+esc(p.socialBanner||'')+'" alt="" style="display:'+(p.socialBanner?'block':'none')+'">'
+ +(rank>=2?'<img class="vsoc-preview" id="vsocEditBannerPrev" src="'+esc(bannerAtual)+'" alt="" style="display:'+(bannerAtual?'block':'none')+'">'
    +'<label class="vsoc-field" style="display:block;text-align:center;cursor:pointer;font-weight:900;color:#ff9ec7">📁 Enviar banner '+(rank>=3?'(imagem ou GIF)':'(apenas imagem)')+'<input type="file" accept="image/*" style="display:none" onchange="window.vsocEditFile(this,\'banner\')"></label>'
    +'<input class="vsoc-field" id="vsocEditBannerUrl" placeholder="…ou cola a URL do banner'+(rank>=3?'/GIF':' (imagem, sem GIF)')+'" value="'+esc(/^https?:/.test(p.socialBanner||'')?p.socialBanner:'')+'" oninput="window.vsocEditUrl(this.value,\'banner\')">'
    +'<button type="button" class="vsoc-ghost" onclick="window.vsocEditClear(\'banner\')">Remover banner</button>'
@@ -9196,7 +9293,7 @@ window.vsocEditUrl=function(url,kind){url=(url||'').trim();
  if(kind==='banner'&&socialRank(me())<3&&isGifMedia(url)){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');editMedia[kind]=null;return;}
  editMedia[kind]=url||null;
  var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev){prev.src=url;prev.style.display=url?'block':'none';}};
-window.vsocEditClear=function(kind){editMedia[kind]='';var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev)prev.style.display='none';
+window.vsocEditClear=function(kind){editMedia[kind]='';var prev=$(kind==='banner'?'vsocEditBannerPrev':'vsocEditGifPrev');if(prev&&kind==='banner'){var padrao=window.virtusBannerPerfil(Object.assign({},me(),{socialBanner:''}));prev.src=padrao;prev.style.display=padrao?'block':'none';}else if(prev)prev.style.display='none';
  var inp=$(kind==='banner'?'vsocEditBannerUrl':'vsocEditGifUrl');if(inp)inp.value='';};
 window.vsocEditFile=function(input,kind){var file=input.files&&input.files[0];if(!file)return;
  if(kind==='banner'&&socialRank(me())<3&&(file.type==='image/gif'||/\.gif$/i.test(file.name||''))){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');input.value='';return;}
@@ -9205,7 +9302,7 @@ window.vsocEditFile=function(input,kind){var file=input.files&&input.files[0];if
 window.vsocEditColor=function(c){var inp=$('vsocEditColorInput');if(inp)inp.value=c;
  document.querySelectorAll('.vsoc-swatch').forEach(function(b){b.classList.toggle('active',b.title.toLowerCase()===String(c).toLowerCase());});};
 window.vsocSalvarPerfilSocial=function(){var p=me();var rank=socialRank(p);var fields={};
- if(rank>=2&&editMedia.banner!==null){if(rank<3&&isGifMedia(editMedia.banner)){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');return;}fields.socialBanner=editMedia.banner;}
+ if(rank>=2&&editMedia.banner!==null){if(rank<3&&isGifMedia(editMedia.banner)){toast('Banner em GIF é do Criador Pro (R$ 4,99). No Criador o banner é apenas imagem.');return;}fields.socialBanner=(p.userId!=='virtus'&&window.virtusBannerTech(editMedia.banner))?'':editMedia.banner;}
  if(rank>=3&&editMedia.avatarGif!==null)fields.socialAvatarGif=editMedia.avatarGif;
  if(rank>=3){var inp=$('vsocEditColorInput');if(inp&&/^#[0-9a-fA-F]{6}$/.test(inp.value))fields.socialColor=inp.value;}
  if(saveProfileFields(fields)){window.vsocFecharSheet();toast('Perfil social salvo.');profileId=meId();view='perfil';render();}};
