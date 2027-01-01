@@ -2752,8 +2752,6 @@ window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())retur
 .vm-member-banner img{width:100%;height:100%;object-fit:cover;display:block}
 .vm-member-avatar{margin-top:-42px;--member-accent:#67ff86}
 .vm-member-avatar::before{background:conic-gradient(from 210deg,var(--member-accent),#ff4d8d,#f5c542,var(--member-accent))!important}
-.vm-member-seal,.plans-current-seal{position:absolute;left:1px;bottom:1px;z-index:3;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#07130c;box-shadow:0 4px 12px rgba(0,0,0,.5);pointer-events:none}
-.vm-member-seal svg,.plans-current-seal svg{width:18px;height:18px}
 .vm-member-card strong{position:relative;z-index:2;margin-top:12px!important;max-width:100%;overflow-wrap:anywhere}
 .plans-current{overflow:hidden;padding-top:104px!important;align-items:flex-end!important}
 .plans-current-banner{position:absolute;inset:0 0 auto;height:86px;overflow:hidden;background:linear-gradient(120deg,#04140a,#0a2e18,#1d7a3a,#67ff86,#0a2e18);background-size:280% 280%}
@@ -3415,7 +3413,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
         <div class="vm-member-wrap">
             <div class="vm-member-card" id="menuMemberCard">
                 <span class="vm-member-banner"><img id="menuMemberBanner" alt="" class="hidden"></span>
-                <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span><span id="menuMemberSeal" class="vm-member-seal hidden" title="Perfil conferido"></span></span>
+                <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
                 <strong id="menuMemberName">Virtus Shop</strong>
                 <small id="menuMemberId">ID ••••••••</small>
                 <span id="menuMemberRole" class="vm-member-role"></span>
@@ -5106,9 +5104,6 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (bannerEl) { if (bannerMenu) { bannerEl.src = bannerMenu; bannerEl.classList.remove('hidden'); } else { bannerEl.removeAttribute('src'); bannerEl.classList.add('hidden'); } }
                 const accentMenu = (socialRankMenu >= 3 && /^#[0-9a-fA-F]{6}$/.test(profile.socialColor || '')) ? profile.socialColor : '#67ff86';
                 const avatarEl = $('menuMemberAvatar'); if (avatarEl) avatarEl.style.setProperty('--member-accent', accentMenu);
-                const sealEl = $('menuMemberSeal');
-                const hasSealMenu = profile.role === 'owner' || profile.role === 'admin' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan);
-                if (sealEl) { sealEl.innerHTML = hasSealMenu ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg>' : ''; sealEl.classList.toggle('hidden', !hasSealMenu); }
                 if (window.virtusSyncInterno) window.virtusSyncInterno();
                 if (photo) { img.src = photo; img.classList.remove('hidden'); initial.classList.add('hidden'); }
                 else { img.classList.add('hidden'); initial.classList.remove('hidden'); initial.textContent = String(profile.name || 'V').trim().charAt(0).toUpperCase(); }
@@ -7780,7 +7775,6 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const photo = photoRaw ? window.virtusSafeMedia(resolveAsset(photoRaw)) : '';
                 const bannerPlan = (socialRankPlan >= 2 && profile.socialBanner && !(socialRankPlan < 3 && (/^data:image\/gif/i.test(profile.socialBanner) || /\.gif(\?|#|$)/i.test(profile.socialBanner)))) ? window.virtusSafeMedia(profile.socialBanner) : '';
                 const accentPlan = (socialRankPlan >= 3 && /^#[0-9a-fA-F]{6}$/.test(profile.socialColor || '')) ? profile.socialColor : '#67ff86';
-                const hasSealPlan = profile.role === 'owner' || profile.role === 'admin' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan);
                 const avatar = photo
                     ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span style="display:none">' + esc(profileInitials(profile.name)) + '</span>'
                     : '<span>' + esc(profileInitials(profile.name)) + '</span>';
@@ -7797,7 +7791,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<h1>VIRTUS <b>SHOP</b></h1>'
                     + '<div class="poster-sub">Planos e Níveis — Revendedor ML</div>'
                     + '<p>Compradores e Revendedores Afiliados Mercado Livre</p></div>'
-                    + '<div class="plans-current" style="--member-accent:' + accentPlan + '"><span class="plans-current-banner">' + (bannerPlan ? '<img src="' + esc(bannerPlan) + '" alt="">' : '') + '</span><span class="plans-current-avatar-wrap"><span class="plans-current-avatar">' + avatar + '</span><span class="plans-current-status" title="Online agora"></span>' + (hasSealPlan ? '<span class="plans-current-seal" title="Perfil conferido">' + verifiedSealHtml(22) + '</span>' : '') + '</span>'
+                    + '<div class="plans-current" style="--member-accent:' + accentPlan + '"><span class="plans-current-banner">' + (bannerPlan ? '<img src="' + esc(bannerPlan) + '" alt="">' : '') + '</span><span class="plans-current-avatar-wrap"><span class="plans-current-avatar">' + avatar + '</span><span class="plans-current-status" title="Online agora"></span>' + '</span>'
                     + '<div class="plans-current-main"><small>Resumo do plano atual</small>'
                     + '<strong>' + esc(profile.name) + ' ' + profilePlanBadgeHtml(profile, false) + '</strong>'
                     + '<p>' + summary + '</p></div>'
