@@ -2494,6 +2494,18 @@
 .trust-seal-icon{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#67ff86;border:1px solid rgba(103,255,134,.4);background:rgba(103,255,134,.08)}
 .trust-seal strong{display:block;color:#f4f5f2;font-size:12px;line-height:1.25}
 .trust-seal small{display:block;color:#8a9d92;font-size:10px;line-height:1.35;margin-top:2px}
+.store-rating{margin-top:14px;padding:16px;border:1px solid rgba(103,255,134,.22);border-radius:18px;background:linear-gradient(160deg,rgba(103,255,134,.07),rgba(6,11,8,.65))}
+.store-rating-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.store-rating-title{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488}
+.store-rating-avg{font-size:22px;font-weight:900;color:#67ff86;line-height:1}
+.store-rating-total{color:#8a9d92;font-size:12px;font-weight:700}
+.store-stars{display:flex;gap:4px;margin-top:10px}
+.store-star{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(142,255,161,.18);border-radius:12px;background:rgba(255,255,255,.03);color:#405449;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;transition:transform .15s ease,color .15s ease,border-color .15s ease,background .15s ease}
+.store-star.filled{color:#ffd84d;border-color:rgba(255,216,77,.55);background:rgba(255,216,77,.1);text-shadow:0 0 12px rgba(255,216,77,.45)}
+.store-star:active{transform:scale(1.25) rotate(-6deg)}
+.store-star:disabled{cursor:default}
+.store-rating-note{margin-top:9px;color:#8a9d92;font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.store-star{transition:none}.store-star:active{transform:none}}
 .follow-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .follow-stat{padding:14px;border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(6,11,8,.58);color:#edf4ef;text-align:left;cursor:pointer;font-family:inherit}
 .follow-stat:hover{border-color:rgba(103,255,134,.45)}
@@ -5120,7 +5132,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <p class="text-[11px] text-zinc-400">Simule o retorno com base no alcance das suas redes sociais.</p>
                             </div>
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                                <div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Seguidores / Alcance</label><input id="calcViews" type="number" min="0" value="10000" oninput="window.calcularPossibilidades()" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></div>
+                                <div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Alcance / visualizações</label><input id="calcViews" type="number" min="0" value="10000" oninput="window.calcularPossibilidades()" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></div>
                                 <div><label class="block text-[11px] font-bold text-zinc-400 mb-1">CTR (%)</label><input id="calcCtr" type="number" min="0" max="100" step="0.1" value="3" oninput="window.calcularPossibilidades()" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></div>
                                 <div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Conversão (%)</label><input id="calcConv" type="number" min="0" max="100" step="0.1" value="2" oninput="window.calcularPossibilidades()" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></div>
                                 <div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Comissão Média (R$)</label><input id="calcTicket" type="number" min="0" step="0.5" value="25" oninput="window.calcularPossibilidades()" class="w-full bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></div>
@@ -6159,67 +6171,68 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function displayId(profile) { return window.virtusDisplayId(profile); }
             function currentProfile() { return profileById(currentProfileId); }
             function roleMeta(role) { return PROFILE_ROLES[role] || PROFILE_ROLES.user; }
-            // ----- seguidores (local, sem numeros inventados) -----
-            const FOLLOWS_KEY = 'virtus_follows_v1';
-            function loadFollows() {
-                const saved = safeGetJSON(FOLLOWS_KEY, {});
+            // ----- avaliacao da loja com estrelas (local, sem numeros inventados) -----
+            const STORE_RATINGS_KEY = 'virtus_store_ratings_v1';
+            function loadStoreRatings() {
+                const saved = safeGetJSON(STORE_RATINGS_KEY, {});
                 const out = {};
                 if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
-                    Object.keys(saved).forEach(k => {
-                        if (Array.isArray(saved[k])) out[k] = saved[k].filter(x => typeof x === 'string' && x !== k);
+                    Object.keys(saved).forEach(targetId => {
+                        const byRater = saved[targetId];
+                        if (!byRater || typeof byRater !== 'object' || Array.isArray(byRater)) return;
+                        out[targetId] = {};
+                        Object.keys(byRater).forEach(raterId => {
+                            const stars = Number(byRater[raterId]);
+                            if (raterId !== targetId && stars >= 1 && stars <= 5) out[targetId][raterId] = Math.round(stars);
+                        });
                     });
                 }
                 return out;
             }
-            function saveFollows(map) { safeSetJSON(FOLLOWS_KEY, map); }
-            function followingIds(userId) { return loadFollows()[userId] || []; }
-            function followerIds(userId) {
-                const map = loadFollows();
-                return Object.keys(map).filter(from => map[from].includes(userId));
+            function storeRatingStats(targetId) {
+                const values = Object.values(loadStoreRatings()[targetId] || {});
+                const total = values.length;
+                const average = total ? values.reduce((sum, v) => sum + v, 0) / total : 0;
+                return { total, average };
             }
-            function isFollowing(targetId) { return followingIds(currentProfileId).includes(targetId); }
-            function followStatsHtml(profile) {
-                return '<div class="follow-stats">'
-                    + '<button type="button" class="follow-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')"><strong>' + followerIds(profile.userId).length + '</strong><span>Seguidores</span></button>'
-                    + '<button type="button" class="follow-stat" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')"><strong>' + followingIds(profile.userId).length + '</strong><span>Seguindo</span></button>'
-                    + '</div>';
+            function myStoreRating(targetId) {
+                return (loadStoreRatings()[targetId] || {})[currentProfileId] || 0;
             }
-            window.alternarSeguir = function (targetId) {
+            function storeStarsHtml(targetId, interactive) {
+                const mine = myStoreRating(targetId);
+                const stats = storeRatingStats(targetId);
+                const filledUpTo = interactive ? mine : Math.round(stats.average);
+                let html = '<div class="store-stars" role="group" aria-label="Avaliação da loja de 1 a 5 estrelas">';
+                for (let stars = 1; stars <= 5; stars++) {
+                    html += '<button type="button" class="store-star' + (stars <= filledUpTo ? ' filled' : '') + '"'
+                        + (interactive ? ' onclick="window.avaliarLoja(\'' + esc(targetId) + '\', ' + stars + ')" aria-label="Avaliar com ' + stars + (stars === 1 ? ' estrela' : ' estrelas') + '"' : ' disabled aria-hidden="true" tabindex="-1"')
+                        + '>★</button>';
+                }
+                return html + '</div>';
+            }
+            function storeRatingHtml(profile) {
+                const stats = storeRatingStats(profile.userId);
+                const mine = myStoreRating(profile.userId);
+                const isOwn = profile.userId === currentProfileId;
+                const summary = stats.total
+                    ? '<span class="store-rating-avg">' + stats.average.toFixed(1).replace('.', ',') + ' ★</span> <span class="store-rating-total">' + stats.total + (stats.total === 1 ? ' avaliação' : ' avaliações') + '</span>'
+                    : '<span class="store-rating-total">Sem avaliações ainda</span>';
+                const note = isOwn
+                    ? 'Avaliação da tua loja pelos visitantes.'
+                    : (mine ? 'Tua avaliação: ' + mine + (mine === 1 ? ' estrela' : ' estrelas') + '. Toca para trocar.' : 'Toca nas estrelas para avaliar esta loja.');
+                return '<div class="store-rating"><div class="store-rating-head"><span class="store-rating-title">Avaliação da loja</span><span>' + summary + '</span></div>'
+                    + storeStarsHtml(profile.userId, !isOwn)
+                    + '<div class="store-rating-note">' + note + '</div></div>';
+            }
+            window.avaliarLoja = function (targetId, stars) {
                 if (!targetId || targetId === currentProfileId || !profileById(targetId)) return;
-                const map = loadFollows();
-                const list = map[currentProfileId] || [];
-                const jaSegue = list.includes(targetId);
-                map[currentProfileId] = jaSegue ? list.filter(x => x !== targetId) : list.concat(targetId);
-                saveFollows(map);
-                psToast(jaSegue ? 'Você deixou de seguir ' + profileById(targetId).name + '.' : 'Agora você segue ' + profileById(targetId).name + '.');
+                stars = Math.max(1, Math.min(5, Math.round(Number(stars) || 0)));
+                const map = loadStoreRatings();
+                map[targetId] = map[targetId] || {};
+                map[targetId][currentProfileId] = stars;
+                safeSetJSON(STORE_RATINGS_KEY, map);
+                psToast('Avaliação salva: ' + stars + (stars === 1 ? ' estrela' : ' estrelas') + ' para ' + profileById(targetId).name + '.');
                 window.abrirPerfilPublico(targetId);
-            };
-            window.verSeguidores = function (userId, tipo) {
-                const profile = profileById(userId);
-                if (!profile) return;
-                const ids = tipo === 'seguindo' ? followingIds(userId) : followerIds(userId);
-                const titulo = tipo === 'seguindo' ? 'Seguindo' : 'Seguidores';
-                const itens = ids.map(id => profileById(id)).filter(Boolean).map(p => {
-                    const meta = roleMeta(p.role);
-                    const photo = p.photoUrl ? resolveAsset(p.photoUrl) : '';
-                    const avatar = photo
-                        ? '<img src="' + esc(photo) + '" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid ' + meta.tone + '" onerror="this.style.display=\'none\'">'
-                        : '<span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid ' + meta.tone + ';color:' + meta.tone + ';font-weight:900">' + esc(profileInitials(p.name)) + '</span>';
-                    return '<button type="button" class="follow-list-item" onclick="window.abrirPerfilPublico(\'' + esc(p.userId) + '\')">'
-                        + avatar + '<span><strong style="display:block;font-size:14px">' + esc(p.name) + ((p.role === 'verificado' || p.role === 'owner') ? ' ' + verifiedSealHtml(14) : '') + '</strong>'
-                        + '<small style="color:#8a9d92">' + esc(meta.label) + ' · ID ' + esc(displayId(p)) + (profilePlan(p) ? ' · Plano ' + esc(profilePlan(p).shortName) : '') + '</small></span></button>';
-                }).join('');
-                showProfileSystem(
-                    '<main style="min-height:100vh;background:#050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
-                    + '<div style="max-width:640px;margin:0 auto">'
-                    + '<button type="button" onclick="window.abrirPerfilPublico(\'' + esc(userId) + '\')" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar ao perfil</button>'
-                    + '<h1 style="margin:22px 0 4px;font-size:24px">' + titulo + ' <span style="color:#67ff86">(' + ids.length + ')</span></h1>'
-                    + '<p style="margin:0 0 18px;color:#8a9d92;font-size:13px">' + esc(profile.name) + '</p>'
-                    + (itens ? '<div style="display:grid;gap:10px">' + itens + '</div>'
-                        : '<p style="color:#8a9d92;border:1px dashed #2a3b30;border-radius:16px;padding:28px;text-align:center">'
-                            + (tipo === 'seguindo' ? 'Ainda não segue ninguém por aqui.' : 'Ainda sem seguidores por aqui.') + '</p>')
-                    + '</div></main>'
-                );
             };
 
             function profileInitials(name) {
@@ -6438,7 +6451,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Plano atual</span><strong>' + esc(profilePlan(profile) ? profilePlan(profile).name : 'Sem plano ativo') + '</strong><small>' + esc(profilePlan(profile) ? profilePlan(profile).level + ' · ' + profilePlan(profile).price + ' ' + profilePlan(profile).period : 'Plano 1 Cliente grátis por login') + '</small></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong><small class="ps-statusText"><i></i>Conta ativa</small></div>'
                     + '</div>'
-                    + followStatsHtml(profile)
+                    + storeRatingHtml(profile)
                     + '<div class="ps-rolesBlock"><div class="ps-rolesHead"><span class="ps-sectionLabel">Cargo do perfil</span><small>Cargo exclusivo do perfil</small></div>'
                     + '<div class="ps-roleStrip">' + rolesStrip + '</div></div>'
                     + '</div></section>'
@@ -6784,13 +6797,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px">'
                         + [['Produtos postados', String(products.length)], ['Membro desde', memberSince(profile.createdAt)], ['Cargo', meta.label], ['Plano', profilePlan(profile) ? profilePlan(profile).name : 'Sem plano ativo']]
                             .map(pair => '<div style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02)"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">' + pair[0] + '</span><strong style="display:block;margin-top:6px;font-size:18px;color:#f4f5f2">' + esc(pair[1]) + '</strong></div>').join('')
-                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguidores\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguidores</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followerIds(profile.userId).length + '</strong></button>'
-                        + '<button type="button" onclick="window.verSeguidores(\'' + esc(profile.userId) + '\', \'seguindo\')" style="border:1px solid #1e2c22;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);text-align:left;cursor:pointer;font-family:inherit"><span style="display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7f9488">Seguindo</span><strong style="display:block;margin-top:6px;font-size:18px;color:#67ff86">' + followingIds(profile.userId).length + '</strong></button>'
                         + '</div>'
-                        + '<div style="margin-top:22px"><span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
-                        + (profile.userId !== currentProfileId
-                            ? '<button type="button" class="follow-btn' + (isFollowing(profile.userId) ? ' is-following' : '') + '" onclick="window.alternarSeguir(\'' + esc(profile.userId) + '\')">' + (isFollowing(profile.userId) ? 'Seguindo' : 'Seguir') + '</button>'
-                            : '')
+                        + storeRatingHtml(profile)
+                        + '<div style="margin-top:18px"><span style="display:inline-flex;gap:8px;flex-wrap:wrap">'
                         + '<button type="button" onclick="window.compartilharPerfil(\'' + esc(profile.userId) + '\')" style="color:#07130b;background:#67ff86;font-weight:900;font-size:13px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer">Compartilhar perfil</button>'
                         + '<button type="button" id="psCopyProfileLink" onclick="window.copiarLinkPerfil(\'' + esc(profile.userId) + '\', this)" style="color:#c9d6cd;background:transparent;border:1px solid #2a3b30;font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;cursor:pointer">Copiar link</button>'
                         + '</span></div>'
