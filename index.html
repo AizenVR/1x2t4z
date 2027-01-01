@@ -12,10 +12,10 @@ if(v&&typeof v==='object'){var o={};Object.keys(v).slice(0,500).forEach(function
 if(typeof v==='string')return v.replace(/\u0000/g,'').slice(0,3000000);return v;}
 window.virtusCleanJSON=clean;
 window.virtusNum=function(v,min,max){var n=Number(v);if(!isFinite(n))n=0;if(min!=null&&n<min)n=min;if(max!=null&&n>max)n=max;return n;};
-window.virtusStr=function(v,max){return String(v==null?'':v).replace(/\u0000/g,'').slice(0,max||500);};
+window.virtusStr=function(v,max){return String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,'').slice(0,max||500);};
 window.virtusJsId=function(v){return String(v==null?'':v).replace(/[^A-Za-z0-9_-]/g,'').slice(0,80);};
-window.virtusSafeHref=function(v){try{var u=new URL(String(v||'').trim());return (u.protocol==='https:'||u.protocol==='http:')?u.toString():'#';}catch(e){return '#';}};
-window.virtusSafeMedia=function(v){var s=String(v||'').trim();if(s.indexOf('#asset-')===0)return s;if(/^data:(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm));base64,/i.test(s))return s;try{var u=new URL(s);return (u.protocol==='https:'||u.protocol==='http:'||u.protocol==='blob:')?u.toString():'';}catch(e){return '';}};
+window.virtusSafeHref=function(v){try{var u=new URL(String(v||'').replace(/[\u0000-\u0020\u007F]/g,''));if(u.protocol!=='https:'&&u.protocol!=='http:')return '#';u.username='';u.password='';return u.toString();}catch(e){return '#';}};
+window.virtusSafeMedia=function(v){var s=String(v||'').trim();if(s.indexOf('#asset-')===0)return s;if(/^data:(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm));base64,/i.test(s))return s;try{var u=new URL(s.replace(/[\u0000-\u0020\u007F]/g,''));if(u.protocol!=='https:'&&u.protocol!=='http:'&&u.protocol!=='blob:')return '';u.username='';u.password='';return u.toString();}catch(e){return '';}};
 document.addEventListener('DOMContentLoaded',function(){
 document.querySelectorAll('input:not([maxlength]),textarea:not([maxlength])').forEach(function(el){var t=(el.getAttribute('type')||'text').toLowerCase();if(['file','checkbox','radio','hidden','submit','button'].indexOf(t)>-1)return;el.setAttribute('maxlength',el.tagName==='TEXTAREA'?'2000':'500');});
 });
@@ -4011,7 +4011,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.salvarCupomAdmin = function () {
                 if (!IS_ADMIN) return;
                 const cupomAnterior = { code: branding.couponCode || '', desc: branding.couponDesc || '', valid: branding.couponValid || '' };
-                branding.couponCode = String(($('cupomCodigoInput') || {}).value || '').trim().slice(0, 40);
+                branding.couponCode = String(($('cupomCodigoInput') || {}).value || '').replace(/\s+/g, '').slice(0, 40);
                 branding.couponDesc = String(($('cupomDescricaoInput') || {}).value || '').trim().slice(0, 90);
                 branding.couponValid = String(($('cupomValidadeInput') || {}).value || '').trim().slice(0, 40);
                 pendingBranding = { ...branding };
@@ -4120,16 +4120,17 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         bannerUrl: snap.branding.bannerUrl || DEFAULT_BRANDING.bannerUrl,
                         welcomeUrl: snap.branding.welcomeUrl || DEFAULT_BRANDING.welcomeUrl,
                         visualLocked: typeof snap.branding.visualLocked === 'boolean' ? snap.branding.visualLocked : true,
-                        couponCode: snap.branding.couponCode || '',
-                        couponDesc: snap.branding.couponDesc || '',
-                        couponValid: snap.branding.couponValid || ''
+                        couponCode: window.virtusStr(snap.branding.couponCode,40).replace(/\s+/g,''),
+                        couponDesc: window.virtusStr(snap.branding.couponDesc,90),
+                        couponValid: window.virtusStr(snap.branding.couponValid,40)
                     };
                     pendingBranding = { ...branding };
                     saveBranding();
                 }
-                if (Array.isArray(snap.products)) state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean);
-                if (snap.clicks && typeof snap.clicks === 'object') state.clicks = snap.clicks;
-                if (snap.sales && typeof snap.sales === 'object') state.sales = numMap(snap.sales);
+                if (Array.isArray(snap.products)) state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);
+                const numMapSnap = o => { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0,1000).forEach(k => { const id = window.virtusJsId(k); if (id) out[id] = window.virtusNum(o[k],0,1e9); }); return out; };
+                if (snap.clicks && typeof snap.clicks === 'object') state.clicks = numMapSnap(snap.clicks);
+                if (snap.sales && typeof snap.sales === 'object') state.sales = numMapSnap(snap.sales);
                 if (Array.isArray(snap.salesByDay) && snap.salesByDay.length === 7) state.salesByDay = snap.salesByDay.map(v => window.virtusNum(v,0,1e9));
                 if (snap.social && typeof snap.social === 'object') {
                     socialConfig = { ...DEFAULT_SOCIAL, ...snap.social };
@@ -4155,8 +4156,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const snap = safeGetJSON(BACKUP_KEY, null);
 
                 const p = safeGetJSON(PRODUCTS_KEY, null);
-                if (Array.isArray(p)) state.products = p.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean);
-                else if (snap && Array.isArray(snap.products)) { state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean); safeSetJSON(PRODUCTS_KEY, state.products); recovered = true; }
+                if (Array.isArray(p)) state.products = p.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);
+                else if (snap && Array.isArray(snap.products)) { state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i); safeSetJSON(PRODUCTS_KEY, state.products); recovered = true; }
 
                 const numMap = o => { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0,1000).forEach(k => { const id = window.virtusJsId(k); if (id) out[id] = window.virtusNum(o[k],0,1e9); }); return out; };
                 const cl = safeGetJSON(CLICKS_KEY, null);
@@ -4184,9 +4185,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         bannerUrl: b.bannerUrl || DEFAULT_BRANDING.bannerUrl,
                         welcomeUrl: b.welcomeUrl || b.profileUrl || DEFAULT_BRANDING.welcomeUrl,
                         visualLocked: typeof b.visualLocked === 'boolean' ? b.visualLocked : DEFAULT_BRANDING.visualLocked,
-                        couponCode: b.couponCode || '',
-                        couponDesc: b.couponDesc || '',
-                        couponValid: b.couponValid || ''
+                        couponCode: window.virtusStr(b.couponCode,40).replace(/\s+/g,''),
+                        couponDesc: window.virtusStr(b.couponDesc,90),
+                        couponValid: window.virtusStr(b.couponValid,40)
                     };
                 } else if (snap && snap.branding) {
                     branding = { ...DEFAULT_BRANDING, ...snap.branding };
@@ -4237,7 +4238,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 wrap.innerHTML = source.map((p, i) => {
                     const image = normalizarUrlSegura(p.image);
                     const visual = image
-                        ? `<img src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-contain rounded-xl">`
+                        ? `<img src="${esc(window.virtusSafeMedia(image))}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-contain rounded-xl">`
                         : `<svg viewBox="0 0 24 24">${icons[i] || icons[0]}</svg>`;
                     return `
                         <article class="trend-card trend-card--${i === 0 ? 'one' : i === 1 ? 'two' : 'three'}">
@@ -4252,10 +4253,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             
             function sanitizarProdutoRemoto(raw) {
                 if (!raw || typeof raw !== 'object') return null;
-                const name = String(raw.name || '').trim();
+                const name = window.virtusStr(raw.name,200).trim();
                 const url = normalizarUrlSegura(raw.url);
                 const price = Number(raw.price);
-                if (!name || !url || !Number.isFinite(price) || price < 0) return null;
+                if (!name || !url || !Number.isFinite(price) || price < 0 || price > 1e7) return null;
                 const catValid = CATEGORIES.includes(raw.category) && raw.category !== 'Todos' ? raw.category : 'Ofertas';
                 const rawId = String(raw.id || '').trim();
                 const safeId = /^[A-Za-z0-9_-]{1,100}$/.test(rawId)
@@ -4266,19 +4267,19 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     name,
                     category: catValid,
                     price,
-                    oldPrice: Number.isFinite(Number(raw.oldPrice)) ? Number(raw.oldPrice) : 0,
+                    oldPrice: window.virtusNum(raw.oldPrice,0,1e7),
                     url,
                     image: normalizarUrlSegura(raw.image) || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent(name.slice(0, 12))}`,
-                    description: String(raw.description || '').trim(),
+                    description: window.virtusStr(raw.description,2000).trim(),
                     flash: Boolean(raw.flash),
                     ownerUserId: /^[A-Za-z0-9_-]{1,100}$/.test(String(raw.ownerUserId || '')) ? String(raw.ownerUserId) : 'virtus',
-                    storeName: String(raw.storeName || '').trim().slice(0, 80),
+                    storeName: window.virtusStr(raw.storeName,80).trim(),
                     sales: Number.isFinite(Number(raw.sales)) ? Math.max(0, Number(raw.sales)) : 0,
                     sold: Number.isFinite(Number(raw.sold)) ? Math.max(0, Number(raw.sold)) : 0,
                     pixPrice: Number.isFinite(Number(raw.pixPrice)) ? Math.max(0, Number(raw.pixPrice)) : 0,
                     freeShipping: Boolean(raw.freeShipping || raw.shippingFree || raw.freightFree),
                     full: Boolean(raw.full),
-                    shippingText: String(raw.shippingText || '').trim().slice(0, 90)
+                    shippingText: window.virtusStr(raw.shippingText,90).trim()
                 };
             }
 
@@ -4287,7 +4288,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const changes = [];
 
                 if (Array.isArray(payload.products)) {
-                    const cleanList = payload.products.map(sanitizarProdutoRemoto).filter(Boolean);
+                    const cleanList = payload.products.map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);
                     if (cleanList.length > 0 || payload.allowEmptyProducts === true) {
                         const prevCount = state.products.length;
                         state.products = cleanList;
@@ -4525,7 +4526,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const disc = p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
                     const img = p.image || 'https://placehold.co/300x300/090d0a/67ff86?text=Virtus+Shop';
                     return `<button type="button" class="vm-flash-card" onclick="window.abrirProduto('${window.virtusJsId(p.id)}')">
-                        <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/300x300/090d0a/67ff86?text=Virtus+Shop'">
+                        <img src="${esc(window.virtusSafeMedia(img))}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/300x300/090d0a/67ff86?text=Virtus+Shop'">
                         <span><strong>${esc(p.name)}</strong>${disc ? `<span class="vm-discount">${disc}% OFF</span>` : '<span class="vm-discount">OFERTA</span>'}${p.oldPrice > p.price ? `<s>${fmtBRL(p.oldPrice)}</s>` : ''}${precoHtml(p.pixPrice || p.price)}</span>
                     </button>`;
                 }).join('');
@@ -4561,7 +4562,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     return `
                     <article class="vm-product-card product-card" style="animation-delay:${Math.min(idx, 8) * 45}ms">
                         <div class="vm-product-media" onclick="window.abrirProduto('${window.virtusJsId(p.id)}')">
-                            <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'">
+                            <img src="${esc(window.virtusSafeMedia(img))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'">
                             ${p.flash ? '<span class="vm-flash-tag">⚡ RELÂMPAGO</span>' : ''}
                             ${sold > 0 ? '<span class="vm-best">MAIS VENDIDO</span>' : ''}
                             <button type="button" class="vm-card-share" onclick="event.stopPropagation();window.compartilharWhats('${window.virtusJsId(p.id)}')" title="Compartilhar produto" aria-label="Compartilhar produto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/></svg></button>
@@ -4610,9 +4611,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('productModalContent').innerHTML = `
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="rounded-2xl overflow-hidden bg-black border border-zinc-800 aspect-square p-4 flex items-center justify-center">
-                            <img id="pmMainImg" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'" class="w-full h-full object-contain">
+                            <img id="pmMainImg" src="${esc(window.virtusSafeMedia(img))}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'" class="w-full h-full object-contain">
                         </div>
-                        ${Array.isArray(p.mlImages) && p.mlImages.length > 1 ? `<div class="ml-thumbs" style="padding:0">${p.mlImages.slice(0, 8).map(src => `<button type="button" onclick="document.getElementById('pmMainImg').src=decodeURIComponent('${encodeURIComponent(window.virtusSafeMedia(src)).replace(/'/g,'%27')}}}}')" aria-label="Foto do anúncio no Mercado Livre"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+                        ${Array.isArray(p.mlImages) && p.mlImages.length > 1 ? `<div class="ml-thumbs" style="padding:0">${p.mlImages.slice(0, 8).map(src => `<button type="button" onclick="document.getElementById('pmMainImg').src=decodeURIComponent('${encodeURIComponent(window.virtusSafeMedia(src)).replace(/'/g,'%27')}}}}')" aria-label="Foto do anúncio no Mercado Livre"><img src="${esc(window.virtusSafeMedia(src))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
                         <div class="flex flex-col gap-3">
                             <h2 class="text-xl font-black text-white leading-snug">${esc(p.name)}</h2>
                             ${Number(p.mlRating) > 0 ? `<p class="vm-ml-rating">${esc(mlRatingTexto(p))}</p>` : ''}
@@ -4694,7 +4695,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     subtotal += p.price * c.qty;
                     return `
                     <div class="bg-card border border-zinc-800 rounded-2xl p-3 flex gap-3 items-center">
-                        <img src="${esc(p.image || 'https://placehold.co/80x80/090d0a/67ff86?text=VS')}" class="w-14 h-14 rounded-xl object-contain shrink-0 bg-black p-1" alt="">
+                        <img src="${esc(window.virtusSafeMedia(p.image) || 'https://placehold.co/80x80/090d0a/67ff86?text=VS')}" class="w-14 h-14 rounded-xl object-contain shrink-0 bg-black p-1" alt="">
                         <div class="flex-1 min-w-0">
                             <p class="text-xs font-bold text-white truncate">${esc(p.name)}</p>
                             <p class="text-xs font-black text-neonLight">${fmtBRL(p.price)}</p>
@@ -4876,7 +4877,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     corpo += deals.map(p => {
                         const disc = Math.round((1 - p.price / p.oldPrice) * 100);
                         return `<button type="button" class="vm-sheet-row" onclick="window.fecharFolhaMarketplace();window.abrirProduto('${window.virtusJsId(p.id)}')">
-                            <img src="${esc(p.image || 'https://placehold.co/100x100/090d0a/67ff86?text=VS')}" alt="">
+                            <img src="${esc(window.virtusSafeMedia(p.image) || 'https://placehold.co/100x100/090d0a/67ff86?text=VS')}" alt="">
                             <span style="min-width:0"><strong>${esc(p.name)}</strong><small>${fmtBRL(p.oldPrice)} → ${fmtBRL(p.price)} no Pix</small></span>
                             <span class="vm-coupon-pct">${disc}% OFF</span></button>`;
                     }).join('');
@@ -4901,7 +4902,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         let photo = profile.photoUrl || '';
                         if (photo.indexOf('#asset-') === 0 && window.__VIRTUS_ASSETS) photo = window.__VIRTUS_ASSETS[photo.slice(7)] || '';
                         const avatar = photo
-                            ? `<img src="${esc(photo)}" alt="">`
+                            ? `<img src="${esc(window.virtusSafeMedia(photo))}" alt="">`
                             : `<span class="vm-sheet-avatar">${esc(String(profile.name || 'V').trim().charAt(0).toUpperCase())}</span>`;
                         return `<button type="button" class="vm-sheet-row" onclick="window.fecharFolhaMarketplace();window.abrirPerfilPublico('${window.virtusJsId(profile.userId)}')">
                             ${avatar}<span style="min-width:0"><strong>${esc(profile.storeName || profile.name || 'Loja Virtus')}</strong>
@@ -6101,7 +6102,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (!list) return;
                 const html = state.products.length ? state.products.map(p => `
                     <div class="va-prod">
-                        <img src="${esc(resolveAsset(p.image || ''))}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=.25">
+                        <img src="${esc(window.virtusSafeMedia(resolveAsset(p.image || '')))}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=.25">
                         <div class="min-w-0 flex-1">
                             <p class="text-[13px] font-black text-white truncate">${esc(p.name)}</p>
                             <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${window.virtusNum(state.clicks[p.id],0,1e9)} cliques · ${window.virtusNum(state.sales[p.id],0,1e9)} vendas</span></p>
@@ -6270,9 +6271,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         const data = window.virtusCleanJSON(JSON.parse(String(ev.target.result||'').slice(0,5000000)));
                         if (!data || typeof data !== 'object') throw new Error('inválido');
                         if (Array.isArray(data)) {
-                            state.products = data.map(sanitizarProdutoRemoto).filter(Boolean);
+                            state.products = data.map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);
                         } else {
-                            if (Array.isArray(data.products)) state.products = data.products.map(sanitizarProdutoRemoto).filter(Boolean);
+                            if (Array.isArray(data.products)) state.products = data.products.map(sanitizarProdutoRemoto).filter(Boolean).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);
                             if (data.clicks && typeof data.clicks === 'object') state.clicks = data.clicks;
                             if (data.sales && typeof data.sales === 'object') state.sales = data.sales;
                             if (Array.isArray(data.salesByDay) && data.salesByDay.length === 7) state.salesByDay = data.salesByDay;
