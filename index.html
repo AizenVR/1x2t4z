@@ -5799,48 +5799,136 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     return await r.json();
                 } finally { if (timer) clearTimeout(timer); }
             }
+            function mlEhLinkML(url) {
+                return /(?:mercado(?:livre|libre)|meli\.la|mlstatic\.com)/i.test(String(url || ''));
+            }
+            function mlDecodificarEntidades(s) {
+                return String(s || '')
+                    .replace(/&#x([0-9a-f]+);/gi, (m, x) => String.fromCharCode(parseInt(x, 16)))
+                    .replace(/&#(\d+);/g, (m, n) => String.fromCharCode(parseInt(n, 10)))
+                    .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+                    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+                    .replace(/&amp;/g, '&');
+            }
+            function mlPrecoDeTexto(t) {
+                const m = String(t || '').match(/R\$\s*([0-9]{1,3}(?:\.[0-9]{3})*(?:,[0-9]{2})|[0-9]+(?:[.,][0-9]{2})?)/);
+                if (!m) return 0;
+                return parseFloat(m[1].replace(/\.(?=[0-9]{3}(?:,|$))/g, '').replace(',', '.')) || 0;
+            }
             function mlOgDeHtml(html) {
-                const og = {};
+                const og = { title: '', image: '', description: '', price: 0, rating: 0, reviews: 0 };
+                const txt = String(html || '');
                 const pegar = (prop) => {
-                    const m = String(html || '').match(new RegExp('<meta[^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\'][^>]+content=["\']([^"\']+)["\']', 'i'))
-                        || String(html || '').match(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\']', 'i'));
-                    return m ? m[1].replace(/&amp;/g, '&').replace(/&#x27;|&quot;/g, '"') : '';
+                    const m = txt.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\'][^>]+content=["\']([^"\']+)["\']', 'i'))
+                        || txt.match(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\']', 'i'));
+                    return m ? mlDecodificarEntidades(m[1]) : '';
                 };
                 og.title = pegar('og:title');
-                og.image = pegar('og:image');
+                og.image = pegar('og:image').replace(/^http:/, 'https:');
                 og.description = pegar('og:description');
                 og.price = parseFloat(pegar('product:price:amount')) || 0;
-                const htmlTxt = String(html || '');
-                if (!og.price) {
-                    const mp = htmlTxt.match(/"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)"?/);
-                    if (mp) og.price = parseFloat(mp[1]) || 0;
-                }
-                const mr = htmlTxt.match(/"ratingValue"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?/);
-                const mc = htmlTxt.match(/"(?:reviewCount|ratingCount)"\s*:\s*"?([0-9]+)"?/);
-                og.rating = mr ? parseFloat(mr[1]) || 0 : 0;
-                og.reviews = mc ? parseInt(mc[1], 10) || 0 : 0;
-                return og;
-            }
-            async function mlResolverLinkCurto(url) {
-                // Link curto de afiliado (…/sec/…): resolve o redirecionamento via proxies públicos sem chave.
-                try {
-                    const dados = await mlFetchJson('https://api.allorigins.win/get?url=' + encodeURIComponent(url), 12000);
-                    const conteudo = (dados && dados.contents) || '';
-                    const finalUrl = (dados && dados.status && dados.status.url) || '';
-                    if (conteudo) return { achado: mlExtrairId(finalUrl) || mlExtrairId(conteudo), og: mlOgDeHtml(conteudo) };
-                } catch (e) {}
-                for (const proxy of ['https://api.codetabs.com/v1/proxy?quest=', 'https://corsproxy.io/?url=']) {
+                // JSON-LD (produto): preço, nota e avaliações quando expostos
+                const blocos = txt.match(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi) || [];
+                for (const bloco of blocos) {
                     try {
-                        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : 0;
-                        const r = await fetch(proxy + encodeURIComponent(url), ctrl ? { signal: ctrl.signal } : undefined);
-                        if (timer) clearTimeout(timer);
-                        if (!r.ok) continue;
-                        const conteudo = await r.text();
-                        if (conteudo && conteudo.length > 200) return { achado: mlExtrairId(conteudo), og: mlOgDeHtml(conteudo) };
+                        const json = JSON.parse(bloco.replace(/<script[^>]*>/i, '').replace(/<\/script>/i, '').trim());
+                        const itens = Array.isArray(json) ? json : [json];
+                        for (const it of itens) {
+                            if (!it || typeof it !== 'object') continue;
+                            if (!og.title && it.name) og.title = String(it.name);
+                            if (!og.image && it.image) og.image = String(Array.isArray(it.image) ? it.image[0] : it.image).replace(/^http:/, 'https:');
+                            const oferta = Array.isArray(it.offers) ? it.offers[0] : it.offers;
+                            if (!og.price && oferta && oferta.price) og.price = parseFloat(oferta.price) || 0;
+                            const agg = it.aggregateRating;
+                            if (agg) {
+                                if (!og.rating && agg.ratingValue) og.rating = parseFloat(agg.ratingValue) || 0;
+                                if (!og.reviews && (agg.reviewCount || agg.ratingCount)) og.reviews = parseInt(agg.reviewCount || agg.ratingCount, 10) || 0;
+                            }
+                        }
                     } catch (e) {}
                 }
-                return null;
+                if (!og.title) {
+                    const mt = txt.match(/<title[^>]*>([^<]+)<\/title>/i);
+                    if (mt) og.title = mlDecodificarEntidades(mt[1]).trim();
+                }
+                // Reader (r.jina.ai) devolve markdown: "Title: ..." e imagens ![...](url)
+                if (!og.title || /just a moment/i.test(og.title)) {
+                    const mr = txt.match(/^Title:\s*(.+)$/m);
+                    og.title = mr ? mr[1].trim() : '';
+                }
+                if (!og.image) {
+                    const mi = txt.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+\.(?:webp|jpe?g|png)[^)\s]*)\)/i)
+                        || txt.match(/(https:\/\/http2\.mlstatic\.com\/[^"'\s<>)]+)/i);
+                    if (mi) og.image = mi[1].replace(/^http:/, 'https:');
+                }
+                if (!og.price) og.price = mlPrecoDeTexto(og.title) || mlPrecoDeTexto(og.description);
+                if (!og.price) {
+                    const mp = txt.match(/"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)"?/);
+                    if (mp) og.price = parseFloat(mp[1]) || 0;
+                }
+                const mrv = txt.match(/"ratingValue"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?/);
+                const mrc = txt.match(/"(?:reviewCount|ratingCount)"\s*:\s*"?(\d+)"?/);
+                if (!og.rating && mrv) og.rating = parseFloat(mrv[1]) || 0;
+                if (!og.reviews && mrc) og.reviews = parseInt(mrc[1], 10) || 0;
+                og.title = og.title
+                    .replace(/\s*[-|]\s*R\$\s*[0-9.,]+\s*$/i, '')
+                    .replace(/\s*\|\s*Mercado\s*(?:Livre|Libre).*$/i, '')
+                    .trim();
+                if (/just a moment|attention required|cloudflare/i.test(og.title)) og.title = '';
+                return og;
+            }
+            function mlConteudoUtil(txt) {
+                const t = String(txt || '');
+                if (t.length < 200) return false;
+                if (/just a moment|challenges\.cloudflare|attention required/i.test(t.slice(0, 4000))) return false;
+                return /mercado(?:livre|libre)|mlstatic|MLB[-_]?\d{6,}|og:title/i.test(t);
+            }
+            async function mlFetchTexto(url, ms) {
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 9000) : 0;
+                try {
+                    const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return await r.text();
+                } finally { if (timer) clearTimeout(timer); }
+            }
+            async function mlResolverLinkCurto(url) {
+                // Link curto de afiliado (meli.la, …/sec/…): resolve via rotas públicas sem chave,
+                // em sequência, até uma devolver a página do produto de verdade.
+                const enc = encodeURIComponent(url);
+                // 1) allorigins /get devolve JSON com conteúdo + URL final
+                try {
+                    const dados = await mlFetchJson('https://api.allorigins.win/get?url=' + enc, 10000);
+                    const conteudo = (dados && dados.contents) || '';
+                    const finalUrl = (dados && dados.status && dados.status.url) || '';
+                    if (mlConteudoUtil(conteudo)) {
+                        return { achado: mlExtrairId(finalUrl) || mlExtrairId(conteudo), og: mlOgDeHtml(conteudo) };
+                    }
+                    const achadoUrl = mlExtrairId(finalUrl);
+                    if (achadoUrl) return { achado: achadoUrl, og: mlOgDeHtml(conteudo) };
+                } catch (e) {}
+                // 2) proxies de leitura em sequência (timeout curto cada)
+                const rotas = [
+                    'https://api.allorigins.win/raw?url=' + enc,
+                    'https://r.jina.ai/' + url,
+                    'https://api.codetabs.com/v1/proxy?quest=' + enc,
+                    'https://corsproxy.io/?url=' + enc,
+                    'https://api.cors.lol/?url=' + enc,
+                    'https://proxy.corsfix.com/?' + url,
+                    'https://test.cors.workers.dev/?' + url
+                ];
+                let melhor = null;
+                for (const rota of rotas) {
+                    try {
+                        const conteudo = await mlFetchTexto(rota, 9000);
+                        if (!mlConteudoUtil(conteudo)) continue;
+                        const og = mlOgDeHtml(conteudo);
+                        const achado = mlExtrairId(conteudo);
+                        if (og.title || og.image || og.price) return { achado, og };
+                        if (achado && !melhor) melhor = { achado, og };
+                    } catch (e) {}
+                }
+                return melhor;
             }
             function mlCategoriaLocal(nomeCat, titulo) {
                 const t = ((nomeCat || '') + ' ' + (titulo || '')).toLowerCase();
@@ -5907,7 +5995,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const st = mlDetectState[ctx];
                 clearTimeout(st.timer);
                 if (!url) { window[c.store] = null; mlStatus(ctx, ''); c.refresh(); return; }
-                if (!mlExtrairId(url) && !/mercado(livre|libre)/i.test(url)) return;
+                if (!mlExtrairId(url) && !mlEhLinkML(url)) return;
                 st.timer = setTimeout(() => window.detectarLinkML(ctx, false), 700);
             };
             window.detectarLinkML = async function (ctx, forcar) {
@@ -5918,21 +6006,25 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (!forcar && st.last === url) return;
                 st.last = url;
                 const seq = ++st.seq;
+                const inicioDeteccao = Date.now();
                 mlSkeleton(ctx, true);
                 mlStatus(ctx, 'Detectando no Mercado Livre… título, preço, fotos e avaliação.');
                 let dados = null, og = null, erro = '';
                 try {
                     let achado = mlExtrairId(url);
-                    if (!achado && /mercado(livre|libre)/i.test(url)) {
+                    if (!achado && mlEhLinkML(url)) {
                         const resolvido = await mlResolverLinkCurto(url).catch(() => null);
                         if (resolvido) { achado = resolvido.achado; og = resolvido.og; }
                     }
                     if (achado) dados = await mlBuscarDados(achado).catch(() => null);
-                    if ((!dados || !dados.titulo) && /mercado(livre|libre)/i.test(url) && !og) {
+                    if ((!dados || !dados.titulo) && mlEhLinkML(url) && !og) {
                         const resolvido = await mlResolverLinkCurto(url).catch(() => null);
                         if (resolvido) og = resolvido.og;
                     }
                 } catch (e) { erro = 'O Mercado Livre não respondeu à leitura automática agora.'; }
+                if (seq !== st.seq) return;
+                const esperaSkeleton = 700 - (Date.now() - inicioDeteccao);
+                if (esperaSkeleton > 0) await new Promise(r => setTimeout(r, esperaSkeleton));
                 if (seq !== st.seq) return;
                 mlSkeleton(ctx, false);
                 if (og && (og.title || og.image || og.price)) {
