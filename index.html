@@ -3065,7 +3065,7 @@ window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())retur
 window.virtusCargoIcon=function(kind,size){size=size||14;var paths={
 'owner':'<path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle class="cargo-spark" cx="12" cy="2.6" r="1.3" fill="currentColor"/>',
 'admin':'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="cargo-check" d="m9 12 2 2 4-4.4" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-'verificado':'<path d="M12 2.8 14.4 4.7l3 .1.9 2.8 2.2 2-.9 2.8.9 2.8-2.2 2-.9 2.8-3 .1L12 21.2l-2.4-1.7-3-.1-.9-2.8-2.2-2 .9-2.8-.9-2.8 2.2-2 .9-2.8 3-.1L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="cargo-check" d="m8.5 12.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'verificado':'<path d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z" stroke="currentColor" stroke-width=".9" opacity=".45" stroke-linejoin="round"/><path class="cargo-check" d="M7.4 8.4 12 16.5 16.6 8.4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="cargo-spark" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z" fill="currentColor"/>',
 'influencer':'<path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="cargo-spark" cx="19.5" cy="4.5" r="1.2" fill="currentColor"/>',
 'criador':'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="cargo-spark" cx="19" cy="17" r="1.4" fill="currentColor"/>',
 'criador-pro':'<path d="M4 18 6 8l6 4 6-4 2 10H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="cargo-check" d="m9.3 14.6 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -3084,6 +3084,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 #virtusSeloConquista{position:fixed;inset:0;z-index:188;display:flex;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;background:radial-gradient(680px 440px at 50% 36%,rgba(103,255,134,.20),transparent 62%),radial-gradient(520px 380px at 85% 105%,rgba(16,184,60,.14),transparent 60%),rgba(3,6,4,.95);color:#f4f7f3;font-family:"Segoe UI",Arial,sans-serif;opacity:0;transition:opacity .22s ease;overflow:hidden}
 #virtusSeloConquista.aberto{opacity:1}
 #virtusSeloConquista.saindo{opacity:0;pointer-events:none}
+#virtusSeloConquista .vsc-confete{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#virtusSeloConquista .vsc-palco{z-index:2}
+#virtusSeloConquista .vsc-pular{z-index:4}
 #virtusSeloConquista .vsc-grid{position:absolute;inset:0;opacity:.45;background-image:linear-gradient(rgba(103,255,134,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(103,255,134,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
 #virtusSeloConquista .vsc-palco{position:relative;width:min(430px,100%);text-align:center}
 #virtusSeloConquista .vsc-cena{position:relative;width:min(238px,64vw);aspect-ratio:1;margin:0 auto;perspective:950px}
@@ -3095,18 +3098,24 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 #virtusSeloConquista .vsc-face svg{width:100%;height:100%;display:block}
 #virtusSeloConquista .vsc-verso{transform:rotateY(180deg)}
 #virtusSeloConquista .vsc-lustre{transform-box:fill-box;transform-origin:center;animation:vscLustre 1.6s ease both}
-#virtusSeloConquista .vsc-check{stroke-dasharray:16;stroke-dashoffset:16}
+#virtusSeloConquista .vsc-check{stroke-dasharray:22;stroke-dashoffset:22}
 #virtusSeloConquista .vsc-sombra{position:absolute;left:18%;right:18%;bottom:-16px;height:20px;border-radius:50%;background:radial-gradient(ellipse,rgba(103,255,134,.4),transparent 70%);animation:vscSombra 1.6s ease both}
 #virtusSeloConquista .vsc-flash{position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(103,255,134,.55) 34%,transparent 68%);opacity:0;pointer-events:none}
 #virtusSeloConquista .vsc-onda{position:absolute;inset:34px;border:3px solid rgba(103,255,134,.85);border-radius:50%;opacity:0;pointer-events:none}
 #virtusSeloConquista .vsc-onda2{border-color:rgba(255,209,102,.75)}
+#virtusSeloConquista .vsc-onda3{border-color:rgba(255,255,255,.55);border-width:2px}
+#virtusSeloConquista .vsc-raios{position:absolute;inset:-38%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(103,255,134,.13) 0deg 7deg,transparent 7deg 16deg);-webkit-mask-image:radial-gradient(circle,transparent 34%,#000 52%,transparent 72%);mask-image:radial-gradient(circle,transparent 34%,#000 52%,transparent 72%);opacity:0;pointer-events:none}
+#virtusSeloConquista.boom .vsc-raios{animation:vscRaios 2.6s ease-out both}
+#virtusSeloConquista .vsc-estrela{position:absolute;color:#ffd166;opacity:0;pointer-events:none;text-shadow:0 0 12px rgba(255,209,102,.9)}
+#virtusSeloConquista.boom .vsc-estrela{animation:vscEstrela 1.5s ease-out both;animation-delay:var(--d)}
 #virtusSeloConquista .vsc-part{position:absolute;left:50%;top:50%;border-radius:50%;opacity:0;pointer-events:none}
 #virtusSeloConquista .vsc-part.losango{border-radius:2px}
 #virtusSeloConquista.boom .vsc-moeda{animation:vscPouso .85s cubic-bezier(.2,1.35,.3,1) both}
 #virtusSeloConquista.boom .vsc-check{animation:vscCheck .55s .18s ease forwards}
 #virtusSeloConquista.boom .vsc-flash{animation:vscFlash .7s ease-out both}
 #virtusSeloConquista.boom .vsc-onda{animation:vscOnda 1s ease-out both}
-#virtusSeloConquista.boom .vsc-onda2{animation-delay:.14s}
+#virtusSeloConquista.boom .vsc-onda2{animation-delay:.16s}
+#virtusSeloConquista.boom .vsc-onda3{animation:vscOnda 1.25s .34s ease-out both}
 #virtusSeloConquista.boom .vsc-part{animation:vscPart .95s cubic-bezier(.12,.8,.24,1) both;animation-delay:var(--d)}
 #virtusSeloConquista .vsc-texto{margin-top:30px;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
 #virtusSeloConquista.boom .vsc-texto{opacity:1;transform:none;transition-delay:.3s}
@@ -3116,7 +3125,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 #virtusSeloConquista .vsc-sub strong{color:#f4f7f3}
 #virtusSeloConquista .vsc-nota{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#ffd166;text-transform:uppercase}
 #virtusSeloConquista .vsc-ver{margin-top:24px;border:0;border-radius:999px;padding:15px 30px;background:linear-gradient(135deg,#8dffab,#67ff86 45%,#10b83c);color:#07130b;font:900 15px inherit;cursor:pointer;box-shadow:0 16px 38px -12px rgba(103,255,134,.65);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s ease,transform .4s ease}
-#virtusSeloConquista.boom .vsc-ver{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s}
+#virtusSeloConquista.boom .vsc-ver{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s;animation:vscBotao 1.8s 1.1s ease-in-out infinite}
 #virtusSeloConquista .vsc-pular{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#d7e2da;border-radius:999px;padding:9px 16px;font:800 13px inherit;cursor:pointer}
 @keyframes vscGiro{0%{transform:rotateY(-50deg) rotateX(9deg) scale(.55);opacity:0}12%{opacity:1}55%{transform:rotateY(540deg) rotateX(-5deg) scale(1.02);opacity:1}82%{transform:rotateY(920deg) rotateX(3deg) scale(1.1);opacity:1}100%{transform:rotateY(1080deg) rotateX(0) scale(1.16);opacity:1}}
 @keyframes vscPouso{0%{transform:rotateY(1080deg) scale(1.24)}55%{transform:rotateY(1080deg) scale(.94)}78%{transform:rotateY(1080deg) scale(1.05)}100%{transform:rotateY(1080deg) scale(1)}}
@@ -3129,7 +3138,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 @keyframes vscOnda{0%{opacity:.95;transform:scale(.42)}100%{opacity:0;transform:scale(1.95)}}
 @keyframes vscPart{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(540deg) scale(.25)}}
 @keyframes vscCheck{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){#virtusSeloConquista .vsc-moeda,#virtusSeloConquista .vsc-anel,#virtusSeloConquista .vsc-anel2,#virtusSeloConquista .vsc-brilho,#virtusSeloConquista .vsc-sombra,#virtusSeloConquista .vsc-lustre{animation:none}#virtusSeloConquista.boom .vsc-moeda{animation:none}#virtusSeloConquista .vsc-part,#virtusSeloConquista .vsc-flash,#virtusSeloConquista .vsc-onda{display:none}#virtusSeloConquista .vsc-check{stroke-dashoffset:0}#virtusSeloConquista .vsc-texto,#virtusSeloConquista .vsc-ver{opacity:1;transform:none;transition:none;pointer-events:auto}}
+@keyframes vscRaios{0%{opacity:0;transform:rotate(0) scale(.7)}22%{opacity:1}100%{opacity:0;transform:rotate(64deg) scale(1.12)}}
+@keyframes vscEstrela{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1.25) rotate(70deg)}100%{opacity:0;transform:scale(.5) rotate(160deg) translateY(-16px)}}
+@keyframes vscBotao{0%,100%{box-shadow:0 16px 38px -12px rgba(103,255,134,.65)}50%{box-shadow:0 16px 48px -8px rgba(255,209,102,.75)}}
+@media(prefers-reduced-motion:reduce){#virtusSeloConquista .vsc-moeda,#virtusSeloConquista .vsc-anel,#virtusSeloConquista .vsc-anel2,#virtusSeloConquista .vsc-brilho,#virtusSeloConquista .vsc-sombra,#virtusSeloConquista .vsc-lustre{animation:none}#virtusSeloConquista.boom .vsc-moeda{animation:none}#virtusSeloConquista .vsc-part,#virtusSeloConquista .vsc-flash,#virtusSeloConquista .vsc-onda,#virtusSeloConquista .vsc-raios,#virtusSeloConquista .vsc-estrela,#virtusSeloConquista .vsc-confete{display:none}#virtusSeloConquista.boom .vsc-ver{animation:none}#virtusSeloConquista .vsc-check{stroke-dashoffset:0}#virtusSeloConquista .vsc-texto,#virtusSeloConquista .vsc-ver{opacity:1;transform:none;transition:none;pointer-events:auto}}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
@@ -6821,7 +6833,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             let memberSearchTimer = null;
             let memberSearchSeq = 0;
             function seloVerificado() {
-                return '<svg viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:-2px" aria-label="Verificado"><path fill="#67ff86" d="M12 1.8l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 11 2.3 8l3-1.2 1-3 3.2.3z"/><path fill="#07130b" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg>';
+                return '<svg viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:-2px" aria-label="Verificado"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(7,19,11,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#07130b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#07130b" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg>';
             }
             function buscarMembros(term) {
                 const box = $('memberSearchResults');
@@ -7109,7 +7121,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const open = '<svg class="role-anim-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" aria-hidden="true">';
                 if (planId === 'criador') return open + '<rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>';
                 if (planId === 'criador-pro') return open + '<path d="M4 18 6 8l6 4 6-4 2 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.3 14.6 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-                if (planId === 'verificado') return open + '<path d="M12 2.5 14.4 4.7l3.2-.4 1 3.1 2.9 1.4-1.3 3 1.3 3-2.9 1.4-1 3.1-3.2-.4L12 21.5l-2.4-2.2-3.2.4-1-3.1-2.9-1.4 1.3-3-1.3-3 2.9-1.4 1-3.1 3.2.4L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12.2 2.1 2.1 4-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                if (planId === 'verificado') return open + '<path d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z" stroke="currentColor" stroke-width=".9" opacity=".45" stroke-linejoin="round"/><path d="M7.4 8.4 12 16.5 16.6 8.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z" fill="currentColor"/></svg>';
                 return open + '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.6-3.4 4.3-5 7.5-5s5.9 1.6 7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
             }
             function socialPlanBadgeHtml(profile, compact) {
@@ -7290,7 +7302,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
             function verifiedSealHtml(size) {
                 size = size || 20;
-                return '<span class="ps-verifiedSeal" title="Verificado" aria-label="Verificado"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="#67ff86" d="M12 1.8l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 11 2.3 8l3-1.2 1-3 3.2.3z"/><path fill="#07130b" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>';
+                return '<span class="ps-verifiedSeal" title="Verificado" aria-label="Verificado"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(7,19,11,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#07130b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#07130b" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg></span>';
             }
             function psAvatarHtml(src, name, roleId, size, extraClass, idAttr, userId, ownerProfile) {
                 const meta = roleMeta(roleId);
@@ -8004,13 +8016,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function seloFaceHtml(verso) {
                 const gid = verso ? 'vscGradVerso' : 'vscGradFrente';
                 const centro = verso
-                    ? '<path d="M7.2 7l4.8 10L16.8 7" fill="none" stroke="#07130b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-                    : '<path class="vsc-check" d="M7.6 12.5l3 3 5.8-6.2" fill="none" stroke="#07130b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>';
+                    ? '<path d="M12 6.2 16.6 10.4 12 17.8 7.4 10.4Z" fill="rgba(255,255,255,.22)" stroke="#07130b" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.4 10.4h9.2M12 6.2 9.9 10.4 12 17.8l2.1-7.4L12 6.2" fill="none" stroke="#07130b" stroke-width=".9" opacity=".65" stroke-linejoin="round"/>'
+                    : '<path class="vsc-check" d="M7.4 8.4 12 16.5 16.6 8.4" fill="none" stroke="#07130b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z" fill="#07130b"/>';
                 return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">'
                     + '<stop offset="0" stop-color="#e6ffec"/><stop offset=".36" stop-color="#67ff86"/><stop offset=".72" stop-color="#10b83c"/><stop offset="1" stop-color="#0a7a2c"/></linearGradient></defs>'
-                    + '<path fill="url(#' + gid + ')" stroke="rgba(255,209,102,.65)" stroke-width=".45" d="M12 1.8l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 11 2.3 8l3-1.2 1-3 3.2.3z"/>'
-                    + '<circle cx="12" cy="12" r="7.1" fill="none" stroke="rgba(7,19,11,.28)" stroke-width=".7"/>'
-                    + '<circle cx="12" cy="12" r="6.2" fill="rgba(255,255,255,.14)"/>'
+                    + '<path fill="url(#' + gid + ')" stroke="rgba(255,209,102,.8)" stroke-width=".5" stroke-linejoin="round" d="M12 1.6 20.6 6.6v10.8L12 22.4 3.4 17.4V6.6Z"/>'
+                    + '<path fill="rgba(255,255,255,.13)" stroke="rgba(7,19,11,.3)" stroke-width=".7" stroke-linejoin="round" d="M12 4.3 18 7.8v8.4L12 19.7 6 16.2V7.8Z"/>'
                     + '<ellipse class="vsc-lustre" cx="9" cy="7.4" rx="5.4" ry="2.1" fill="rgba(255,255,255,.55)"/>'
                     + centro + '</svg>';
             }
@@ -8021,11 +8032,13 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 seloMarcarVisto(profile.userId, selo.id);
                 const reduzido = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
                 const giroMs = reduzido ? 90 : 1600;
-                const cores = ['#67ff86', '#ffd166', '#ffffff', '#10b83c', '#b8ffc9'];
+                const cores = selo.id.indexOf('social') > -1 || selo.id === 'criador' || selo.id === 'criador-pro'
+                    ? ['#ff4d8d', '#a855f7', '#22d3ee', '#ffd166', '#ffffff', '#67ff86']
+                    : ['#67ff86', '#ffd166', '#ffffff', '#10b83c', '#b8ffc9', '#ffb35c'];
                 let particulas = '';
-                for (let i = 0; i < 30; i++) {
-                    const angulo = (i * 12 + ((i * 37) % 40) - 20) * Math.PI / 180;
-                    const dist = 118 + ((i * 53) % 112);
+                for (let i = 0; i < 42; i++) {
+                    const angulo = (i * 8.57 + ((i * 37) % 40) - 20) * Math.PI / 180;
+                    const dist = 118 + ((i * 53) % 128);
                     const tam = 6 + (i % 4) * 2;
                     particulas += '<span class="vsc-part' + (i % 3 === 0 ? ' losango' : '') + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + cores[i % cores.length]
                         + ';--tx:' + Math.round(Math.cos(angulo) * dist) + 'px;--ty:' + Math.round(Math.sin(angulo) * dist) + 'px;--d:' + ((i % 6) * 18) + 'ms"></span>';
@@ -8035,11 +8048,16 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 overlay.setAttribute('role', 'dialog');
                 overlay.setAttribute('aria-modal', 'true');
                 overlay.setAttribute('aria-label', selo.nome + ' liberado');
-                overlay.innerHTML = '<span class="vsc-grid" aria-hidden="true"></span>'
+                let estrelas = '';
+                const posEstrelas = [[6, 12], [88, 9], [14, 78], [92, 72], [4, 46], [96, 42], [24, 4], [76, 92]];
+                posEstrelas.forEach((pos, i) => {
+                    estrelas += '<span class="vsc-estrela" style="left:' + pos[0] + '%;top:' + pos[1] + '%;font-size:' + (15 + (i % 3) * 7) + 'px;--d:' + (i * 130) + 'ms">✦</span>';
+                });
+                overlay.innerHTML = '<span class="vsc-grid" aria-hidden="true"></span><canvas class="vsc-confete" aria-hidden="true"></canvas>' + estrelas
                     + '<button type="button" class="vsc-pular">Pular</button>'
                     + '<div class="vsc-palco"><div class="vsc-cena" aria-hidden="true">'
-                    + '<span class="vsc-brilho"></span><span class="vsc-anel"></span><span class="vsc-anel2"></span>'
-                    + '<span class="vsc-flash"></span><span class="vsc-onda"></span><span class="vsc-onda vsc-onda2"></span>'
+                    + '<span class="vsc-raios"></span><span class="vsc-brilho"></span><span class="vsc-anel"></span><span class="vsc-anel2"></span>'
+                    + '<span class="vsc-flash"></span><span class="vsc-onda"></span><span class="vsc-onda vsc-onda2"></span><span class="vsc-onda vsc-onda3"></span>'
                     + particulas
                     + '<div class="vsc-moeda"><span class="vsc-face">' + seloFaceHtml(false) + '</span><span class="vsc-face vsc-verso">' + seloFaceHtml(true) + '</span></div>'
                     + '<span class="vsc-sombra"></span></div>'
@@ -8051,9 +8069,112 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 document.body.appendChild(overlay);
                 const timers = [];
                 let fechado = false;
+                let confeteRaf = 0;
+                let confeteResize = null;
+                function pararConfete() {
+                    if (confeteRaf) window.cancelAnimationFrame(confeteRaf);
+                    confeteRaf = 0;
+                    if (confeteResize) window.removeEventListener('resize', confeteResize);
+                    confeteResize = null;
+                }
+                function dispararConfete() {
+                    const canvas = overlay.querySelector('.vsc-confete');
+                    if (!canvas || !canvas.getContext) return;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                    let largura = 0;
+                    let altura = 0;
+                    function dimensionar() {
+                        largura = overlay.clientWidth || window.innerWidth;
+                        altura = overlay.clientHeight || window.innerHeight;
+                        canvas.width = Math.round(largura * dpr);
+                        canvas.height = Math.round(altura * dpr);
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    }
+                    dimensionar();
+                    confeteResize = dimensionar;
+                    window.addEventListener('resize', confeteResize);
+                    const pecas = [];
+                    const teto = largura < 480 ? 130 : 180;
+                    function explosao(x, y, qtd, forca, espalha, baseAngulo) {
+                        for (let i = 0; i < qtd && pecas.length < teto; i++) {
+                            const ang = baseAngulo + (Math.random() - .5) * espalha;
+                            const vel = forca * (.45 + Math.random() * .75);
+                            pecas.push({
+                                x, y,
+                                vx: Math.cos(ang) * vel,
+                                vy: Math.sin(ang) * vel,
+                                tam: 5 + Math.random() * 7,
+                                cor: cores[(Math.random() * cores.length) | 0],
+                                rot: Math.random() * Math.PI,
+                                vr: (Math.random() - .5) * .32,
+                                forma: i % 4,
+                                vida: 1,
+                                queda: .55 + Math.random() * .8
+                            });
+                        }
+                    }
+                    function chuva(qtd) {
+                        for (let i = 0; i < qtd && pecas.length < teto; i++) {
+                            pecas.push({
+                                x: Math.random() * largura,
+                                y: -16 - Math.random() * altura * .25,
+                                vx: (Math.random() - .5) * 1.4,
+                                vy: 1.2 + Math.random() * 2.2,
+                                tam: 5 + Math.random() * 7,
+                                cor: cores[(Math.random() * cores.length) | 0],
+                                rot: Math.random() * Math.PI,
+                                vr: (Math.random() - .5) * .28,
+                                forma: i % 4,
+                                vida: 1,
+                                queda: .35 + Math.random() * .55
+                            });
+                        }
+                    }
+                    const cx = largura / 2;
+                    const cy = altura * .36;
+                    explosao(cx, cy, 64, 10.5, Math.PI * 2, -Math.PI / 2);
+                    timers.push(window.setTimeout(() => { explosao(largura * .06, altura * .92, 34, 13, 1.05, -Math.PI / 2.7); explosao(largura * .94, altura * .92, 34, 13, 1.05, -Math.PI / 1.55); }, 340));
+                    timers.push(window.setTimeout(() => chuva(46), 760));
+                    timers.push(window.setTimeout(() => explosao(cx, cy, 40, 8.5, Math.PI * 2, -Math.PI / 2), 1350));
+                    let ultimo = performance.now();
+                    function quadro(agora) {
+                        if (fechado) return;
+                        const dt = Math.min((agora - ultimo) / 16.7, 2.4);
+                        ultimo = agora;
+                        ctx.clearRect(0, 0, largura, altura);
+                        for (let i = pecas.length - 1; i >= 0; i--) {
+                            const pc = pecas[i];
+                            pc.vy += .16 * pc.queda * dt;
+                            pc.vx *= Math.pow(.985, dt);
+                            pc.vy *= Math.pow(.992, dt);
+                            pc.x += pc.vx * dt + Math.sin((agora / 280) + i) * .55 * dt;
+                            pc.y += pc.vy * dt;
+                            pc.rot += pc.vr * dt;
+                            if (pc.y > altura - 26) pc.vida -= .035 * dt;
+                            if (pc.vida <= 0 || pc.y > altura + 30) { pecas.splice(i, 1); continue; }
+                            ctx.save();
+                            ctx.globalAlpha = Math.max(pc.vida, 0);
+                            ctx.translate(pc.x, pc.y);
+                            ctx.rotate(pc.rot);
+                            ctx.fillStyle = pc.cor;
+                            const achata = Math.abs(Math.sin(agora / 190 + i * 1.7));
+                            if (pc.forma === 0) ctx.fillRect(-pc.tam / 2, -pc.tam / 4, pc.tam, Math.max(pc.tam * achata, 1.6));
+                            else if (pc.forma === 1) { ctx.beginPath(); ctx.arc(0, 0, pc.tam / 2.6, 0, Math.PI * 2); ctx.fill(); }
+                            else if (pc.forma === 2) ctx.fillRect(-pc.tam / 2, -pc.tam / 2, pc.tam, pc.tam);
+                            else { ctx.beginPath(); ctx.moveTo(0, -pc.tam / 2); ctx.lineTo(pc.tam / 2, pc.tam / 2); ctx.lineTo(-pc.tam / 2, pc.tam / 2); ctx.closePath(); ctx.fill(); }
+                            ctx.restore();
+                        }
+                        if (pecas.length) confeteRaf = window.requestAnimationFrame(quadro);
+                        else pararConfete();
+                    }
+                    confeteRaf = window.requestAnimationFrame(quadro);
+                }
                 function fechar() {
                     if (fechado) return;
                     fechado = true;
+                    pararConfete();
                     timers.forEach(t => window.clearTimeout(t));
                     document.removeEventListener('keydown', aoTeclar, true);
                     overlay.classList.add('saindo');
@@ -8079,9 +8200,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     overlay.classList.add('boom');
                     const pular = overlay.querySelector('.vsc-pular');
                     if (pular) pular.textContent = 'Fechar';
-                    if (!reduzido && navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
+                    if (!reduzido) {
+                        dispararConfete();
+                        if (navigator.vibrate) { try { navigator.vibrate([45, 55, 35, 55, 95]); } catch (e) {} }
+                    }
                 }, giroMs));
-                timers.push(window.setTimeout(fechar, giroMs + (reduzido ? 3000 : 2900)));
+                timers.push(window.setTimeout(fechar, giroMs + (reduzido ? 3000 : 3700)));
                 return true;
             }
             function verificarSeloConquista(profile, jaNoPerfil) {
@@ -9418,7 +9542,7 @@ function photo(p){return window.virtusFotoPerfil(p);}
 function username(p){return String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';}
 function roleInfo(p){if(p&&p.userId==='cliente-teste')return ['Usuário','#a7b0ab'];var r={owner:['Fundador','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
 function planOf(p){if(!p)return null;if(p.userId==='cliente-teste')return 'cliente';if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'revendedor-pro';var m={comprador:'cliente',reels:'cliente',pro:'revendedor-pro'};var pl=m[p.plan]||p.plan;return ['cliente','revendedor','revendedor-pro'].indexOf(pl)>-1?pl:null;}
-function seal(p){if(!p)return '';var out='';if(p.userId!=='cliente-teste'&&(p.role==='owner'||p.role==='verificado'||p.role==='admin'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro'))out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg></span>';
+function seal(p){if(!p)return '';var out='';if(p.userId!=='cliente-teste'&&(p.role==='owner'||p.role==='verificado'||p.role==='admin'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro'))out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(4,20,10,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#04140a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#04140a" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg></span>';
  var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);out+=socialPill(p);return out;}
 function avatarHtml(p,cls){return '<span class="vsoc-ring '+(cls||window.virtusStoryEstado(p&&p.userId))+'" style="display:block"><img src="'+esc(photo(p))+'" alt=""></span>';}
 function cleanId(v){var id=String(v==null?'':v).trim().slice(0,80);return id&&id!=='__proto__'&&id!=='constructor'&&id!=='prototype'&&!/\s/.test(id)?id:'';}
@@ -9571,7 +9695,7 @@ var vsocGradSeq=0;
 function socialPlanBigIcon(id){vsocGradSeq++;var gid='vsocVerifGrad'+vsocGradSeq;
  var clapper='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="m3.5 9 1.8-4.2A1.6 1.6 0 0 1 7.2 3.9L20 6.6a1.6 1.6 0 0 1 1.2 2L20.4 9"/><path d="m7.5 4.6 2.4 4M12.5 5.6l2.4 3.9M17.5 6.6l2 3.2"/><path d="m10.2 12.2 4.6 2.6-4.6 2.6Z" fill="currentColor" stroke="none"/></svg>';
  if(id==='criador'||id==='criador-pro')return clapper;
- if(id==='verificado')return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".4" stop-color="#a855f7"/><stop offset=".75" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><path fill="url(#'+gid+')" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#fff" d="m10.6 15.8-2.5-2.5 1.3-1.3 1.2 1.2 4.2-4.2 1.3 1.3Z"/></svg>';
+ if(id==='verificado')return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".4" stop-color="#a855f7"/><stop offset=".75" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><path fill="url(#'+gid+')" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#fff" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg>';
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.6" cy="11" r="2.1"/><path d="M5.8 16.6c.6-1.5 1.6-2.2 2.8-2.2s2.2.7 2.8 2.2M14.5 9.5h4M14.5 13h4"/></svg>';}
 function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=socialPlanOf(me());var rank=socialRank(me());
  var meta={gratuito:['1º · Gratuito','Básico','ID Unificado Virtus Shop'],criador:['2º · Criador de Conteúdo','Crescimento','✦ Selo de Criador'],'criador-pro':['3º · Criador Pro','Popular','✦ Selo Autenticado Pro'],verificado:['4º · Verificado','Mais Completo','✓ Selo Verificado Virtus Social']};
