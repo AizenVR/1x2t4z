@@ -33,6 +33,7 @@ var decoy=el('virtusDecoy');if(decoy&&decoy.style.display!=='none'&&decoy.style.
 if(el('skeletonOverlay'))return 'skeleton';
 if(el('virtusSeloConquista'))return 'selo';
 if(comOpen('virtusAreaLoading'))return 'transicao';
+if(comOpen('vsocCamera'))return 'socialCamera';
 if(comOpen('vsocStoryViewer'))return 'story';
 if(aberto('planSubscribeModal'))return 'plano';
 if(comOpen('vsocSheetModal'))return 'socialSheet';
@@ -9227,6 +9228,78 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 @keyframes vsocPop{0%{transform:scale(.4);opacity:0}35%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
 .vsoc-badge{display:inline-flex;vertical-align:-2px;margin-left:4px}
 .vsoc-actrow{display:flex;gap:11px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(142,255,161,.08);font-size:14px}
+#vsocCamera{position:fixed;inset:0;background:#000;color:#fff;display:none;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;touch-action:pan-y}
+#vsocCamera.open{display:flex}
+#vsocCamVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#vsocCamVideo.espelho{transform:scaleX(-1)}
+.vsoc-cam-shade{position:absolute;left:0;right:0;height:150px;pointer-events:none;z-index:2}
+.vsoc-cam-shade.top{top:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.vsoc-cam-shade.bottom{bottom:0;height:230px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+#vsocCamGrid{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+#vsocCamGrid.on{display:block}
+#vsocCamFlashFx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8;transition:opacity .35s}
+.vsoc-cam-top{position:relative;z-index:5;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 6px}
+.vsoc-cam-btn{background:none;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;padding:0;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.vsoc-cam-btn svg{width:29px;height:29px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.vsoc-cam-btn:active{transform:scale(.9)}
+.vsoc-cam-btn.on{color:#ffd166}
+.vsoc-cam-btn .risco{display:block}
+.vsoc-cam-btn.on .risco{display:none}
+#vsocCamFlash{justify-self:center}
+#vsocCamGear{justify-self:end}
+.vsoc-cam-tools{position:absolute;z-index:5;left:14px;top:44%;transform:translateY(-50%);display:flex;flex-direction:column;gap:22px;align-items:center}
+.vsoc-cam-tool{background:none;border:0;color:#fff;cursor:pointer;font:800 21px inherit;display:grid;place-items:center;width:44px;height:44px;padding:0;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.vsoc-cam-tool svg{width:27px;height:27px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))}
+.vsoc-cam-tool.on{color:#67ff86}
+.vsoc-cam-tool:active{transform:scale(.9)}
+.vsoc-cam-extra{display:none;flex-direction:column;gap:18px;align-items:center}
+.vsoc-cam-extra.open{display:flex}
+.vsoc-cam-extra .vsoc-cam-tool{font-size:12px;font-weight:900}
+#vsocCamTextWrap{position:absolute;z-index:6;left:18px;right:18px;top:38%;display:none}
+#vsocCamTextWrap.open{display:block}
+#vsocCamText{width:100%;box-sizing:border-box;background:rgba(0,0,0,.35);border:0;border-radius:14px;color:#fff;font:900 26px inherit;text-align:center;padding:12px;outline:none;text-shadow:0 2px 12px #000}
+#vsocCamText::placeholder{color:rgba(255,255,255,.75)}
+#vsocCamRec{position:absolute;z-index:6;top:calc(74px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;background:rgba(0,0,0,.55);border-radius:999px;padding:6px 14px;font-weight:900;font-size:14px}
+#vsocCamRec.on{display:flex}
+#vsocCamRec i{width:10px;height:10px;border-radius:50%;background:#ff3b4e;animation:vsocCamBlink 1s infinite}
+@keyframes vsocCamBlink{50%{opacity:.25}}
+#vsocCamCount{position:absolute;z-index:7;inset:0;display:none;place-items:center;font-size:110px;font-weight:900;text-shadow:0 6px 40px #000;pointer-events:none}
+#vsocCamCount.on{display:grid}
+.vsoc-cam-bottom{position:relative;z-index:5;margin-top:auto;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+#vsocCamHint{text-align:center;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 2px 8px #000;margin:0 0 8px;min-height:16px}
+.vsoc-cam-filtros{display:flex;justify-content:center;gap:14px;margin-bottom:12px}
+.vsoc-cam-filtro{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;position:relative}
+.vsoc-cam-filtro.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.vsoc-cam-filtro span{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 5px #000;white-space:nowrap}
+.vsoc-cam-captura{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:18px}
+#vsocCamGallery{justify-self:start;width:52px;height:52px;border-radius:13px;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.12);cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#fff}
+#vsocCamGallery img{width:100%;height:100%;object-fit:cover;display:none}
+#vsocCamGallery svg{width:26px;height:26px}
+#vsocCamCapture{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:#fff;cursor:pointer;padding:0;position:relative;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+#vsocCamCapture::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff;transition:background .15s,border-radius .2s}
+#vsocCamCapture:active{transform:scale(.94)}
+#vsocCamCapture.gravando::after{background:#ff3b4e;border-radius:22%}
+#vsocCamCapture:disabled{opacity:.45}
+#vsocCamFlip{justify-self:end}
+.vsoc-cam-modos{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding:16px 42vw 4px;scroll-snap-type:x mandatory}
+.vsoc-cam-modos::-webkit-scrollbar{display:none}
+.vsoc-cam-modo{flex:0 0 auto;background:none;border:0;color:rgba(255,255,255,.62);font:900 13px inherit;letter-spacing:.14em;cursor:pointer;padding:6px 2px;scroll-snap-align:center;text-shadow:0 2px 8px #000}
+.vsoc-cam-modo.on{color:#fff}
+.vsoc-cam-modo small{display:block;font-size:8.5px;letter-spacing:.08em;color:#ffb35c;margin-top:2px}
+#vsocCamFallback{position:absolute;z-index:6;inset:0;display:none;place-items:center;padding:26px;background:radial-gradient(120% 90% at 50% 0%,#14241a,#040705 70%)}
+#vsocCamFallback.open{display:grid}
+.vsoc-cam-fbcard{max-width:360px;text-align:center}
+.vsoc-cam-fbcard h3{margin:0 0 8px;font-size:21px}
+.vsoc-cam-fbcard p{color:#aebbb2;line-height:1.55;font-size:14px;margin:0 0 18px}
+.vsoc-cam-fbcard button{display:block;width:100%;margin-top:10px;border-radius:14px;padding:14px;font:900 15px inherit;cursor:pointer;border:1px solid rgba(103,255,134,.4);background:#101a12;color:#67ff86}
+.vsoc-cam-fbcard button.primary{background:linear-gradient(90deg,#67ff86,#10b83c);color:#04140a;border:0}
+#vsocCamSettings{position:absolute;z-index:7;top:calc(66px + env(safe-area-inset-top));right:14px;display:none;flex-direction:column;gap:4px;background:rgba(8,12,9,.94);border:1px solid rgba(142,255,161,.3);border-radius:18px;padding:10px;min-width:216px}
+#vsocCamSettings.open{display:flex}
+#vsocCamSettings button{background:none;border:0;color:#f4f7f3;text-align:left;padding:11px 10px;border-radius:11px;font:800 14px inherit;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+#vsocCamSettings button:active{background:rgba(103,255,134,.12)}
+#vsocCamSettings b{color:#67ff86}
+@media(prefers-reduced-motion:reduce){#vsocCamRec i{animation:none}#vsocCamCapture{transition:none}}
+
 </style>
 <style id="virtusSocialPlansCss">
 .vsoc-planpill{display:inline-flex;align-items:center;gap:4px;margin-left:5px;padding:2px 8px;border-radius:999px;border:1px solid;font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
@@ -9362,6 +9435,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 #virtusSocialApp{z-index:130}
 .vsoc-modal{z-index:140}
 #vsocStoryViewer{z-index:150}
+#vsocCamera{z-index:160}
 #toast{z-index:190}
 #skeletonOverlay{z-index:200}
 .vm-sheet-card{max-height:86vh;max-height:86dvh;box-sizing:border-box}
@@ -9519,6 +9593,52 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 <div class="vsoc-modal" id="vsocCreateModal"><div class="vsoc-sheet" id="vsocCreateSheet"></div></div>
 <div class="vsoc-modal" id="vsocSheetModal"><div class="vsoc-sheet" id="vsocSheetContent"></div></div>
 <div id="vsocStoryViewer"></div>
+<div id="vsocCamera" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Câmera do Virtus Social">
+<video id="vsocCamVideo" autoplay muted playsinline></video>
+<div id="vsocCamGrid"></div>
+<div class="vsoc-cam-shade top"></div>
+<div class="vsoc-cam-shade bottom"></div>
+<div id="vsocCamFlashFx"></div>
+<div class="vsoc-cam-top">
+<button type="button" class="vsoc-cam-btn" aria-label="Fechar câmera" onclick="window.vsocFecharCamera()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button type="button" class="vsoc-cam-btn" id="vsocCamFlash" aria-label="Flash" onclick="window.vsocCamFlash()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/><path class="risco" d="M4 4l16 16"/></svg></button>
+<button type="button" class="vsoc-cam-btn" id="vsocCamGear" aria-label="Configurações da câmera" onclick="window.vsocCamConfig()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
+</div>
+<div id="vsocCamSettings"></div>
+<div class="vsoc-cam-tools">
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolText" aria-label="Adicionar texto" onclick="window.vsocCamTexto()">Aa</button>
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolLoop" aria-label="Gravação contínua por toque" onclick="window.vsocCamContinuo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18.6 6.6c2.4 0 3.9 2.4 3.9 5.4s-1.5 5.4-3.9 5.4c-4.8 0-8.4-10.8-13.2-10.8C3 6.6 1.5 9 1.5 12s1.5 5.4 3.9 5.4c4.8 0 8.4-10.8 13.2-10.8Z"/></svg></button>
+<button type="button" class="vsoc-cam-tool" aria-label="Trocar filtro" onclick="window.vsocCamFiltro()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 4.5 5 5L8 21H3v-5Z"/><path d="m12.5 6.5 5 5"/><path d="M18 2.5v2M20.5 5h-2M5.5 3.5v2M8 6H6"/></svg></button>
+<div class="vsoc-cam-extra" id="vsocCamExtra">
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolGrid" aria-label="Grade" onclick="window.vsocCamOpcao('grade')">GRADE</button>
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolTimer" aria-label="Temporizador" onclick="window.vsocCamOpcao('timer')">3s</button>
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolMirror" aria-label="Espelhar" onclick="window.vsocCamOpcao('espelho')">ESPELHO</button>
+</div>
+<button type="button" class="vsoc-cam-tool" id="vsocCamToolExpand" aria-label="Mais ferramentas" onclick="window.vsocCamExpandir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+</div>
+<div id="vsocCamTextWrap"><input id="vsocCamText" maxlength="80" placeholder="Escreva algo…" aria-label="Texto na foto ou vídeo"></div>
+<div id="vsocCamRec"><i></i><span id="vsocCamRecTime">0:00</span></div>
+<div id="vsocCamCount"></div>
+<div id="vsocCamFallback"><div class="vsoc-cam-fbcard">
+<h3>Câmera indisponível</h3>
+<p id="vsocCamMsg">Sem permissão ou sem câmera neste aparelho. Você pode escolher da galeria ou colar uma URL — nada fica travado.</p>
+<button type="button" class="primary" onclick="window.vsocCamGaleria()">Abrir galeria</button>
+<button type="button" onclick="window.vsocCamTentar()">Tentar câmera de novo</button>
+<button type="button" onclick="window.vsocCamFallbackUpload()">Usar upload / URL</button>
+</div></div>
+<div class="vsoc-cam-bottom">
+<p id="vsocCamHint"></p>
+<div class="vsoc-cam-filtros" id="vsocCamFiltros"></div>
+<div class="vsoc-cam-captura">
+<button type="button" id="vsocCamGallery" aria-label="Abrir galeria" onclick="window.vsocCamGaleria()"><img id="vsocCamGalleryImg" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg></button>
+<button type="button" id="vsocCamCapture" aria-label="Capturar"></button>
+<button type="button" class="vsoc-cam-btn" id="vsocCamFlip" aria-label="Trocar câmera" onclick="window.vsocCamVirar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8A8.5 8.5 0 0 0 5.6 5.6L4 7"/><path d="M4 3.5V7h3.5"/><path d="M3.5 16a8.5 8.5 0 0 0 14.9 2.4L20 17"/><path d="M20 20.5V17h-3.5"/></svg></button>
+</div>
+<div class="vsoc-cam-modos" id="vsocCamModos"></div>
+</div>
+<input type="file" id="vsocCamFile" accept="image/*,video/*" style="display:none" onchange="window.vsocCamArquivo(this)">
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -9860,7 +9980,7 @@ window.vsocBuscar=function(q){exploreQ=q;renderExplore();};
 window.abrirVirtusSocial=function(){syncContaSocial();var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><div class="vsoc-skel"></div><div class="vsoc-skel"></div></div>';
  setTimeout(function(){view='inicio';render();},450);};
-window.fecharVirtusSocial=function(){window.vsocFecharGaveta();window.vsocFecharSheet();var criar=$('vsocCreateModal');if(criar)criar.classList.remove('open');storyCtx=null;clearTimeout(storyTimer);var viewer=$('vsocStoryViewer');if(viewer){viewer.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();});viewer.classList.remove('open');viewer.innerHTML='';}var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
+window.fecharVirtusSocial=function(){vsocFecharCamera(true);window.vsocFecharGaveta();window.vsocFecharSheet();var criar=$('vsocCreateModal');if(criar)criar.classList.remove('open');storyCtx=null;clearTimeout(storyTimer);var viewer=$('vsocStoryViewer');if(viewer){viewer.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();});viewer.classList.remove('open');viewer.innerHTML='';}var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
  if(reelObserver){reelObserver.disconnect();reelObserver=null;}document.querySelectorAll('.vsoc-reel video').forEach(function(v){v.pause();});};
 function pushActivity(d,type,to,text){if(to===meId())return;d.activity.push({id:uid('act'),type:type,from:meId(),to:to,text:text||'',at:Date.now()});d.activity=d.activity.slice(-200);}
 window.vsocReelSom=function(btn){reelMuted=!reelMuted;document.querySelectorAll('.vsoc-reel video').forEach(function(v){v.muted=reelMuted;});
@@ -10020,9 +10140,9 @@ window.vsocStoryNav=function(dir){if(!storyCtx)return;storyCtx.index+=dir;showSt
 window.vsocFecharStory=function(){storyCtx=null;clearTimeout(storyTimer);var v=$('vsocStoryViewer');v.classList.remove('open');v.innerHTML='';render();};
  
 function canReel(){return canCreateContent();}  
-window.vsocAbrirCriar=function(type){pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};
- if(type){createType=type;createStep=(type==='destaque'?'detalhes':'midia');}else{createStep='tipo';}
- renderCreate();$('vsocCreateModal').classList.add('open');};
+window.vsocAbrirCriar=function(type){window.__vsocAposArquivo=null;pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};
+ if(type==='destaque'||((type==='post'||type==='reel')&&!canCreateContent())){createType=type;createStep=type==='destaque'?'detalhes':'midia';renderCreate();$('vsocCreateModal').classList.add('open');return;}
+ window.vsocAbrirCamera(type||'story');};
 function createTitle(){return createType==='post'?'Nova publicação':createType==='reel'?'Novo reel':createType==='story'?'Novo story':'Novo destaque';}
 function createHead(nextLabel,nextFn){return '<div class="vsoc-create-head"><button type="button" class="vsoc-create-back" aria-label="Voltar" onclick="window.vsocCreateBack()">‹</button><h3>'+createTitle()+'</h3>'
  +(nextLabel?'<button type="button" class="vsoc-create-next" onclick="'+nextFn+'">'+nextLabel+'</button>':'<span style="width:34px"></span>')+'</div>';}
@@ -10064,7 +10184,7 @@ function renderCreate(){
    +'<div class="vsoc-create-stage'+(vertical?' vertical':'')+'"><div class="vsoc-create-empty" id="vsocCreateEmpty"><b>'+(vertical?'Formato vertical':'Formato quadrado')+'</b>Escolha da galeria, tire uma foto ou cole uma URL.</div>'
    +'<img id="vsocPreviewImg" alt=""><video id="vsocPreviewVid" controls playsinline></video></div>'
    +'<div class="vsoc-create-actions"><label>Galeria<input type="file" accept="image/*,video/*" style="display:none" onchange="window.vsocFile(this)"></label>'
-   +'<label>Câmera<input type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="window.vsocFile(this)"></label></div>'
+   +'<label onclick="window.vsocAbrirCamera()">Câmera</label></div>'
    +'<input class="vsoc-field" id="vsocUrl" placeholder="…ou cola a URL da foto/vídeo" value="'+esc(createDraft.url)+'" oninput="window.vsocUrl(this.value)">'
    +'<p class="vsoc-sub">Fotos grandes são comprimidas para caber no navegador. Vídeo até 3 MB — maior que isso, use uma URL.</p>';
   showPreview();return;}
@@ -10077,7 +10197,7 @@ function renderCreate(){
   +'<div class="vsoc-create-opt"><span>Marcar pessoas</span><input id="vsocPeople" maxlength="120" placeholder="@membro" value="'+esc(createDraft.people)+'"></div>'
   +'<div class="vsoc-create-opt"><span>Adicionar localização</span><input id="vsocLocation" maxlength="80" placeholder="Cidade, lugar…" value="'+esc(createDraft.location)+'"></div>'
   +'<button type="button" class="vsoc-publish" style="margin-top:16px" onclick="window.vsocPublicar()">Compartilhar</button>';}
-window.vsocCreateType=function(t){createType=t;pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};createStep=(t==='destaque'?'detalhes':'midia');renderCreate();};
+window.vsocCreateType=function(t){createType=t;pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};if(t==='destaque'||((t==='post'||t==='reel')&&!canCreateContent())){createStep=t==='destaque'?'detalhes':'midia';renderCreate();return;}window.vsocAbrirCamera(t);};
 window.vsocIrPlanos=function(){$('vsocCreateModal').classList.remove('open');view='planos';render();$('vsocMain').scrollTop=0;};
 function showPreview(){var img=$('vsocPreviewImg'),vid=$('vsocPreviewVid'),empty=$('vsocCreateEmpty');if(!img||!vid)return;
  if(!pendingMedia){img.style.display='none';vid.style.display='none';if(empty)empty.style.display='block';return;}
@@ -10091,14 +10211,14 @@ window.vsocFile=function(input){var file=input.files&&input.files[0];if(!file)re
  if(['video/mp4','video/webm','video/quicktime','image/png','image/jpeg','image/gif','image/webp'].indexOf(file.type)<0){toast('Arquivo inválido: usa imagem jpg, png, webp ou gif, ou vídeo mp4, webm ou mov.');input.value='';return;}
  if(file.type==='image/gif'&&socialRank(me())<3){toast('GIF é do Criador Pro (R$ 4,99). Usa imagem ou vídeo comum, ou assina o Pro.');input.value='';return;}
  if(file.type.indexOf('video/')===0){if(file.size>3*1024*1024){toast('Vídeo grande demais para guardar no navegador ('+Math.round(file.size/1048576)+' MB). Usa um vídeo curto ou cola uma URL.');input.value='';return;}
-  var r=new FileReader();r.onload=function(){pendingMedia={src:r.result,type:'video'};showPreview();};r.readAsDataURL(file);return;}
+  var r=new FileReader();r.onload=function(){pendingMedia={src:r.result,type:'video'};showPreview();if(window.__vsocAposArquivo)window.__vsocAposArquivo();};r.readAsDataURL(file);return;}
  if(file.type==='image/gif'){if(file.size>2*1024*1024){toast('GIF grande demais para guardar no navegador. Use até 2 MB ou cole uma URL.');input.value='';return;}
-  var rg=new FileReader();rg.onload=function(){pendingMedia={src:rg.result,type:'image'};showPreview();};rg.readAsDataURL(file);return;}
+  var rg=new FileReader();rg.onload=function(){pendingMedia={src:rg.result,type:'image'};showPreview();if(window.__vsocAposArquivo)window.__vsocAposArquivo();};rg.readAsDataURL(file);return;}
  var img=new Image();var url=URL.createObjectURL(file);
  img.onload=function(){var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
   var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-  pendingMedia={src:c.toDataURL('image/jpeg',0.82),type:'image'};showPreview();};
+  pendingMedia={src:c.toDataURL('image/jpeg',0.82),type:'image'};showPreview();if(window.__vsocAposArquivo)window.__vsocAposArquivo();};
  img.onerror=function(){pendingMedia=null;input.value='';showPreview();toast('Não consegui ler essa imagem. Arquivo inválido ou corrompido.');};img.src=url;};
 window.vsocPublicar=function(){var d=data();
  if(createType==='destaque'&&!canCreateContent()){toast('No Plano Gratuito não dá para criar Destaque. O Plano Criador libera Destaques.');window.vsocIrPlanos();return;}
@@ -10123,7 +10243,105 @@ window.vsocPublicar=function(){var d=data();
  $('vsocCreateModal').classList.remove('open');pendingMedia=null;createDraft={caption:'',people:'',location:'',url:''};
  toast(createType==='story'?'Story publicado por 24h.':createType==='reel'?'Reel publicado.':'Post publicado.');
  view=createType==='reel'?'reels':'inicio';render();};
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var topo=window.virtusCamadaTopo();if(topo==='story'){e.stopPropagation();window.vsocFecharStory();}else if(topo==='socialSheet'){e.stopPropagation();window.vsocFecharSheet();}else if(topo==='socialCriar'){e.stopPropagation();$('vsocCreateModal').classList.remove('open');}else if(topo==='socialGaveta'){e.stopPropagation();window.vsocFecharGaveta();}else if(topo==='social'){e.stopPropagation();window.fecharVirtusSocial();}});
+
+var camStream=null,camFacing='environment',camMode='story',camFilter=0,camFlashOn=false,camMirror=true,camGridOn=false,camTimerOn=false,camContinuous=false,camRecorder=null,camChunks=[],camRecording=false,camDiscard=false,camRecInt=null,camRecStart=0,camPressAt=0,camHoldTimer=null,camWasRecording=false,camQuality=720,camToken=0,camDrawRaf=0,camCountTimer=null;
+var CAM_FILTROS=[{n:'Normal',css:'none',bg:'linear-gradient(135deg,#67ff86,#10b83c)'},{n:'Vivo',css:'saturate(1.5) contrast(1.12)',bg:'linear-gradient(135deg,#ff4d8d,#ffb35c)'},{n:'Quente',css:'sepia(.45) saturate(1.3) hue-rotate(-12deg)',bg:'linear-gradient(135deg,#ffb35c,#ff6b35)'},{n:'Frio',css:'saturate(1.1) hue-rotate(18deg) brightness(1.05)',bg:'linear-gradient(135deg,#38bdf8,#a855f7)'},{n:'P&B',css:'grayscale(1) contrast(1.1)',bg:'linear-gradient(135deg,#e5e7eb,#374151)'}];
+var CAM_MODOS=[['post','POST'],['story','STORY'],['instants','INSTANTS'],['reel','REEL']];
+function camTipo(){return camMode==='instants'?'story':camMode;}
+function camBloqueado(m){return (m==='post'||m==='reel')&&!canCreateContent();}
+function camHint(t){var h=$('vsocCamHint');if(h)h.textContent=t;}
+function camHintModo(){camHint(camMode==='reel'?'Toque para gravar e parar · segure para gravar':camMode==='instants'?'Foto ou vídeo que some em 24h · segure para vídeo':'Toque para foto · segure para vídeo');}
+function camRenderModos(){$('vsocCamModos').innerHTML=CAM_MODOS.map(function(m){var locked=camBloqueado(m[0]);return '<button type="button" class="vsoc-cam-modo'+(camMode===m[0]?' on':'')+'" onclick="window.vsocCamModo(\''+m[0]+'\')">'+m[1]+(locked?'<small>CRIADOR</small>':'')+'</button>';}).join('');
+ var ativo=$('vsocCamModos').querySelector('.on');if(ativo)ativo.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
+function camRenderFiltros(){$('vsocCamFiltros').innerHTML=CAM_FILTROS.map(function(f,i){return '<button type="button" class="vsoc-cam-filtro'+(camFilter===i?' on':'')+'" style="background:'+f.bg+'" aria-label="Filtro '+f.n+'" onclick="window.vsocCamFiltro('+i+')"><span>'+f.n+'</span></button>';}).join('');}
+function camAplicarFiltro(){var v=$('vsocCamVideo');if(v)v.style.filter=CAM_FILTROS[camFilter].css;camRenderFiltros();}
+window.vsocCamFiltro=function(i){camFilter=(typeof i==='number')?i:(camFilter+1)%CAM_FILTROS.length;camAplicarFiltro();camHint('Filtro '+CAM_FILTROS[camFilter].n);};
+window.vsocCamModo=function(m){if(camRecording)return;if(camBloqueado(m)){toast('No Plano Gratuito só Story e Instants. O Plano Criador libera Posts e Reels.');camHint('POST e REEL são do Plano Criador · toque de novo nos planos pelo menu');return;}camMode=m;createType=camTipo();camRenderModos();camHintModo();};
+function camThumbGaleria(){var img=$('vsocCamGalleryImg');if(!img)return;var src='';if(pendingMedia&&pendingMedia.type==='image')src=pendingMedia.src;else{var d=data();var mine=d.posts.concat(d.stories).filter(function(x){return x.authorId===meId()&&x.mediaType==='image';});if(mine.length)src=mine[0].media;}
+ if(src){img.src=src;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}}
+function camPararStream(){camToken++;if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}var v=$('vsocCamVideo');if(v)v.srcObject=null;camFlashOn=false;var b=$('vsocCamFlash');if(b)b.classList.remove('on');}
+function camPararGravacao(descartar){camDiscard=Boolean(descartar);if(camRecorder&&camRecording){try{camRecorder.stop();}catch(e){}}camRecording=false;clearInterval(camRecInt);cancelAnimationFrame(camDrawRaf);var r=$('vsocCamRec');if(r)r.classList.remove('on');var c=$('vsocCamCapture');if(c)c.classList.remove('gravando');}
+function vsocFecharCamera(silencioso){clearTimeout(camHoldTimer);clearTimeout(camCountTimer);var ct=$('vsocCamCount');if(ct)ct.classList.remove('on');camPararGravacao(true);camPararStream();var cam=$('vsocCamera');if(cam){cam.classList.remove('open');cam.setAttribute('aria-hidden','true');}var st=$('vsocCamSettings');if(st)st.classList.remove('open');}
+window.vsocFecharCamera=vsocFecharCamera;
+function camFallback(msg){var f=$('vsocCamFallback');if(f)f.classList.add('open');if(msg)$('vsocCamMsg').textContent=msg;$('vsocCamCapture').disabled=true;camHint('Galeria e upload continuam liberados');}
+function camIniciar(){var token=++camToken;$('vsocCamFallback').classList.remove('open');$('vsocCamCapture').disabled=false;camHint('Abrindo câmera…');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFallback('Este navegador não libera câmera ao vivo. Você pode escolher da galeria ou colar uma URL — nada fica travado.');return;}
+ var video={facingMode:{ideal:camFacing},width:{ideal:camQuality},height:{ideal:Math.round(camQuality*16/9)},frameRate:{ideal:30,max:30}};
+ navigator.mediaDevices.getUserMedia({video:video,audio:{echoCancellation:true,noiseSuppression:true}}).catch(function(){return navigator.mediaDevices.getUserMedia({video:video,audio:false});}).then(function(stream){
+  if(token!==camToken||!$('vsocCamera').classList.contains('open')){stream.getTracks().forEach(function(t){t.stop();});return;}
+  camStream=stream;var v=$('vsocCamVideo');v.srcObject=stream;v.classList.toggle('espelho',camFacing==='user'&&camMirror);camAplicarFiltro();
+  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});camHintModo();
+ }).catch(function(e){if(token!==camToken)return;var negado=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');camFallback(negado?'Permissão de câmera negada. Libere a câmera nas permissões do navegador ou use a galeria/upload abaixo.':'Não consegui abrir a câmera neste aparelho. Use a galeria ou upload abaixo — nada fica travado.');});}
+window.vsocCamTentar=function(){camPararStream();camIniciar();};
+window.vsocAbrirCamera=function(modo){var m=modo||(createType==='post'?'post':createType==='reel'?'reel':'story');if(camBloqueado(m))m='story';camMode=m;createType=camTipo();
+ $('vsocCreateModal').classList.remove('open');var cam=$('vsocCamera');cam.classList.add('open');cam.setAttribute('aria-hidden','false');
+ camRenderModos();camAplicarFiltro();camThumbGaleria();camPararStream();camIniciar();};
+window.vsocCamVirar=function(){if(camRecording)return;camFacing=camFacing==='environment'?'user':'environment';camPararStream();camIniciar();};
+window.vsocCamFlash=function(){var track=camStream&&camStream.getVideoTracks()[0];var caps=track&&track.getCapabilities?track.getCapabilities():null;
+ if(track&&caps&&caps.torch){camFlashOn=!camFlashOn;track.applyConstraints({advanced:[{torch:camFlashOn}]}).then(function(){$('vsocCamFlash').classList.toggle('on',camFlashOn);}).catch(function(){camFlashOn=false;toast('Flash não respondeu neste aparelho.');});return;}
+ camFlashOn=!camFlashOn;$('vsocCamFlash').classList.toggle('on',camFlashOn);toast(camFlashOn?'Flash de tela ligado para a foto.':'Flash desligado.');};
+window.vsocCamTexto=function(){var w=$('vsocCamTextWrap');w.classList.toggle('open');$('vsocCamToolText').classList.toggle('on',w.classList.contains('open'));if(w.classList.contains('open'))setTimeout(function(){$('vsocCamText').focus();},60);};
+window.vsocCamContinuo=function(){camContinuous=!camContinuous;$('vsocCamToolLoop').classList.toggle('on',camContinuous);camHint(camContinuous?'Contínuo: toque para gravar e parar':'Toque para foto · segure para vídeo');};
+window.vsocCamExpandir=function(){var x=$('vsocCamExtra');x.classList.toggle('open');$('vsocCamToolExpand').style.transform=x.classList.contains('open')?'rotate(180deg)':'';};
+function camRenderConfig(){$('vsocCamSettings').innerHTML='<button type="button" onclick="window.vsocCamOpcao(\'qualidade\')">Qualidade <b>'+camQuality+'p</b></button>'
+ +'<button type="button" onclick="window.vsocCamOpcao(\'grade\')">Grade <b>'+(camGridOn?'Ligada':'Desligada')+'</b></button>'
+ +'<button type="button" onclick="window.vsocCamOpcao(\'timer\')">Temporizador <b>'+(camTimerOn?'3s':'Desligado')+'</b></button>'
+ +'<button type="button" onclick="window.vsocCamOpcao(\'espelho\')">Espelhar frontal <b>'+(camMirror?'Sim':'Não')+'</b></button>'
+ +'<button type="button" onclick="window.vsocCamPlanos()">Planos do Social <b>›</b></button>';}
+window.vsocCamConfig=function(){var s=$('vsocCamSettings');s.classList.toggle('open');if(s.classList.contains('open'))camRenderConfig();};
+window.vsocCamPlanos=function(){vsocFecharCamera(true);view='planos';render();$('vsocMain').scrollTop=0;};
+window.vsocCamOpcao=function(k){if(k==='grade'){camGridOn=!camGridOn;$('vsocCamGrid').classList.toggle('on',camGridOn);$('vsocCamToolGrid').classList.toggle('on',camGridOn);}
+ else if(k==='timer'){camTimerOn=!camTimerOn;$('vsocCamToolTimer').classList.toggle('on',camTimerOn);}
+ else if(k==='espelho'){camMirror=!camMirror;$('vsocCamToolMirror').classList.toggle('on',camMirror);$('vsocCamVideo').classList.toggle('espelho',camFacing==='user'&&camMirror);}
+ else if(k==='qualidade'){camQuality=camQuality===720?480:720;if(!camRecording){camPararStream();camIniciar();}}
+ camRenderConfig();};
+window.vsocCamGaleria=function(){window.__vsocAposArquivo=function(){window.__vsocAposArquivo=null;if(!pendingMedia)return;createType=camTipo();vsocFecharCamera(true);createStep='detalhes';renderCreate();$('vsocCreateModal').classList.add('open');};$('vsocCamFile').click();};
+window.vsocCamArquivo=function(input){window.vsocFile(input);input.value='';};
+window.vsocCamFallbackUpload=function(){window.__vsocAposArquivo=null;createType=camTipo();vsocFecharCamera(true);createStep='midia';renderCreate();$('vsocCreateModal').classList.add('open');};
+function camEntregar(src,type){if(src.length>4300000){toast('Vídeo grande demais para guardar no navegador. Grave mais curto.');return;}
+ pendingMedia={src:src,type:type};createType=camTipo();vsocFecharCamera(true);createStep='detalhes';renderCreate();$('vsocCreateModal').classList.add('open');}
+function camTextoAtual(){return (($('vsocCamText')||{}).value||'').trim().slice(0,80);}
+function camDesenharTexto(ctx,w,h){var t=camTextoAtual();if(!t)return;ctx.save();ctx.font='900 '+Math.max(22,Math.round(w*0.055))+'px "Segoe UI",Arial,sans-serif';ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=14;ctx.fillStyle='#fff';
+ var palavras=t.split(/\s+/),linhas=[],linha='';palavras.forEach(function(p){if((linha+' '+p).trim().length>24&&linha){linhas.push(linha);linha=p;}else linha=(linha+' '+p).trim();});if(linha)linhas.push(linha);
+ linhas.slice(0,3).forEach(function(l,i){ctx.fillText(l,w/2,h*0.78+i*Math.max(28,w*0.065));});ctx.restore();}
+function camFoto(){var v=$('vsocCamVideo');if(!v.videoWidth){toast('Câmera ainda abrindo. Espera um instante.');return;}
+ var fx=$('vsocCamFlashFx');if(camFlashOn){fx.style.transition='none';fx.style.opacity='0.92';setTimeout(function(){fx.style.transition='opacity .35s';fx.style.opacity='0';},90);}
+ var max=1080,scale=Math.min(1,max/Math.max(v.videoWidth,v.videoHeight));var c=document.createElement('canvas');c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);
+ var ctx=c.getContext('2d');ctx.filter=CAM_FILTROS[camFilter].css;if(camFacing==='user'&&camMirror){ctx.translate(c.width,0);ctx.scale(-1,1);}ctx.drawImage(v,0,0,c.width,c.height);ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';camDesenharTexto(ctx,c.width,c.height);
+ camEntregar(c.toDataURL('image/jpeg',0.84),'image');}
+function camMime(){if(typeof MediaRecorder==='undefined')return '';var lista=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];for(var i=0;i<lista.length;i++){if(MediaRecorder.isTypeSupported(lista[i]))return lista[i];}return '';}
+function camGravar(){if(camRecording||!camStream)return;var mime=camMime();if(typeof MediaRecorder==='undefined'||!mime){toast('Este navegador não grava vídeo aqui. Tire uma foto ou use a galeria.');return;}
+ var v=$('vsocCamVideo');var stream=camStream;
+ try{var escala=Math.min(1,720/Math.max(v.videoWidth||720,v.videoHeight||1280));var c=document.createElement('canvas');c.width=Math.max(2,Math.round((v.videoWidth||720)*escala));c.height=Math.max(2,Math.round((v.videoHeight||1280)*escala));var ctx=c.getContext('2d');
+  var desenhar=function(){if(!camRecording)return;ctx.filter=CAM_FILTROS[camFilter].css;ctx.save();if(camFacing==='user'&&camMirror){ctx.translate(c.width,0);ctx.scale(-1,1);}ctx.drawImage(v,0,0,c.width,c.height);ctx.restore();ctx.filter='none';camDesenharTexto(ctx,c.width,c.height);camDrawRaf=requestAnimationFrame(desenhar);};
+  camRecording=true;desenhar();stream=c.captureStream(30);camStream.getAudioTracks().forEach(function(t){stream.addTrack(t);});
+ }catch(e){camRecording=true;stream=camStream;}
+ camChunks=[];camDiscard=false;
+ try{camRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:650000,audioBitsPerSecond:64000});}
+ catch(e){camRecording=false;cancelAnimationFrame(camDrawRaf);toast('Não consegui iniciar a gravação neste aparelho.');return;}
+ camRecorder.ondataavailable=function(e){if(e.data&&e.data.size)camChunks.push(e.data);};
+ camRecorder.onstop=function(){cancelAnimationFrame(camDrawRaf);if(camDiscard){camChunks=[];return;}var blob=new Blob(camChunks,{type:mime.split(';')[0]});camChunks=[];
+  if(blob.size>3*1024*1024){toast('Vídeo grande demais para guardar no navegador. Grave mais curto.');return;}
+  var r=new FileReader();r.onload=function(){camEntregar(r.result,'video');};r.readAsDataURL(blob);};
+ camRecorder.start(250);camRecStart=Date.now();$('vsocCamRec').classList.add('on');$('vsocCamCapture').classList.add('gravando');
+ var maxSeg=camMode==='reel'||camMode==='post'?30:15;
+ camRecInt=setInterval(function(){var seg=Math.floor((Date.now()-camRecStart)/1000);$('vsocCamRecTime').textContent=Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');if(seg>=maxSeg)camPararGravacao(false);},250);
+ if(navigator.vibrate)navigator.vibrate(35);}
+function camContagem(acao){if(!camTimerOn){acao();return;}var n=3;var el=$('vsocCamCount');el.classList.add('on');el.textContent=n;
+ var passo=function(){n--;if(n<=0){el.classList.remove('on');acao();return;}el.textContent=n;camCountTimer=setTimeout(passo,750);};camCountTimer=setTimeout(passo,750);}
+function camBotaoDown(e){e.preventDefault();if($('vsocCamCapture').disabled)return;camPressAt=Date.now();camWasRecording=camRecording;
+ clearTimeout(camHoldTimer);camHoldTimer=setTimeout(function(){if(!camRecording&&(camMode==='reel'||camContinuous||true))camGravar();},380);}
+function camBotaoUp(e){e.preventDefault();clearTimeout(camHoldTimer);var dur=Date.now()-camPressAt;if(dur>=380){if(camRecording&&!camWasRecording&&(camMode!=='reel'||dur>=380))camPararGravacao(false);return;}
+ if(camWasRecording){camPararGravacao(false);return;}
+ if(camMode==='reel'||camContinuous){camContagem(camGravar);return;}
+ camContagem(camFoto);}
+(function(){var b=$('vsocCamCapture');if(!b)return;b.addEventListener('pointerdown',camBotaoDown);b.addEventListener('pointerup',camBotaoUp);b.addEventListener('pointercancel',function(){clearTimeout(camHoldTimer);if(camRecording&&!camWasRecording)camPararGravacao(false);});b.addEventListener('contextmenu',function(e){e.preventDefault();});
+ var cam=$('vsocCamera'),sx=0,sy=0;cam.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+ cam.addEventListener('touchend',function(e){if(e.target.closest('button,input,#vsocCamSettings,.vsoc-cam-modos'))return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||camRecording)return;
+  var idx=CAM_MODOS.findIndex(function(m){return m[0]===camMode;});var prox=CAM_MODOS[idx+(dx<0?1:-1)];if(prox)window.vsocCamModo(prox[0]);},{passive:true});
+ document.addEventListener('visibilitychange',function(){if(document.hidden&&camRecording)camPararGravacao(false);});})();
+
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var topo=window.virtusCamadaTopo();if(topo==='socialCamera'){e.stopPropagation();window.vsocFecharCamera();}else if(topo==='story'){e.stopPropagation();window.vsocFecharStory();}else if(topo==='socialSheet'){e.stopPropagation();window.vsocFecharSheet();}else if(topo==='socialCriar'){e.stopPropagation();$('vsocCreateModal').classList.remove('open');}else if(topo==='socialGaveta'){e.stopPropagation();window.vsocFecharGaveta();}else if(topo==='social'){e.stopPropagation();window.fecharVirtusSocial();}});
 if(location.hash.indexOf('#social')===0){setTimeout(function(){window.abrirVirtusSocial();
  var parts=location.hash.split('/');setTimeout(function(){if(parts[1]==='perfil'&&parts[2])window.vsocPerfil(parts[2]);else if(parts[1])window.vsocAbrirItem(parts[1]);},700);},400);}
 })();
