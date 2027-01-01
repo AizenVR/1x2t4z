@@ -3493,18 +3493,22 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h4 id="productFormTitle" class="text-sm sm:text-base font-black text-white">Adicionar Novo Produto</h4>
-                                <p class="text-[11px] text-zinc-400">Preencha e veja a prévia ao lado antes de salvar.</p>
+                                <p class="text-[11px] text-zinc-400">Cola só o link do Mercado Livre que eu detecto título, preço, fotos e avaliação na prévia. Depois é só conferir e publicar.</p>
                             </div>
                             <button type="button" id="cancelEditBtn" class="hidden va-btn">Cancelar edição</button>
                         </div>
                         <input type="hidden" id="pfId">
                         <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="va-field sm:col-span-2">🔗 Link de afiliado do Mercado Livre *
+                                    <span class="ml-linkRow"><input id="pfUrl" type="url" inputmode="url" placeholder="Cola o link do ML aqui…" oninput="window.mlLinkDigitado('admin')" onpaste="window.mlLinkColado('admin')"><button type="button" class="ml-detectBtn" onclick="window.detectarLinkML('admin',true)">Detectar</button></span>
+                                    <small class="ml-hint">Ao colar, a prévia entra em carregamento e preenche sozinha com os dados reais do anúncio. Tudo continua editável.</small>
+                                    <p id="pfMlStatus" class="ml-status hidden" role="status"></p>
+                                </div>
                                 <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Categoria<select id="pfCategory" onchange="window.atualizarPreviaProdutoAdmin()"></select></label>
                                 <label class="va-field">Preço atual (R$) *<input id="pfPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Ex.: 199,90" oninput="window.atualizarPreviaProdutoAdmin()"></label>
                                 <label class="va-field">Preço original (R$)<input id="pfOldPrice" type="number" step="0.01" min="0" placeholder="Opcional" oninput="window.atualizarPreviaProdutoAdmin()"></label>
-                                <label class="va-field">Link de afiliado *<input id="pfUrl" type="url" inputmode="url" placeholder="https://..."></label>
                                 <div class="va-field sm:col-span-2">Foto do produto
                                     <div class="va-photoBtns">
                                         <label class="va-photoBtn" for="pfImageFile">🖼️ Escolher foto da galeria</label>
@@ -3526,8 +3530,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                     <span id="adminProductPreviewFlash" class="va-chip flash hidden">⚡ Relâmpago</span>
                                     <p id="adminProductPreviewName" class="text-[13px] font-black text-white leading-snug">Nome do produto</p>
                                     <p class="text-[11px] text-zinc-500 line-through" id="adminProductPreviewOld"></p>
-                                    <p class="text-[22px] font-black text-white leading-none" id="adminProductPreviewPrice">R$ 0,00</p><p class="text-[11px] font-bold text-neonLight">no Pix</p>
+                                    <p class="ml-rating" id="adminProductPreviewRating"></p><p class="text-[22px] font-black text-white leading-none" id="adminProductPreviewPrice">R$ 0,00</p><p class="text-[11px] font-bold text-neonLight">no Pix</p>
                                 </div>
+                                <div class="ml-thumbs" id="adminProductPreviewThumbs"></div>
                             </div>
                         </div>
                         <label class="va-field">Descrição / especificações<textarea id="pfDesc" rows="2" placeholder="Detalhes que aparecem na página do produto" class="w-full px-3 py-2.5 text-[13px] font-semibold normal-case tracking-normal"></textarea></label>
@@ -4546,6 +4551,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <h3 class="vm-product-name" onclick="window.abrirProduto('${p.id}')">${esc(p.name)}</h3>
                             <div class="vm-discount-line">${disc > 0 ? `<span class="vm-discount">${disc}% OFF</span><span class="vm-old-price">${fmtBRL(p.oldPrice)}</span>` : ''}</div>
                             ${precoHtml(p.pixPrice || p.price)}
+                            ${Number(p.mlRating) > 0 ? `<span class="vm-ml-rating">${esc(mlRatingTexto(p))}</span>` : ''}
                             ${sold > 0 ? `<span class="vm-sold">${vendidosTexto(sold)}</span>` : ''}
                             <span class="vm-pix">no Pix</span>
                             ${shipping ? `<span class="vm-shipping">${shipping}</span>` : ''}
@@ -4584,10 +4590,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('productModalContent').innerHTML = `
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="rounded-2xl overflow-hidden bg-black border border-zinc-800 aspect-square p-4 flex items-center justify-center">
-                            <img src="${esc(img)}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'" class="w-full h-full object-contain">
+                            <img id="pmMainImg" src="${esc(img)}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'" class="w-full h-full object-contain">
                         </div>
+                        ${Array.isArray(p.mlImages) && p.mlImages.length > 1 ? `<div class="ml-thumbs" style="padding:0">${p.mlImages.slice(0, 8).map(src => `<button type="button" onclick="document.getElementById('pmMainImg').src='${esc(src)}'" aria-label="Foto do anúncio no Mercado Livre"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
                         <div class="flex flex-col gap-3">
                             <h2 class="text-xl font-black text-white leading-snug">${esc(p.name)}</h2>
+                            ${Number(p.mlRating) > 0 ? `<p class="vm-ml-rating">${esc(mlRatingTexto(p))}</p>` : ''}
                             <div>
                                 ${p.oldPrice > p.price ? `<span class="block text-xs text-zinc-500 line-through">${fmtBRL(p.oldPrice)}</span>` : ''}
                                 <span class="text-3xl font-black text-neonLight">${fmtBRL(p.price)}</span>
@@ -5083,7 +5091,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const me = perfilAtualLocal();
                 const nome = ($('vitNome')?.value || '').trim();
                 const url = ($('vitUrl')?.value || '').trim();
-                if (!nome || !/^https?:\/\//i.test(url)) { showToast('Preenche o nome e cola o teu link de afiliado (https://).'); return; }
+                if (!nome || !/^https?:\/\//i.test(url)) { showToast('Cola o link do ML para detectar, ou preenche o nome e o link de afiliado (https://).'); return; }
+                if (!(parseFloat($('vitPreco')?.value) > 0)) { showToast('Falta o preço — detecta pelo link ou preenche manual.'); $('vitPreco')?.focus(); return; }
                 state.products.unshift({
                     id: 'p' + Date.now(), name: nome,
                     category: $('vitCategoria')?.value || 'Eletrônicos',
@@ -5092,6 +5101,13 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     url, image: ($('vitImagem')?.value || '').trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent(nome.slice(0, 12))}`,
                     description: ($('vitDesc')?.value || '').trim(),
                     flash: Boolean($('vitFlash')?.checked),
+                    mlId: (window.__vitMlData || {}).mlId || '',
+                    mlRating: Number((window.__vitMlData || {}).mlRating) || 0,
+                    mlReviews: Number((window.__vitMlData || {}).mlReviews) || 0,
+                    mlImages: Array.isArray((window.__vitMlData || {}).mlImages) ? window.__vitMlData.mlImages.slice(0, 8) : [],
+                    sold: Number((window.__vitMlData || {}).sold) || 0,
+                    freeShipping: Boolean((window.__vitMlData || {}).freeShipping),
+                    full: Boolean((window.__vitMlData || {}).full),
                     ownerUserId: me.userId, storeName: me.storeName || ''
                 });
                 saveState(); renderCategories(); renderProducts();
@@ -5138,6 +5154,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     : `<option value="">Nenhum produto na tua vitrine ainda (adiciona em Minha Vitrine)</option>`;
 
                 if (tipo === 'vitrine') {
+                    window.__vitMlData = null;
+                    mlDetectState.vit.last = '';
                     const me = perfilAtualLocal();
                     titleEl.textContent = '🏪 Minha Vitrine — Revendedor';
                     bodyEl.innerHTML = `
@@ -5153,14 +5171,29 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             </div>
                         </section>
                         <form onsubmit="window.salvarProdutoVitrine(event)" class="bg-card border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
-                            <h4 class="text-sm font-black text-white">Adicionar produto com link de afiliado</h4>
+                            <h4 class="text-sm font-black text-white">Adicionar produto — cola só o link do ML</h4>
+                            <div class="space-y-2">
+                                <span class="ml-linkRow"><input id="vitUrl" required value="${esc(prefillUrl || '')}" placeholder="🔗 Cola o link de afiliado do Mercado Livre…" oninput="window.mlLinkDigitado('vit')" onpaste="window.mlLinkColado('vit')" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none"><button type="button" class="ml-detectBtn" onclick="window.detectarLinkML('vit',true)">Detectar</button></span>
+                                <p class="ml-hint">Ao colar, a prévia carrega e preenche título, preço, fotos e avaliação reais do anúncio. Tudo continua editável.</p>
+                                <p id="vitMlStatus" class="ml-status hidden" role="status"></p>
+                            </div>
+                            <div id="vitPreview" class="vit-preview" aria-label="Prévia do produto">
+                                <img id="vitPreviewImg" alt="Prévia do produto" decoding="async" onerror="this.style.opacity=.25">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[10px] font-black uppercase tracking-wider text-neonLight">Prévia na vitrine</p>
+                                    <p id="vitPreviewName" class="text-[13px] font-black text-white leading-snug">Nome do produto</p>
+                                    <p class="ml-rating" id="vitPreviewRating"></p>
+                                    <p class="text-[11px] text-zinc-500 line-through" id="vitPreviewOld"></p>
+                                    <p class="text-[20px] font-black text-white leading-none" id="vitPreviewPrice">R$ 0,00</p>
+                                    <div class="ml-thumbs" id="vitPreviewThumbs"></div>
+                                </div>
+                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <input id="vitNome" required placeholder="Nome do produto" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                                <input id="vitNome" placeholder="Nome do produto" oninput="window.atualizarPreviaVitrine()" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
                                 <select id="vitCategoria" class="bg-obsidian border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white">${CATEGORIES.filter(c => c !== 'Todos').map(c => `<option value="${c}">${c}</option>`).join('')}</select>
-                                <input id="vitPreco" type="number" min="0" step="0.01" placeholder="Preço (R$)" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-                                <input id="vitPrecoAntigo" type="number" min="0" step="0.01" placeholder="Preço antigo (R$, opcional)" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-                                <input id="vitUrl" required value="${esc(prefillUrl || me.affiliateLink || '')}" placeholder="Link de afiliado do produto (https://...)" class="sm:col-span-2 bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-                                <input id="vitImagem" placeholder="URL da foto do produto (opcional)" class="sm:col-span-2 bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                                <input id="vitPreco" type="number" min="0" step="0.01" placeholder="Preço (R$)" oninput="window.atualizarPreviaVitrine()" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                                <input id="vitPrecoAntigo" type="number" min="0" step="0.01" placeholder="Preço antigo (R$, opcional)" oninput="window.atualizarPreviaVitrine()" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                                <input id="vitImagem" placeholder="URL da foto do produto (opcional)" oninput="window.atualizarPreviaVitrine()" class="sm:col-span-2 bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none">
                                 <textarea id="vitDesc" rows="2" placeholder="Descrição do produto" class="sm:col-span-2 bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none"></textarea>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5172,6 +5205,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <h4 class="text-sm font-black text-white">Produtos da tua vitrine (${meusProdutos.length})</h4>
                             ${meusProdutos.length ? meusProdutos.map(p => `<div class="flex items-center gap-3 border border-zinc-800 rounded-xl px-3 py-2"><span class="flex-1 min-w-0 text-xs font-bold text-white truncate">${esc(p.name)}</span><span class="text-xs font-black text-neonLight">${fmtBRL(p.price)}</span><span class="text-[10px] text-zinc-400">${state.clicks[p.id] || 0} cliques · ${state.sales[p.id] || 0} vendas</span><button type="button" onclick="window.removerProdutoVitrine('${p.id}')" class="text-[10px] font-black text-red-400 cursor-pointer">Remover</button></div>`).join('') : '<p class="text-xs text-zinc-500">Nenhum produto ainda. Adiciona o primeiro acima com o teu link de afiliado.</p>'}
                         </section>`;
+                    window.atualizarPreviaVitrine();
+                    if (prefillUrl) setTimeout(() => window.detectarLinkML('vit', true), 80);
                 } else if (tipo === 'roteiro') {
                     titleEl.textContent = '🎬 Roteiro Zueiro 60s';
                     bodyEl.innerHTML = `
@@ -5669,9 +5704,277 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 set('adminProductPreviewPrice', fmtBRL(price));
                 set('adminProductPreviewOld', old > price && price > 0 ? fmtBRL(old) : '');
                 $('adminProductPreviewFlash')?.classList.toggle('hidden', !($('pfFlash') || {}).checked);
+                set('adminProductPreviewRating', mlRatingTexto(window.__pfMlData));
+                mlRenderThumbs('admin');
                 const off = $('adminProductPreviewOff');
                 if (off) { const pct = old > price && price > 0 ? Math.round((1 - price / old) * 100) : 0; const txt = pct ? pct + '% OFF' : ''; if (off.textContent !== txt) off.textContent = txt; off.classList.toggle('hidden', !pct); }
             }
+
+            // ===== Detecção por link do Mercado Livre (API pública, sem servidor) =====
+            window.__pfMlData = null;
+            window.__vitMlData = null;
+            const mlDetectState = { admin: { timer: 0, last: '', seq: 0 }, vit: { timer: 0, last: '', seq: 0 } };
+            function mlCampos(ctx) {
+                return ctx === 'vit'
+                    ? { url: 'vitUrl', nome: 'vitNome', preco: 'vitPreco', antigo: 'vitPrecoAntigo', imagem: 'vitImagem', desc: 'vitDesc', cat: 'vitCategoria', status: 'vitMlStatus', preview: '#vitPreview', thumbs: 'vitPreviewThumbs', store: '__vitMlData', refresh: () => window.atualizarPreviaVitrine() }
+                    : { url: 'pfUrl', nome: 'pfName', preco: 'pfPrice', antigo: 'pfOldPrice', imagem: 'pfImage', desc: 'pfDesc', cat: 'pfCategory', status: 'pfMlStatus', preview: '#productForm .va-preview', thumbs: 'adminProductPreviewThumbs', store: '__pfMlData', refresh: () => window.atualizarPreviaProdutoAdmin() };
+            }
+            function mlRatingTexto(d) {
+                if (!d || !(Number(d.mlRating) > 0)) return '';
+                const nota = Number(d.mlRating).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                const total = Number(d.mlReviews) || 0;
+                return '★ ' + nota + ' no Mercado Livre' + (total ? ' · ' + total.toLocaleString('pt-BR') + (total === 1 ? ' avaliação' : ' avaliações') : '');
+            }
+            function mlStatus(ctx, txt, tipo) {
+                const el = $(mlCampos(ctx).status);
+                if (!el) return;
+                el.textContent = txt || '';
+                el.className = 'ml-status' + (txt ? '' : ' hidden') + (tipo ? ' ' + tipo : '');
+            }
+            function mlSkeleton(ctx, on) {
+                const prev = document.querySelector(mlCampos(ctx).preview);
+                if (!prev) return;
+                if (on && !prev.querySelector('.ml-skelOverlay')) {
+                    const ov = document.createElement('div');
+                    ov.className = 'ml-skelOverlay';
+                    ov.setAttribute('aria-hidden', 'true');
+                    ov.innerHTML = '<span class="virtus-skel" style="height:150px"></span><span class="virtus-skel" style="height:14px;width:82%"></span><span class="virtus-skel" style="height:14px;width:55%"></span><span class="virtus-skel" style="height:26px;width:42%"></span>';
+                    prev.appendChild(ov);
+                }
+                prev.classList.toggle('ml-loading', Boolean(on));
+                prev.setAttribute('aria-busy', on ? 'true' : 'false');
+            }
+            function mlRenderThumbs(ctx) {
+                const c = mlCampos(ctx);
+                const box = $(c.thumbs);
+                if (!box) return;
+                const d = window[c.store];
+                const imgs = d && Array.isArray(d.mlImages) ? d.mlImages.slice(0, 8) : [];
+                const atual = ($(c.imagem) || {}).value || '';
+                const sig = imgs.join('|') + '::' + atual;
+                if (box.dataset.sig === sig) return;
+                box.dataset.sig = sig;
+                box.innerHTML = imgs.length > 1
+                    ? imgs.map((src, i) => '<button type="button" class="' + (src === atual ? 'on' : '') + '" onclick="window.mlEscolherFoto(\'' + ctx + '\',' + i + ')" aria-label="Foto ' + (i + 1) + ' do anúncio"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></button>').join('')
+                    : '';
+            }
+            window.mlEscolherFoto = function (ctx, i) {
+                const c = mlCampos(ctx);
+                const d = window[c.store];
+                if (!d || !d.mlImages || !d.mlImages[i]) return;
+                if (ctx === 'admin') { window.__pfImageData = ''; pfFotoStatus('✓ Foto detectada do Mercado Livre'); }
+                if ($(c.imagem)) $(c.imagem).value = d.mlImages[i];
+                c.refresh();
+            };
+            window.atualizarPreviaVitrine = function () {
+                const img = $('vitPreviewImg');
+                if (img) {
+                    const src = (($('vitImagem') || {}).value || '').trim() || PREVIA_PLACEHOLDER;
+                    if (img.dataset.src !== src) { img.dataset.src = src; img.style.opacity = '1'; img.src = src; }
+                }
+                const set = (id, txt) => { const el = $(id); if (el && el.textContent !== txt) el.textContent = txt; };
+                set('vitPreviewName', (($('vitNome') || {}).value || '').trim() || 'Nome do produto');
+                const price = parseFloat(($('vitPreco') || {}).value) || 0;
+                const old = parseFloat(($('vitPrecoAntigo') || {}).value) || 0;
+                set('vitPreviewPrice', fmtBRL(price));
+                set('vitPreviewOld', old > price && price > 0 ? fmtBRL(old) : '');
+                set('vitPreviewRating', mlRatingTexto(window.__vitMlData));
+                mlRenderThumbs('vit');
+            };
+            function mlExtrairId(texto) {
+                let t = String(texto || '');
+                try { t = decodeURIComponent(t); } catch (e) {}
+                const cat = t.match(/\/p\/(MLB[-_]?\d{6,})/i);
+                if (cat) return { id: cat[1].replace(/[-_]/g, '').toUpperCase(), catalogo: true };
+                const m = t.match(/(?:^|[^A-Za-z0-9])(MLB[-_]?\d{6,})/i);
+                if (m) return { id: m[1].replace(/[-_]/g, '').toUpperCase(), catalogo: false };
+                return null;
+            }
+            async function mlFetchJson(url, ms) {
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 9000) : 0;
+                try {
+                    const r = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return await r.json();
+                } finally { if (timer) clearTimeout(timer); }
+            }
+            function mlOgDeHtml(html) {
+                const og = {};
+                const pegar = (prop) => {
+                    const m = String(html || '').match(new RegExp('<meta[^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\'][^>]+content=["\']([^"\']+)["\']', 'i'))
+                        || String(html || '').match(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + prop.replace(':', '\\:') + '["\']', 'i'));
+                    return m ? m[1].replace(/&amp;/g, '&').replace(/&#x27;|&quot;/g, '"') : '';
+                };
+                og.title = pegar('og:title');
+                og.image = pegar('og:image');
+                og.description = pegar('og:description');
+                og.price = parseFloat(pegar('product:price:amount')) || 0;
+                const htmlTxt = String(html || '');
+                if (!og.price) {
+                    const mp = htmlTxt.match(/"price"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)"?/);
+                    if (mp) og.price = parseFloat(mp[1]) || 0;
+                }
+                const mr = htmlTxt.match(/"ratingValue"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?/);
+                const mc = htmlTxt.match(/"(?:reviewCount|ratingCount)"\s*:\s*"?([0-9]+)"?/);
+                og.rating = mr ? parseFloat(mr[1]) || 0 : 0;
+                og.reviews = mc ? parseInt(mc[1], 10) || 0 : 0;
+                return og;
+            }
+            async function mlResolverLinkCurto(url) {
+                // Link curto de afiliado (…/sec/…): resolve o redirecionamento via proxies públicos sem chave.
+                try {
+                    const dados = await mlFetchJson('https://api.allorigins.win/get?url=' + encodeURIComponent(url), 12000);
+                    const conteudo = (dados && dados.contents) || '';
+                    const finalUrl = (dados && dados.status && dados.status.url) || '';
+                    if (conteudo) return { achado: mlExtrairId(finalUrl) || mlExtrairId(conteudo), og: mlOgDeHtml(conteudo) };
+                } catch (e) {}
+                for (const proxy of ['https://api.codetabs.com/v1/proxy?quest=', 'https://corsproxy.io/?url=']) {
+                    try {
+                        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : 0;
+                        const r = await fetch(proxy + encodeURIComponent(url), ctrl ? { signal: ctrl.signal } : undefined);
+                        if (timer) clearTimeout(timer);
+                        if (!r.ok) continue;
+                        const conteudo = await r.text();
+                        if (conteudo && conteudo.length > 200) return { achado: mlExtrairId(conteudo), og: mlOgDeHtml(conteudo) };
+                    } catch (e) {}
+                }
+                return null;
+            }
+            function mlCategoriaLocal(nomeCat, titulo) {
+                const t = ((nomeCat || '') + ' ' + (titulo || '')).toLowerCase();
+                if (/celular|smartphone|iphone|telefone/.test(t)) return 'Celulares';
+                if (/fone|áudio|audio|caixa de som|headphone|earbud/.test(t)) return 'Áudio';
+                if (/beleza|maquiagem|perfume|cabelo|skincare|cosmét/.test(t)) return 'Beleza';
+                if (/moda|roupa|calçado|tênis|tenis|vestido|camiseta|relógio de pulso/.test(t)) return 'Moda';
+                if (/veículo|veiculo|carro|moto|pneu/.test(t)) return 'Veículos';
+                if (/casa|cozinha|eletrodoméstico|móve|movei|decoração/.test(t)) return 'Casa & Cozinha';
+                if (/eletrônic|eletronic|informática|informatica|games|console|computador|tv\b/.test(t)) return 'Eletrônicos';
+                return '';
+            }
+            async function mlBuscarDados(achado) {
+                const API = 'https://api.mercadolibre.com';
+                let item = null, produto = null;
+                if (achado.catalogo) {
+                    produto = await mlFetchJson(API + '/products/' + achado.id).catch(() => null);
+                    const winner = produto && produto.buy_box_winner;
+                    if (winner && winner.item_id) item = await mlFetchJson(API + '/items/' + winner.item_id).catch(() => null);
+                } else {
+                    item = await mlFetchJson(API + '/items/' + achado.id).catch(() => null);
+                }
+                const itemId = (item && item.id) || achado.id;
+                const [desc, reviews] = await Promise.all([
+                    item ? mlFetchJson(API + '/items/' + itemId + '/description').catch(() => null) : Promise.resolve(null),
+                    (async () => {
+                        const ids = [itemId, item && item.catalog_product_id, achado.catalogo ? achado.id : ''].filter(Boolean);
+                        for (const rid of [...new Set(ids)]) {
+                            const r = await mlFetchJson(API + '/reviews/item/' + rid + '?limit=1').catch(() => null);
+                            if (r && (Number(r.rating_average) > 0 || (r.paging && r.paging.total))) return r;
+                        }
+                        return null;
+                    })()
+                ]);
+                if (!item && !produto && !reviews) throw new Error('ML sem resposta pública');
+                let nomeCat = '';
+                if (item && item.category_id) {
+                    const cat = await mlFetchJson(API + '/categories/' + item.category_id).catch(() => null);
+                    if (cat) nomeCat = (cat.path_from_root || []).map(x => x.name).join(' ') || cat.name || '';
+                }
+                const fotos = ((item && item.pictures) || (produto && produto.pictures) || [])
+                    .map(p => String(p.secure_url || p.url || '').replace(/^http:/, 'https:')).filter(Boolean);
+                const preco = Number((item && item.sale_price && item.sale_price.amount) || (item && item.price) || (produto && produto.buy_box_winner && produto.buy_box_winner.price) || 0);
+                const antigo = Number((item && item.original_price) || 0);
+                return {
+                    mlId: itemId,
+                    titulo: (item && item.title) || (produto && produto.name) || '',
+                    preco,
+                    antigo: antigo > preco ? antigo : 0,
+                    imagens: fotos,
+                    descricao: String((desc && (desc.plain_text || desc.text)) || '').trim().slice(0, 1200),
+                    mlRating: Number(reviews && reviews.rating_average) || 0,
+                    mlReviews: Number(reviews && reviews.paging && reviews.paging.total) || 0,
+                    vendidos: Number(item && item.sold_quantity) || 0,
+                    categoria: mlCategoriaLocal(nomeCat, (item && item.title) || ''),
+                    freteGratis: Boolean(item && item.shipping && item.shipping.free_shipping),
+                    full: Boolean(item && item.shipping && item.shipping.logistic_type === 'fulfillment')
+                };
+            }
+            window.mlLinkColado = function (ctx) { setTimeout(() => window.detectarLinkML(ctx, false), 80); };
+            window.mlLinkDigitado = function (ctx) {
+                const c = mlCampos(ctx);
+                const url = (($(c.url) || {}).value || '').trim();
+                const st = mlDetectState[ctx];
+                clearTimeout(st.timer);
+                if (!url) { window[c.store] = null; mlStatus(ctx, ''); c.refresh(); return; }
+                if (!mlExtrairId(url) && !/mercado(livre|libre)/i.test(url)) return;
+                st.timer = setTimeout(() => window.detectarLinkML(ctx, false), 700);
+            };
+            window.detectarLinkML = async function (ctx, forcar) {
+                const c = mlCampos(ctx);
+                const st = mlDetectState[ctx];
+                const url = (($(c.url) || {}).value || '').trim();
+                if (!url) { mlStatus(ctx, 'Cola o link do Mercado Livre primeiro.', 'warn'); return; }
+                if (!forcar && st.last === url) return;
+                st.last = url;
+                const seq = ++st.seq;
+                mlSkeleton(ctx, true);
+                mlStatus(ctx, 'Detectando no Mercado Livre… título, preço, fotos e avaliação.');
+                let dados = null, og = null, erro = '';
+                try {
+                    let achado = mlExtrairId(url);
+                    if (!achado && /mercado(livre|libre)/i.test(url)) {
+                        const resolvido = await mlResolverLinkCurto(url).catch(() => null);
+                        if (resolvido) { achado = resolvido.achado; og = resolvido.og; }
+                    }
+                    if (achado) dados = await mlBuscarDados(achado).catch(() => null);
+                    if ((!dados || !dados.titulo) && /mercado(livre|libre)/i.test(url) && !og) {
+                        const resolvido = await mlResolverLinkCurto(url).catch(() => null);
+                        if (resolvido) og = resolvido.og;
+                    }
+                } catch (e) { erro = 'O Mercado Livre não respondeu à leitura automática agora.'; }
+                if (seq !== st.seq) return;
+                mlSkeleton(ctx, false);
+                if (og && (og.title || og.image || og.price)) {
+                    dados = dados || { mlId: '', titulo: '', preco: 0, antigo: 0, imagens: [], descricao: '', mlRating: 0, mlReviews: 0, vendidos: 0, categoria: '', freteGratis: false, full: false };
+                    if (!dados.titulo && og.title) dados.titulo = og.title.replace(/\s*\|\s*Mercado\s*Livre.*$/i, '').trim();
+                    if (!dados.preco && og.price) dados.preco = og.price;
+                    if (!dados.imagens.length && og.image) dados.imagens = [og.image];
+                    if (!dados.descricao && og.description) dados.descricao = og.description;
+                    if (!dados.mlRating && og.rating) dados.mlRating = og.rating;
+                    if (!dados.mlReviews && og.reviews) dados.mlReviews = og.reviews;
+                }
+                if (!dados || (!dados.titulo && !dados.preco && !dados.imagens.length)) {
+                    mlStatus(ctx, (erro || 'Não consegui detectar esse link automaticamente (link curto ou leitura bloqueada pelo ML).') + ' Preenche título, preço e foto manual — o link de afiliado continua valendo.', 'err');
+                    return;
+                }
+                const achou = [], faltou = [];
+                const por = (id, valor, rotulo) => {
+                    if (valor && $(id)) { $(id).value = valor; achou.push(rotulo); }
+                    else faltou.push(rotulo);
+                };
+                por(c.nome, dados.titulo, 'título');
+                por(c.preco, dados.preco > 0 ? dados.preco.toFixed(2) : '', 'preço');
+                if (dados.antigo > 0 && $(c.antigo)) { $(c.antigo).value = dados.antigo.toFixed(2); achou.push('preço antigo'); }
+                if (dados.imagens.length && $(c.imagem)) {
+                    if (ctx === 'admin') { window.__pfImageData = ''; pfFotoStatus('✓ Foto detectada do Mercado Livre'); }
+                    $(c.imagem).value = dados.imagens[0];
+                    achou.push(dados.imagens.length > 1 ? dados.imagens.length + ' fotos' : 'foto');
+                } else faltou.push('foto');
+                if (dados.descricao && $(c.desc)) { $(c.desc).value = dados.descricao; achou.push('descrição'); }
+                if (dados.categoria && $(c.cat)) { $(c.cat).value = dados.categoria; achou.push('categoria'); }
+                if (dados.mlRating > 0) achou.push('★ ' + dados.mlRating.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (dados.mlReviews ? ' (' + dados.mlReviews.toLocaleString('pt-BR') + ' avaliações)' : ''));
+                else faltou.push('estrelas/avaliações');
+                window[c.store] = {
+                    mlId: dados.mlId || '', mlRating: dados.mlRating || 0, mlReviews: dados.mlReviews || 0,
+                    mlImages: dados.imagens || [], sold: dados.vendidos || 0,
+                    freeShipping: Boolean(dados.freteGratis), full: Boolean(dados.full)
+                };
+                c.refresh();
+                mlStatus(ctx, '✓ Detectado do Mercado Livre: ' + achou.join(', ') + '. Confere e edita o que quiser antes de publicar.'
+                    + (faltou.length ? ' Não veio: ' + faltou.join(', ') + ' — preenche manual se quiser.' : ''), faltou.length ? 'warn' : '');
+            };
+
 
             let adminProdutosHtmlCache = null;
             function renderAdminProducts() {
@@ -5747,6 +6050,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 window.__pfImageData = '';
                 ['pfImageFile', 'pfImageCamera'].forEach(id => { const el = $(id); if (el) el.value = ''; });
                 pfFotoStatus('');
+                window.__pfMlData = null;
+                mlDetectState.admin.last = '';
+                mlSkeleton('admin', false);
+                mlStatus('admin', '');
                 if ($('productFormTitle')) $('productFormTitle').textContent = 'Adicionar Novo Produto';
                 if ($('publishProductBtn')) $('publishProductBtn').textContent = '🚀 Publicar produto';
                 $('cancelEditBtn')?.classList.add('hidden');
@@ -5768,6 +6075,11 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 pfFotoStatus(window.__pfImageData ? '✓ Foto da galeria selecionada' : '');
                 $('pfDesc').value = p.description || '';
                 $('pfFlash').checked = Boolean(p.flash);
+                window.__pfMlData = (p.mlRating || (p.mlImages && p.mlImages.length) || p.mlId)
+                    ? { mlId: p.mlId || '', mlRating: Number(p.mlRating) || 0, mlReviews: Number(p.mlReviews) || 0, mlImages: Array.isArray(p.mlImages) ? p.mlImages : [], sold: Number(p.sold) || 0, freeShipping: Boolean(p.freeShipping), full: Boolean(p.full) }
+                    : null;
+                mlDetectState.admin.last = p.url || '';
+                mlStatus('admin', window.__pfMlData && window.__pfMlData.mlRating ? 'Avaliação do Mercado Livre guardada: ' + mlRatingTexto(window.__pfMlData) + '. Cola o link de novo para atualizar.' : '');
                 $('productFormTitle').textContent = 'Editar Produto';
                 if ($('publishProductBtn')) $('publishProductBtn').textContent = '💾 Salvar alterações';
                 $('cancelEditBtn').classList.remove('hidden');
@@ -7470,6 +7782,13 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         image: window.__pfImageData || $('pfImage').value.trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent($('pfName').value.trim().slice(0, 12))}`,
                         description: $('pfDesc').value.trim(),
                         flash: $('pfFlash').checked,
+                        mlId: (window.__pfMlData || {}).mlId || '',
+                        mlRating: Number((window.__pfMlData || {}).mlRating) || 0,
+                        mlReviews: Number((window.__pfMlData || {}).mlReviews) || 0,
+                        mlImages: Array.isArray((window.__pfMlData || {}).mlImages) ? window.__pfMlData.mlImages.slice(0, 8) : [],
+                        sold: Number((window.__pfMlData || {}).sold) || 0,
+                        freeShipping: Boolean((window.__pfMlData || {}).freeShipping),
+                        full: Boolean((window.__pfMlData || {}).full),
                         ownerUserId: currentProfileId || 'virtus'
                     };
                     if (id) {
@@ -8675,6 +8994,31 @@ body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::befor
 .va-cancelBtn{flex:0 0 34%;min-height:54px;font-size:14px}
 .va-publishBtn{flex:1;min-height:54px;font-size:15px}
 @media(min-width:640px){.va-formActions{justify-content:flex-end}.va-cancelBtn{flex:0 0 auto;padding:12px 26px}.va-publishBtn{flex:0 0 auto}}
+
+/* ===== Detecção por link do Mercado Livre ===== */
+.ml-status{font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:0;text-transform:none;border-radius:12px;padding:9px 12px;border:1px solid rgba(142,255,161,.25);background:rgba(103,255,134,.07);color:#c9f5d2}
+.ml-status.warn{border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.08);color:#ffe3a1}
+.ml-status.err{border-color:rgba(255,59,78,.45);background:rgba(255,59,78,.08);color:#ffb3bb}
+.ml-status.hidden{display:none}
+.ml-linkRow{display:flex;gap:8px}
+.ml-linkRow input{flex:1;min-width:0}
+.ml-detectBtn{flex:0 0 auto;padding:10px 16px;border-radius:13px;border:0;background:linear-gradient(120deg,#ffe600,#f5c400);color:#1a1600;font-size:13px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.ml-detectBtn:active{opacity:.85}
+.ml-hint{font-size:11px;font-weight:600;color:#93a69a;letter-spacing:0;text-transform:none;line-height:1.45}
+.va-preview .ml-rating,.vit-preview .ml-rating{color:#ffd166;font-size:11.5px;font-weight:900}
+.ml-thumbs{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.ml-thumbs button{width:44px;height:44px;padding:0;border-radius:10px;overflow:hidden;border:2px solid rgba(142,255,161,.25);background:#0c120e;cursor:pointer}
+.ml-thumbs button.on{border-color:#67ff86}
+.ml-thumbs img{width:100%;height:100%!important;object-fit:cover;display:block}
+.ml-skelOverlay{position:absolute;inset:0;z-index:3;background:rgba(5,8,6,.88);padding:16px;display:none;flex-direction:column;gap:10px}
+.ml-loading .ml-skelOverlay{display:flex}
+.ml-loading .va-previewLabel{z-index:4}
+.ml-skelOverlay .virtus-skel{width:100%}
+.vit-preview{position:relative;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(142,255,161,.22);border-radius:18px;background:#090d0a;padding:12px;overflow:hidden}
+.vit-preview>img{width:96px;height:96px;flex:0 0 auto;border-radius:14px;object-fit:cover;background:#0c120e}
+.vit-preview .ml-thumbs{padding:6px 0 0}
+.vm-ml-rating{color:#ffd166;font-size:11.5px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.ml-skelOverlay .virtus-skel{animation:none}}
 </style>
 </body>
 </html>
