@@ -3308,7 +3308,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             <span class="vm-level free">Grátis</span>
             </button>
         </nav>
-        <div class="vm-footer"><span>VIRTUS SHOP v0.9.0-beta</span><button type="button" onclick="window.menuVirtusAcao('sair')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l5-4-5-4M21 12H9"/></svg><span>Sair</span></button></div>
+        <div class="vm-footer"><span>VIRTUS SHOP v1.0</span><button type="button" onclick="window.menuVirtusAcao('sair')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l5-4-5-4M21 12H9"/></svg><span>Sair</span></button></div>
     </aside>
 
     <!-- DEDICATED OPTION MODAL -->
@@ -3671,7 +3671,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
 
             const DEFAULT_SITE_META = {
-                version: 'v2.5 — Ao Vivo',
+                version: 'v1.0 — Ao Vivo',
                 level: 5,
                 percent: 85,
                 statusText: 'Ao Vivo'
@@ -3986,7 +3986,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 else if (snap && snap.social) { socialConfig = { ...DEFAULT_SOCIAL, ...snap.social }; safeSetJSON(SOCIAL_KEY, socialConfig); recovered = true; }
 
                 const m = safeGetJSON(SITE_META_KEY, null);
-                if (m) siteMeta = { ...DEFAULT_SITE_META, ...m };
+                if (m) { siteMeta = { ...DEFAULT_SITE_META, ...m }; if (/^v2\.5\b/.test(siteMeta.version||'')) { siteMeta.version='v1.0 — Ao Vivo'; safeSetJSON(SITE_META_KEY, siteMeta); } }
                 else if (snap && snap.siteMeta) { siteMeta = { ...DEFAULT_SITE_META, ...snap.siteMeta }; safeSetJSON(SITE_META_KEY, siteMeta); recovered = true; }
 
                 const ls = safeGetJSON(LIVE_SYNC_KEY, null);
@@ -4994,7 +4994,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <button type="button" onclick="window.salvarSiteMeta()" class="px-4 py-2 rounded-xl bg-emeraldNeon/20 hover:bg-emeraldNeon/30 border border-emeraldNeon/50 text-neonLight text-xs font-bold cursor-pointer">Atualizar Status</button>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <input id="metaVersionInput" type="text" value="${esc(siteMeta.version)}" placeholder="Ex: v2.5 — Ao Vivo" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <input id="metaVersionInput" type="text" value="${esc(siteMeta.version)}" placeholder="Ex: v1.0 — Ao Vivo" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
                                 <input id="metaLevelInput" type="number" min="1" max="10" value="${siteMeta.level}" placeholder="Nível" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
                                 <input id="metaPercentInput" type="number" min="0" max="100" value="${siteMeta.percent}" placeholder="Progresso %" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
                             </div>
