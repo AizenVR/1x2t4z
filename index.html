@@ -6876,8 +6876,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<strong>' + esc(profile.name) + ' ' + profilePlanBadgeHtml(profile, false) + '</strong>'
                     + '<p>' + summary + '</p></div>'
                     + '<div class="plans-current-actions">'
-                    + '<button type="button" class="ps-ghostBtn" onclick="window.voltarMeuPerfil()">' + psIcon('back', 16) + '<span>Meu perfil</span></button>'
-                    + '<button type="button" class="ps-ghostBtn" onclick="window.fecharSistemaPerfil()">' + psIcon('id', 16) + '<span>Vitrine</span></button>'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.fecharSistemaPerfil()">' + psIcon('back', 16) + '<span>Vitrine</span></button>'
+                    + '<button type="button" class="ps-ghostBtn" onclick="window.voltarMeuPerfil()">' + psIcon('id', 16) + '<span>Meu perfil</span></button>'
                     + '</div></div>'
                     + '<div class="plans-grid poster">'
                     + ['cliente', 'revendedor', 'revendedor-pro'].map(id => planCardHtml(PROFILE_PLANS[id], current ? current.id : '')).join('')
