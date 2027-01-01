@@ -58,18 +58,20 @@ window.virtusJsId=function(v){return String(v==null?'':v).replace(/[^A-Za-z0-9_-
 window.virtusSafeHref=function(v){try{var u=new URL(String(v||'').replace(/[\u0000-\u0020\u007F]/g,''));if(u.protocol!=='https:'&&u.protocol!=='http:')return '#';u.username='';u.password='';return u.toString();}catch(e){return '#';}};
 window.virtusSafeMedia=function(v){var s=String(v||'').trim();if(s.indexOf('#asset-')===0)return s;if(/^data:(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm));base64,/i.test(s))return s;try{var u=new URL(s.replace(/[\u0000-\u0020\u007F]/g,''));if(u.protocol!=='https:'&&u.protocol!=='http:'&&u.protocol!=='blob:')return '';u.username='';u.password='';return u.toString();}catch(e){return '';}};
 window.virtusFotoPadrao=function(){return (window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS['avatar-padrao'])||'#asset-avatar-padrao';};
-window.virtusRankSocialPerfil=function(p){if(!p)return 1;if(p.userId==='cliente-teste')return 1;if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 4;return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[p.socialPlan]||1;};
+window.virtusRankSocialPerfil=function(p){if(!p)return 1;if(p.userId==='cliente-teste'||p.userId==='convidado')return 1;if(p.userId==='virtus')return 4;return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[p.socialPlan]||1;};
 window.virtusResolveAsset=function(u){u=String(u||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)return window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;};
 function virtusAssetPayload(nome){var a=window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS[nome];if(!a)return '';var i=String(a).indexOf(',');return i>-1?String(a).slice(i+1).replace(/\s/g,''):'';}
 function virtusValorAssetFoto(u,nome,padraoCaminho){var s=String(u||'').trim();if(!s)return false;var baixo=s.toLowerCase();if(baixo==='#asset-'+nome||baixo==='asset-'+nome||baixo==='#'+nome||baixo===nome)return true;var asset=window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS[nome];if(asset&&s===asset)return true;if(/^data:image\//i.test(s)){var i=s.indexOf(',');var payload=i>-1?s.slice(i+1).replace(/\s/g,''):'';var esperado=virtusAssetPayload(nome);return Boolean(payload&&esperado&&payload===esperado);}var caminho=baixo.split(/[?#]/)[0];try{caminho=decodeURIComponent(caminho);}catch(e){}return padraoCaminho.test(caminho);}
 window.virtusFotoPadraoValor=function(u){return virtusValorAssetFoto(u,'avatar-padrao',/(^|\/)(avatar[-_]padrao|avatar[-_]default|default[-_]avatar|boneco|1000207578[^\/]*)(\.(webp|png|jpe?g|gif))?$/);};
 window.virtusFotoLogoValor=function(u){return virtusValorAssetFoto(u,'logo',/(^|\/)(assets\/logo|virtus[-_]logo|virtus-v|1000062743)(\.(webp|png|jpe?g|gif))?$/);};
-window.virtusEhPerfilVirtus=function(p){return Boolean(p&&(p.userId==='virtus'||p.role==='owner'));};
-window.virtusFotoPerfil=function(p){if(!p)return window.virtusFotoPadrao();var candidatos=[];if(window.virtusRankSocialPerfil(p)>=3&&p.socialAvatarGif)candidatos.push(p.socialAvatarGif);if(p.photoUrl)candidatos.push(p.photoUrl);for(var i=0;i<candidatos.length;i++){var u=candidatos[i];if(window.virtusFotoPadraoValor(u)||window.virtusFotoLogoValor(u))continue;var seguro=window.virtusResolveAsset(window.virtusSafeMedia(u));if(seguro)return seguro;}return window.virtusEhPerfilVirtus(p)?(window.virtusResolveAsset('#asset-logo')||'#asset-logo'):window.virtusFotoPadrao();};
-window.virtusLimparFotoPerfil=function(p){if(!p||typeof p!=='object')return false;var mudou=false;if(p.userId==='virtus'){if(p.role!=='owner'){p.role='owner';mudou=true;}if(p.plan!=='revendedor-pro'){p.plan='revendedor-pro';mudou=true;}if(p.socialPlan!=='verificado'){p.socialPlan='verificado';mudou=true;}}if(p.userId==='cliente-teste'){if(p.role==='owner'||p.role==='admin'){p.role='user';mudou=true;}if(p.plan==='revendedor-pro'||p.plan==='pro'){p.plan='cliente';mudou=true;}if(p.socialPlan==='verificado'){p.socialPlan='gratuito';mudou=true;}if(window.virtusBannerTech&&window.virtusBannerTech(p.socialBanner)){p.socialBanner='';mudou=true;}}if(p.userId==='virtus'||p.userId==='cliente-teste'){['photoUrl','socialAvatarGif'].forEach(function(k){if(p[k]&&(window.virtusFotoPadraoValor(p[k])||window.virtusFotoLogoValor(p[k]))){p[k]='';mudou=true;}});}return mudou;};
-window.virtusMigrarPerfisArmazenados=function(){try{var cur=localStorage.getItem('virtus_current_profile')||'';var list=null;try{list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'null');}catch(e){}var mudou=false;if(!Array.isArray(list)){if(cur!=='cliente-teste')return false;list=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'',role:'owner',plan:'revendedor-pro',socialPlan:'verificado'}];mudou=true;}list.forEach(function(p){if(window.virtusLimparFotoPerfil(p))mudou=true;});if(cur==='cliente-teste'&&!list.some(function(p){return p&&p.userId==='cliente-teste';})){list.push({userId:'cliente-teste',numericId:window.virtusNewNumericId?window.virtusNewNumericId(list):'',name:'Cliente Virtus',email:'',bio:'Cliente da Virtus Shop.',photoUrl:'',role:'user',plan:'cliente',socialPlan:'gratuito',testClient:true,createdAt:new Date().toISOString()});mudou=true;}if(mudou){window.virtusQuarentenaSeCorrompido('virtus_profiles_v1');localStorage.setItem('virtus_profiles_v1',JSON.stringify(list));}return mudou;}catch(e){return false;}};
-window.virtusBannerTech=function(u){u=String(u||'').trim();return u==='#asset-banner-fundo'||u==='assets/banner-fundo.jpg'||u==='/assets/banner-fundo.jpg'||Boolean(window.__VIRTUS_ASSETS&&u&&u===window.__VIRTUS_ASSETS['banner-fundo']);};
-window.virtusBannerPerfil=function(p){if(!p)return '';var u=String(p.socialBanner||'').trim();var tech=window.virtusBannerTech(u);if(p.userId==='virtus'&&(!u||tech))return window.virtusResolveAsset('#asset-banner-fundo');if(tech||window.virtusRankSocialPerfil(p)<2)return '';if(window.virtusRankSocialPerfil(p)<3&&(/^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u)))return '';return window.virtusResolveAsset(window.virtusSafeMedia(u));};
+window.virtusEhPerfilVirtus=function(p){return Boolean(p&&p.userId==='virtus');};
+window.virtusCargoPerfil=function(p){if(!p)return 'user';if(p.userId==='virtus')return 'owner';if(p.userId==='cliente-teste'&&p.role==='verificado')return 'verificado';return ['influencer','verificado','user'].indexOf(p.role)>-1?p.role:'user';};
+window.virtusAssetExclusivoValor=function(u){var t=String(u||'').trim().toLowerCase();if(t.indexOf('#asset-')===0)return true;return window.virtusFotoLogoValor(u)||window.virtusFotoPadraoValor(u)||/(^|\/)(banner[-_]fundo|banner[-_]vertical|1000062742)(\.(webp|png|jpe?g|gif))?([?#].*)?$/.test(t.split(/[?#]/)[0]);};
+window.virtusFotoPerfil=function(p){if(!p)return window.virtusFotoPadrao();if(p.userId==='virtus')return window.virtusResolveAsset('#asset-logo')||'#asset-logo';var candidatos=[];if(window.virtusRankSocialPerfil(p)>=3&&p.socialAvatarGif)candidatos.push(p.socialAvatarGif);if(p.photoUrl)candidatos.push(p.photoUrl);for(var i=0;i<candidatos.length;i++){var u=candidatos[i];if(window.virtusAssetExclusivoValor(u))continue;var seguro=window.virtusResolveAsset(window.virtusSafeMedia(u));if(seguro)return seguro;}return window.virtusEhPerfilVirtus(p)?(window.virtusResolveAsset('#asset-logo')||'#asset-logo'):window.virtusFotoPadrao();};
+window.virtusLimparFotoPerfil=function(p){if(!p||typeof p!=='object')return false;var mudou=false;function set(k,v){if(p[k]!==v){p[k]=v;mudou=true;}}if(p.userId==='virtus'){set('role','owner');set('plan','revendedor-pro');set('socialPlan','verificado');if(!p.name||/^\s*$/.test(p.name))set('name','Virtus Shop');['photoUrl','socialAvatarGif','socialBanner'].forEach(function(k){if(p[k])set(k,'');});return mudou;}if(p.role==='owner'||p.role==='admin')set('role','user');if(p.userId==='cliente-teste'||p.userId==='convidado'){if(p.role!=='user'&&!(p.userId==='cliente-teste'&&p.role==='verificado'))set('role','user');if(p.userId==='convidado'){set('plan','cliente');set('socialPlan','gratuito');}if(p.socialPlan==='verificado'&&p.userId==='cliente-teste')set('socialPlan','gratuito');}if(p.name&&/^\s*virtus\s*shop\s*$/i.test(p.name))set('name',p.userId==='cliente-teste'?'Cliente Virtus':p.userId==='convidado'?'Visitante':'Membro Virtus');if(p.storeName&&/^\s*virtus\s*shop\s*$/i.test(p.storeName))set('storeName','');['photoUrl','socialAvatarGif','socialBanner'].forEach(function(k){if(p[k]&&window.virtusAssetExclusivoValor&&window.virtusAssetExclusivoValor(p[k]))set(k,'');});return mudou;};
+window.virtusMigrarPerfisArmazenados=function(){try{var cur=localStorage.getItem('virtus_current_profile')||'';var list=null;try{list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'null');}catch(e){}var mudou=false;if(!Array.isArray(list))list=[];var vistos={},limpa=[];list.forEach(function(p){if(!p||typeof p!=='object'||!p.userId||vistos[p.userId]){mudou=true;return;}vistos[p.userId]=1;limpa.push(p);});list=limpa;if(!list.some(function(p){return p.userId==='virtus';})){list.unshift({userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências. Perfil conferido, vendedor original e confiável na plataforma.',photoUrl:'',role:'owner',plan:'revendedor-pro',socialPlan:'verificado'});mudou=true;}list.forEach(function(p){if(window.virtusLimparFotoPerfil(p))mudou=true;});if(cur==='cliente-teste'&&!list.some(function(p){return p.userId==='cliente-teste';})){list.push({userId:'cliente-teste',numericId:window.virtusNewNumericId?window.virtusNewNumericId(list):'',name:'Cliente Virtus',email:'',bio:'Cliente da Virtus Shop.',photoUrl:'',role:'user',plan:'cliente',socialPlan:'gratuito',testClient:true,createdAt:new Date().toISOString()});mudou=true;}if(!list.some(function(p){return p.userId===cur;})){if(!list.some(function(p){return p.userId==='convidado';})){list.push({userId:'convidado',numericId:window.virtusNewNumericId?window.virtusNewNumericId(list):'',name:'Visitante',email:'',bio:'',photoUrl:'',role:'user',plan:'cliente',socialPlan:'gratuito',createdAt:new Date().toISOString()});}cur='convidado';try{localStorage.setItem('virtus_current_profile',cur);}catch(e){}mudou=true;}if(mudou){window.virtusQuarentenaSeCorrompido('virtus_profiles_v1');localStorage.setItem('virtus_profiles_v1',JSON.stringify(list));}return mudou;}catch(e){return false;}};
+window.virtusBannerTech=function(u){var t=String(u||'').trim();if(!t)return false;var baixo=t.toLowerCase();if(baixo.indexOf('#asset-')===0)return true;if(window.__VIRTUS_ASSETS){for(var k in window.__VIRTUS_ASSETS){if(t===window.__VIRTUS_ASSETS[k])return true;}}if(/^data:image\//i.test(t)){var i=t.indexOf(',');var payload=i>-1?t.slice(i+1).replace(/\s/g,''):'';return Boolean(payload&&payload===virtusAssetPayload('banner-fundo'));}var caminho=baixo.split(/[?#]/)[0];try{caminho=decodeURIComponent(caminho);}catch(e){}return /(^|\/)(banner[-_]fundo|banner[-_]vertical|1000062742)(\.(webp|png|jpe?g|gif))?$/.test(caminho);};
+window.virtusBannerPerfil=function(p){if(!p)return '';var u=String(p.socialBanner||'').trim();var tech=window.virtusBannerTech(u);if(p.userId==='virtus')return window.virtusResolveAsset('#asset-banner-fundo');if(tech||window.virtusRankSocialPerfil(p)<2)return '';if(window.virtusRankSocialPerfil(p)<3&&(/^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u)))return '';return window.virtusResolveAsset(window.virtusSafeMedia(u));};
 window.virtusStoryEstado=function(userId){try{var d=JSON.parse(localStorage.getItem('virtus_social_v1')||'{}')||{};var cutoff=Date.now()-24*3600*1000;var list=(Array.isArray(d.stories)?d.stories:[]).filter(function(x){return x&&x.authorId===userId&&x.createdAt>cutoff;});if(!list.length)return 'none';var cur='';try{cur=localStorage.getItem('virtus_current_profile')||'';}catch(e){}var seen=(d.seenStories&&Array.isArray(d.seenStories[cur]))?d.seenStories[cur]:[];return list.every(function(x){return seen.indexOf(x.id)>-1;})?'seen':'story-unseen';}catch(e){return 'none';}};
 window.virtusSyncPerfilGlobal=function(){try{if(window.__virtusSyncPerfilUI)window.__virtusSyncPerfilUI();}catch(e){}try{if(window.syncMenuVirtus)window.syncMenuVirtus();}catch(e){}try{if(window.__virtusSyncSocialUI)window.__virtusSyncSocialUI();}catch(e){}};
 
@@ -79,7 +81,7 @@ document.querySelectorAll('input:not([maxlength]),textarea:not([maxlength])').fo
 })();
 </script>
     <script>
-window.virtusContaPrincipal=function(){try{if(window.__virtusModoTesteCliente)return false;if((localStorage.getItem('virtus_current_profile')||'')==='cliente-teste')return false;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list)||!list.length)return true;var prof=list.find(function(x){return x&&x.userId===cur;})||list[0];if(!prof||prof.userId==='cliente-teste')return false;return prof.userId==='virtus'||prof.role==='owner';}catch(e){return false;}};
+window.virtusContaPrincipal=function(){try{if(window.__virtusModoTesteCliente)return false;if((localStorage.getItem('virtus_current_profile')||'')==='cliente-teste')return false;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list)||!list.length)return false;var prof=list.find(function(x){return x&&x.userId===cur;})||list[0];if(!prof||prof.userId==='cliente-teste')return false;return prof.userId==='virtus';}catch(e){return false;}};
 window.virtusInternoVisivel=function(){try{return window.virtusContaPrincipal()&&sessionStorage.getItem('virtus_interno_ok')==='1'&&!window.__virtusModoTesteCliente;}catch(e){return false;}};
 window.virtusPodeVerTeste=function(){return window.virtusInternoVisivel();};
 window.virtusTesteDesbloqueado=function(){try{return Boolean(window.__virtusModoTesteCliente)&&sessionStorage.getItem('virtus_teste_ok')==='1';}catch(e){return false;}};
@@ -3484,8 +3486,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
         <div class="vm-member-wrap">
             <div class="vm-member-card" id="menuMemberCard">
                 <span class="vm-member-banner"><img id="menuMemberBanner" alt="" class="hidden" style="display:none" onerror="this.classList.add('hidden');this.style.display='none'"></span>
-                <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
-                <strong id="menuMemberName">Virtus Shop</strong>
+                <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">•</span></span>
+                <strong id="menuMemberName">Visitante</strong>
                 <small id="menuMemberId">ID ••••••••</small>
                 <span id="menuMemberRole" class="vm-member-role"></span>
                 <span id="menuMemberPlan"></span>
@@ -4106,12 +4108,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const lista = safeGetJSON('virtus_profiles_v1', null);
                     if (Array.isArray(lista) && lista.length) {
                         if (lista.some(p => p && p.userId === id)) return id;
-                        if (lista.some(p => p && p.userId === 'virtus')) return 'virtus';
+                        if (lista.some(p => p && p.userId === 'convidado')) return 'convidado';
                         const primeiro = lista.find(p => p && window.virtusJsId(p.userId));
-                        return primeiro ? window.virtusJsId(primeiro.userId) : 'virtus';
+                        return primeiro && primeiro.userId !== 'virtus' ? window.virtusJsId(primeiro.userId) : 'convidado';
                     }
-                    return id || 'virtus';
-                } catch (e) { return 'virtus'; }
+                    return id && id !== 'virtus' ? id : 'convidado';
+                } catch (e) { return 'convidado'; }
             }
             function saudacaoChat() {
                 return { role: 'ai', text: 'Olá! Sou o Virtus Suporte. Como posso ajudar você hoje?' };
@@ -4845,7 +4847,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const img = p.image || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent((p.name || 'Virtus').slice(0, 14))}`;
                     const sold = vendidosProduto(p);
                     const owner = profileById(p.ownerUserId || 'virtus') || {};
-                    const verified = ['verificado','owner','admin'].includes(owner.role) || ['revendedor','revendedor-pro','pro'].includes(owner.plan);
+                    const verified = owner.userId === 'virtus' || owner.role === 'verificado' || ['revendedor','revendedor-pro','pro'].includes(owner.plan);
                     const shipping = p.full
                         ? '<span class="vm-full">FULL</span><span>Entrega rápida</span>'
                         : (p.freeShipping ? '<span>Frete grátis</span>' : (p.shippingText ? `<span>${esc(p.shippingText)}</span>` : ''));
@@ -4866,7 +4868,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             ${sold > 0 ? `<span class="vm-sold">${vendidosTexto(sold)}</span>` : ''}
                             <span class="vm-pix">no Pix</span>
                             ${shipping ? `<span class="vm-shipping">${shipping}</span>` : ''}
-                            <button type="button" class="vm-seller" onclick="event.stopPropagation();window.abrirPerfilPublico('${window.virtusJsId(p.ownerUserId || 'virtus')}')">${esc(p.storeName || owner.storeName || owner.name || 'Virtus Shop')}${verified ? ' ' + seloVerificado() : ''} · ${esc(p.category || '')}</button>
+                            <button type="button" class="vm-seller" onclick="event.stopPropagation();window.abrirPerfilPublico('${window.virtusJsId(p.ownerUserId || 'virtus')}')">${esc((p.ownerUserId || 'virtus') === 'virtus' ? (p.storeName || owner.storeName || owner.name || 'Virtus Shop') : ((p.storeName && !/^\s*virtus\s*shop\s*$/i.test(p.storeName) ? p.storeName : '') || owner.storeName || owner.name || 'Loja Virtus'))}${verified ? ' ' + seloVerificado() : ''} · ${esc(p.category || '')}</button>
                         </div>
                     </article>`;
                 }).join('');
@@ -5044,7 +5046,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             const MARKET_NOTICES_KEY = 'virtus_market_notices_v1';
             function carregarAvisosMarketplace() {
                 const lista = safeGetJSON(MARKET_NOTICES_KEY, []);
-                return Array.isArray(lista) ? lista.filter(a => a && a.titulo && (window.virtusPodeVerTeste() || !/admin|simula|modo teste|cliente teste/i.test(String(a.titulo) + ' ' + String(a.texto || '')))) : [];
+                return Array.isArray(lista) ? lista.filter(a => a && a.titulo && (window.virtusPodeVerTeste() || !/admin|simula|modo[ -]?teste|cliente[ -]?teste|painel interno|fundador/i.test(String(a.titulo) + ' ' + String(a.texto || '')))) : [];
             }
             function salvarAvisosMarketplace(lista) {
                 safeSetJSON(MARKET_NOTICES_KEY, lista.slice(0, 100));
@@ -5211,7 +5213,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function abrirLojasMarketplace() {
                 let list = [];
                 list = window.virtusLerJSONGuardado('virtus_profiles_v1', []) || [];
-                if (!Array.isArray(list) || !list.length) list = [{ userId: 'virtus', name: 'Virtus Shop', role: 'owner', photoUrl: '' }];
+                if (!Array.isArray(list)) list = [];
+                list = list.filter(profile => profile && profile.userId !== 'cliente-teste' && profile.userId !== 'convidado');
+                if (!list.length) list = [{ userId: 'virtus', name: 'Virtus Shop', role: 'owner', photoUrl: '' }];
                 abrirFolhaMarketplace('Lojas e membros', 'Lojas reais cadastradas neste navegador. Toque para abrir o perfil público.',
                     list.map(profile => {
                         const total = state.products.filter(p => (p.ownerUserId || 'virtus') === profile.userId).length;
@@ -5323,18 +5327,19 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 let profiles = [], currentId = '';
                 profiles = window.virtusLerJSONGuardado('virtus_profiles_v1', []) || [];
                 try { currentId = localStorage.getItem('virtus_current_profile') || ''; } catch (e) {}
-                const profile = (Array.isArray(profiles) && profiles.find(p => p.userId === currentId)) || (Array.isArray(profiles) && profiles[0]) || { name: 'Virtus Shop', userId: 'virtus', role: 'owner', photoUrl: '' };
+                const profile = (Array.isArray(profiles) && profiles.find(p => p.userId === currentId)) || (Array.isArray(profiles) && profiles.find(p => p.userId === 'convidado')) || { name: 'Visitante', userId: 'convidado', role: 'user', plan: 'cliente', socialPlan: 'gratuito', photoUrl: '' };
                 const nameEl = $('menuMemberName'), idEl = $('menuMemberId'), roleEl = $('menuMemberRole'), img = $('menuMemberImg'), initial = $('menuMemberInitial');
                 if (!nameEl) return;
                 nameEl.textContent = profile.name || 'Membro Virtus';
                 idEl.textContent = 'ID ' + window.virtusDisplayId(profile);
                 const roles = { owner: ['Fundador', '#ff3b4e'], admin: ['Admin', '#ff7d86'], influencer: ['Influencer', '#ffd166'], verificado: ['Verificado', '#67ff86'], user: ['Usuário', '#a7b0ab'] };
-                const role = roles[profile.role] || roles.user;
-                roleEl.innerHTML = window.virtusCargoIcon(profile.role || 'user', 14) + role[0]; roleEl.style.color = role[1];
-                const rankMenu = (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') ? 3 : ({ cliente: 1, comprador: 1, reels: 1, revendedor: 2, 'revendedor-pro': 3, pro: 3 }[profile.plan] || 1);
+                const cargoMenu = window.virtusCargoPerfil(profile);
+                const role = roles[cargoMenu] || roles.user;
+                roleEl.innerHTML = window.virtusCargoIcon(cargoMenu, 14) + role[0]; roleEl.style.color = role[1];
+                const rankMenu = (profile.userId === 'virtus') ? 3 : ({ cliente: 1, comprador: 1, reels: 1, revendedor: 2, 'revendedor-pro': 3, pro: 3 }[profile.plan] || 1);
                 document.querySelectorAll('#virtusMenuDrawer .vm-panel[data-level]').forEach(b => b.classList.toggle('vm-locked', rankMenu < Number(b.getAttribute('data-level') || 1)));
                 const planEl = $('menuMemberPlan');
-                if (planEl) planEl.innerHTML = window.virtusPlanBadgeHtml ? window.virtusPlanBadgeHtml(profile.plan) : '';
+                if (planEl) planEl.innerHTML = window.virtusPlanBadgeHtml ? window.virtusPlanBadgeHtml(profile.userId === 'virtus' ? 'revendedor-pro' : profile.userId === 'convidado' ? 'cliente' : profile.plan) : '';
                 const photo = window.virtusFotoPerfil(profile);
                 const bannerMenu = window.virtusBannerPerfil(profile);
                 const bannerEl = $('menuMemberBanner');
@@ -5433,17 +5438,17 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 let list = [], id = '';
                 list = window.virtusLerJSONGuardado('virtus_profiles_v1', []) || [];
                 try { id = localStorage.getItem('virtus_current_profile') || ''; } catch (e) {}
-                if (!Array.isArray(list) || !list.length) return { userId: 'virtus', name: 'Virtus Shop', role: 'owner', plan: 'revendedor-pro' };
-                return list.find(x => x.userId === id) || list[0];
+                if (!Array.isArray(list) || !list.length) return { userId: 'convidado', name: 'Visitante', role: 'user', plan: 'cliente', socialPlan: 'gratuito' };
+                return list.find(x => x.userId === id) || list.find(x => x.userId === 'convidado') || { userId: 'convidado', name: 'Visitante', role: 'user', plan: 'cliente', socialPlan: 'gratuito' };
             }
             function planoRankAtual() {
                 const pr = perfilAtualLocal();
-                if (pr.userId === 'virtus' || pr.role === 'owner' || pr.role === 'admin') return 3;
+                if (pr.userId === 'virtus') return 3;
                 return { cliente: 1, comprador: 1, reels: 1, revendedor: 2, 'revendedor-pro': 3, pro: 3 }[pr.plan] || 1;
             }
             function produtosDoMembro() {
                 const pr = perfilAtualLocal();
-                if (pr.userId === 'virtus' || pr.role === 'owner' || pr.role === 'admin') return state.products;
+                if (pr.userId === 'virtus') return state.products;
                 return state.products.filter(x => (x.ownerUserId || 'virtus') === pr.userId);
             }
             window.salvarLojaRevendedor = function () {
@@ -5496,8 +5501,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             };
             window.removerProdutoVitrine = function (id) {
                 const me = perfilAtualLocal();
-                const removido = state.products.find(x => x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.role === 'owner' || me.role === 'admin'));
-                state.products = state.products.filter(x => !(x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.role === 'owner' || me.role === 'admin')));
+                const removido = state.products.find(x => x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.userId === 'virtus'));
+                state.products = state.products.filter(x => !(x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.userId === 'virtus')));
                 saveState(); renderCategories(); renderProducts(); renderCart();
                 if (removido) registrarAvisoMarketplace('removido', 'Produto removido da vitrine', removido.name);
                 window.abrirOpcaoVirtus('vitrine');
@@ -6002,7 +6007,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (!podeFerramenta(2)) { showToast('Registrar venda é do Plano Revendedor.'); return; }
                 const produtoVenda = state.products.find(x => x.id === id);
                 const meVenda = perfilAtualLocal();
-                if (!produtoVenda || !((produtoVenda.ownerUserId || 'virtus') === meVenda.userId || meVenda.role === 'owner' || meVenda.role === 'admin')) return;
+                if (!produtoVenda || !((produtoVenda.ownerUserId || 'virtus') === meVenda.userId || meVenda.userId === 'virtus')) return;
                 state.sales[id] = (state.sales[id] || 0) + 1;
                 state.salesByDay[6] = (state.salesByDay[6] || 0) + 1;
                 saveState();
@@ -6847,7 +6852,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 box.classList.remove('hidden');
                 memberSearchTimer = window.setTimeout(() => {
                     if (seq !== memberSearchSeq) return;
-                    const local = profiles.filter(p => window.virtusPodeVerTeste() || p.userId !== 'cliente-teste').map(p => ({ name: p.name, email: p.email || '', userId: p.userId, numericId: window.virtusDisplayId(p), roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)), photoUrl: p.photoUrl || '', role: p.role, socialPlan: p.socialPlan, socialAvatarGif: p.socialAvatarGif }));
+                    const local = profiles.filter(p => (window.virtusPodeVerTeste() || p.userId !== 'cliente-teste') && p.userId !== 'convidado').map(p => ({ name: p.name, email: p.email || '', userId: p.userId, numericId: window.virtusDisplayId(p), roleLabel: roleMeta(p.role, p).label, verified: (p.userId === 'virtus' || p.role === 'verificado' || ['revendedor','revendedor-pro'].includes(p.plan)), photoUrl: p.photoUrl || '', role: p.role, socialPlan: p.socialPlan, socialAvatarGif: p.socialAvatarGif }));
                     const termos = textoBusca(q).split(' ').filter(Boolean);
                     const members = local.filter(m => {
                         const alvo = textoBusca(m.name + ' ' + m.email + ' ' + m.userId + ' ' + m.numericId + ' ' + m.roleLabel);
@@ -6877,7 +6882,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
             function updateProfileBubble(profile) {
                 if (!profile || typeof profile !== 'object') return;
-                const roleKey = typeof profile.role === 'string' ? profile.role : 'user';
+                const roleKey = window.virtusCargoPerfil(profile);
                 const meta = Object.prototype.hasOwnProperty.call(PROFILE_ROLE_META, roleKey)
                     ? PROFILE_ROLE_META[roleKey]
                     : PROFILE_ROLE_META.user;
@@ -7014,7 +7019,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function profilePlan(profile) {
                 if (!profile) return null;
                 if (profile.userId === 'cliente-teste') return PROFILE_PLANS.cliente;
-                if (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') return PROFILE_PLANS['revendedor-pro'];
+                if (profile.userId === 'virtus') return PROFILE_PLANS['revendedor-pro'];
                 return planMeta(profile.plan) || PROFILE_PLANS.cliente;
             }
             function planIconHtml(planId, size) {
@@ -7102,7 +7107,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function profileSocialPlan(profile) {
                 if (!profile) return SOCIAL_PLANS.gratuito;
                 if (profile.userId === 'cliente-teste') return SOCIAL_PLANS.gratuito;
-                if (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') return SOCIAL_PLANS.verificado;
+                if (profile.userId === 'virtus') return SOCIAL_PLANS.verificado;
                 return socialPlanMeta(profile.socialPlan) || SOCIAL_PLANS.gratuito;
             }
             function removerBoostsSociais(userId) {
@@ -7171,7 +7176,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 safeSetJSON(PROFILES_KEY, profiles);
                 currentProfileId = '';
                 try { currentProfileId = localStorage.getItem(CURRENT_PROFILE_KEY) || ''; } catch (e) {}
-                if (!profiles.some(p => p.userId === currentProfileId)) currentProfileId = (profiles.find(p => p.userId !== 'virtus' && p.userId !== 'cliente-teste' && p.role !== 'owner') || profiles[0] || seedProfiles()[0]).userId;
+                if (!profiles.some(p => p.userId === currentProfileId)) { if (!profiles.some(p => p.userId === 'convidado')) profiles.push({ userId: 'convidado', name: 'Visitante', email: '', bio: '', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', createdAt: new Date().toISOString() }); currentProfileId = 'convidado'; }
             }
             function saveProfiles() {
                 const ok = safeSetJSON(PROFILES_KEY, profiles);
@@ -7183,7 +7188,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             function profileById(id) { return profiles.find(p => p.userId === id) || null; }
             function displayId(profile) { return window.virtusDisplayId(profile); }
             function currentProfile() { return profileById(currentProfileId); }
-            function roleMeta(role) { return PROFILE_ROLES[role] || PROFILE_ROLES.user; }
+            function roleMeta(role, profile) { const cargo = profile ? window.virtusCargoPerfil(profile) : (role === 'owner' || role === 'admin' ? 'user' : role); return PROFILE_ROLES[cargo] || PROFILE_ROLES.user; }
             
             const STORE_RATINGS_KEY = 'virtus_store_ratings_v1';
             function loadStoreRatings() {
@@ -7279,7 +7284,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
 
             
-            function roleGlyph(role, size) {
+            function roleGlyph(role, size, profile) { role = profile ? window.virtusCargoPerfil(profile) : (role === 'owner' || role === 'admin' ? 'user' : role);
                 size = size || 16;
                 return window.virtusCargoIcon(role, size);
             }
@@ -7306,7 +7311,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 return '<span class="ps-verifiedSeal" title="Verificado" aria-label="Verificado"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(7,19,11,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#07130b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#07130b" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg></span>';
             }
             function psAvatarHtml(src, name, roleId, size, extraClass, idAttr, userId, ownerProfile) {
-                const meta = roleMeta(roleId);
+                const meta = roleMeta(roleId, ownerProfile || (userId ? { userId: userId, role: roleId } : null));
                 const owner = ownerProfile && typeof ownerProfile === 'object' ? Object.assign({}, ownerProfile, { userId: ownerProfile.userId || userId || '', role: ownerProfile.role || roleId, photoUrl: src || '' }) : { userId: userId || '', role: roleId, photoUrl: src || '' };
                 const photo = window.virtusFotoPerfil(owner);
                 const storyCls = userId ? ' ' + window.virtusStoryEstado(userId) : '';
@@ -7314,10 +7319,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<img src="' + esc(photo) + '" alt="Foto de ' + esc(name || 'perfil') + '" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">'
                     + '<span class="ps-avatarInitials" style="display:none">' + esc(profileInitials(name)) + '</span></span>';
             }
-            function psRoleBadgeHtml(roleId, compact) {
-                const meta = roleMeta(roleId);
+            function psRoleBadgeHtml(roleId, compact, profile) {
+                const meta = roleMeta(roleId, profile);
                 return '<span class="ps-badge' + (compact ? ' ps-badgeCompact' : '') + '" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
-                    + roleGlyph(roleId, compact ? 11 : 14) + esc(meta.label) + '</span>';
+                    + roleGlyph(roleId, compact ? 11 : 14, profile) + esc(meta.label) + '</span>';
             }
             function psToast(message, type) {
                 const modal = $('profileModal');
@@ -7403,16 +7408,16 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 window.setTimeout(renderFn, 380);
             }
             function psPreviewCardHtml(preview) {
-                const meta = roleMeta(preview.role);
+                const meta = roleMeta(preview.role, preview);
                 return '<aside class="ps-previewCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '" aria-label="Prévia pública do perfil">'
                     + '<div class="ps-previewHeader"><span>PRÉVIA PÚBLICA</span></div>'
                     + '<div class="ps-previewCover"' + (window.virtusBannerPerfil(preview) ? ' style="background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url(&quot;' + esc(window.virtusBannerPerfil(preview)) + '&quot;)!important;background-size:cover!important;background-position:center!important"' : '') + '><span class="ps-previewCoverGrid"></span></div>'
                     + '<div class="ps-previewBody">'
                     + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar', preview.userId, preview)
-                    + ((preview.role === 'verificado' || preview.role === 'owner' || preview.role === 'admin' || ['revendedor', 'revendedor-pro'].includes(preview.plan)) ? '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span>' : '') + '</div>'
+                    + ((preview.userId === 'virtus' || preview.role === 'verificado' || ['revendedor', 'revendedor-pro'].includes(preview.plan)) ? '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span>' : '') + '</div>'
                     + '<div class="ps-previewNameRow"><h3 id="psPreviewName">' + esc(preview.name) + '</h3>'
-                    + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true) + '</span>'
-                    + (preview.plan ? planBadgeHtml(preview.plan, true) : '') + '</div>'
+                    + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true, preview) + '</span>'
+                    + (profilePlan(preview) ? planBadgeHtml(profilePlan(preview).id, true) : '') + '</div>'
                     + '<p class="ps-previewBio" id="psPreviewBio">' + esc(preview.bio) + '</p>'
                     + '<div class="ps-previewMeta"><div><span>ID</span><strong>' + window.virtusJsId(preview.numericId || preview.userId) + '</strong></div>'
                     + '<div><span>Cargo</span><strong style="color:' + meta.tone + '">' + esc(meta.label) + '</strong></div>'
@@ -7426,16 +7431,16 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<p class="ps-subtitle">Identidade, cargo e reputação em um só lugar.</p></div>';
             }
             function psEditorHeadHtml(profile, editing, form) {
-                const meta = roleMeta(editing ? form.role : profile.role);
+                const meta = roleMeta(editing ? form.role : profile.role, profile);
                 return '<div class="ps-cover"' + (window.virtusBannerPerfil(profile) ? ' style="background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url(&quot;' + esc(window.virtusBannerPerfil(profile)) + '&quot;)!important;background-size:cover!important;background-position:center!important"' : '') + '><span class="ps-coverGlow"></span><span class="ps-coverGrid"></span>'
-                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span>'
+                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>' + (profile.userId === 'virtus' ? 'Perfil Virtus' : 'Perfil') + '</span>'
                     + '<span class="ps-coverId">ID ' + esc(displayId(profile)) + '</span></div></div>'
                     + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
                     + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar', profile.userId, profile)
                     + '<span class="ps-avatarStatus"></span></div>'
                     + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name">' + esc(profile.name) + '</h2>'
-                    + ((profile.role === 'verificado' || profile.role === 'owner' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? verifiedSealHtml(20) : '')
-                    + psRoleBadgeHtml(profile.role, false) + profilePlanBadgeHtml(profile, false) + '</div>'
+                    + ((profile.userId === 'virtus' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? verifiedSealHtml(20) : '')
+                    + psRoleBadgeHtml(profile.role, false, profile) + profilePlanBadgeHtml(profile, false) + '</div>'
                     + '<p class="ps-email">' + esc(profile.email || '') + '</p>'
                     + '<button type="button" class="ps-idButton" onclick="window.copiarIdPerfil(\'' + window.virtusJsId(profile.userId) + '\')" title="Copiar ID">'
                     + '<span class="ps-idLabel">ID</span><span class="ps-idValue">' + esc(displayId(profile)) + '</span>' + psIcon('copy', 14) + '</button></div>'
@@ -7456,7 +7461,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 profileSystemView = 'central'; profileSystemUserId = currentProfileId;
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
-                const meta = roleMeta(profile.role);
+                const meta = roleMeta(profile.role, profile);
                 const preview = {
                     userId: profile.userId,
                     numericId: displayId(profile),
@@ -7482,7 +7487,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-block"><span class="ps-sectionLabel">Bio</span>'
                     + '<p class="ps-bioText">' + esc(profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.') + '</p></div>'
                     + '<div class="ps-metaGrid">'
-                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + roleGlyph(profile.role, 14) + ' ' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
+                    + '<div class="ps-metaItem"><span class="ps-metaKey">Cargo atual</span><strong style="color:' + meta.tone + '">' + roleGlyph(profile.role, 14, profile) + ' ' + esc(meta.label) + '</strong><small>' + esc(meta.description) + '</small></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Plano atual</span><strong>' + esc(profilePlan(profile) ? profilePlan(profile).name : 'Sem plano ativo') + '</strong><small>' + esc(profilePlan(profile) ? profilePlan(profile).level + ' · ' + profilePlan(profile).price + ' ' + profilePlan(profile).period : 'Plano 1 Cliente grátis por login') + '</small></div>'
                     + '<div class="ps-metaItem"><span class="ps-metaKey">Membro desde</span><strong>' + esc(memberSince(profile.createdAt)) + '</strong><small class="ps-statusText"><i></i>Conta ativa</small></div>'
                     + '</div>'
@@ -7835,7 +7840,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-shell">'
                     + '<section class="ps-editorCard" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
                     + '<div class="ps-cover"><span class="ps-coverGlow"></span><span class="ps-coverGrid"></span>'
-                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span><span class="ps-coverId">Nova conta</span></div></div>'
+                    + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Novo perfil</span><span class="ps-coverId">Nova conta</span></div></div>'
                     + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
                     + psAvatarHtml('', 'Seu nome', 'user', 108, '', 'psIdentityAvatar')
                     + '<span class="ps-avatarStatus"></span></div>'
@@ -7868,8 +7873,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + profiles.filter(p => (window.virtusPodeVerTeste() || p.userId !== 'cliente-teste') && (window.virtusInternoVisivel() || (p.userId !== 'virtus' && p.role !== 'owner' && p.role !== 'admin'))).map(p => '<button type="button" onclick="window.entrarContaPerfil(\'' + window.virtusJsId(p.userId) + '\')" class="ps-idButton" style="justify-content:flex-start;width:100%;padding:10px 12px;border-radius:14px">'
                         + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '', p.userId, p)
                         + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
-                        + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(displayId(p)) + '</small></span>'
-                        + ((p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
+                        + '<small style="color:#7e8c85">' + esc(roleMeta(p.role, p).label) + ' · ID ' + esc(displayId(p)) + '</small></span>'
+                        + ((p.userId === 'virtus' || p.role === 'verificado' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
                         + '<span style="color:#67ff86;font-size:11px;font-weight:800">Entrar</span></button>').join('')
                     + '</div></div></div>'
                     + '</section>'
@@ -7919,7 +7924,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.entrarContaPerfil = function (userId) {
                 const alvo = profileById(userId);
                 if (!alvo) return;
-                if ((alvo.userId === 'virtus' || alvo.role === 'owner' || alvo.role === 'admin') && currentProfileId !== userId && !window.virtusInternoVisivel()) {
+                if (window.__virtusModoTesteCliente || currentProfileId === 'cliente-teste') return;
+                if (alvo.userId === 'cliente-teste' && !window.virtusPodeVerTeste()) return;
+                try { sessionStorage.removeItem('virtus_interno_ok'); } catch (e) {}
+                if ((alvo.userId === 'virtus') && currentProfileId !== userId && !window.virtusInternoVisivel()) {
                     psToast('Conta principal só entra pelo gesto da logo.', 'error');
                     return;
                 }
@@ -7994,7 +8002,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             const SELO_VISTO_KEY = 'virtus_selo_conquista_visto_v1';
             const SELO_RANK = { criador: 1, 'criador-pro': 2, 'social-verificado': 3, verificado: 4, revendedor: 5, 'revendedor-pro': 6 };
             function seloDoPerfil(p) {
-                if (!p || p.userId === 'virtus' || p.role === 'owner') return null;
+                if (!p || p.userId === 'virtus') return null;
                 if (p.plan === 'revendedor-pro') return { id: 'revendedor-pro', nome: 'Selo Revendedor PRO' };
                 if (p.plan === 'revendedor') return { id: 'revendedor', nome: 'Selo Revendedor Verificado' };
                 if (p.role === 'verificado') return { id: 'verificado', nome: 'Selo Verificado' };
@@ -8276,7 +8284,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             + '<p style="margin-top:40px;color:#9fb3a7">Membro não encontrado.</p></div></main>');
                         return;
                     }
-                    const meta = roleMeta(profile.role);
+                    const meta = roleMeta(profile.role, profile);
                     const products = profileProducts(profile.userId);
                     const photo = window.virtusFotoPerfil(profile); const storyEstadoPublico = window.virtusStoryEstado(profile.userId); const bannerPublico = window.virtusBannerPerfil(profile);
                     const avatar = '<img src="' + esc(photo) + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid ' + (storyEstadoPublico==='story-unseen'?'#ff4d8d':storyEstadoPublico==='seen'?'#3a443e':'#67ff86') + ';background:#0a140d;box-shadow:0 0 0 5px #08100b, 0 18px 38px rgba(0,0,0,.55)" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'grid\'">'
@@ -8301,11 +8309,11 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div class="profile-cover" style="position:relative;height:150px;overflow:hidden;background:radial-gradient(420px 220px at 22% 18%, rgba(' + meta.rgb + ',.42), transparent 68%), radial-gradient(420px 220px at 88% 95%, rgba(103,255,134,.14), transparent 72%), linear-gradient(135deg, #0d1710, #050807)">' + (bannerPublico ? '<img src="' + esc(bannerPublico) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : '')
                         + '<span style="position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:44px 44px"></span>'
                         + '<span style="position:absolute;right:-46px;bottom:-86px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(' + meta.rgb + ',.22)"></span>'
-                        + '<span style="position:absolute;right:26px;top:20px;font-size:10px;font-weight:900;letter-spacing:.18em;color:rgba(255,255,255,.55)">VIRTUS SHOP</span></div>'
+                        + '<span style="position:absolute;right:26px;top:20px;font-size:10px;font-weight:900;letter-spacing:.18em;color:rgba(255,255,255,.55)">' + (profile.userId === 'virtus' ? 'VIRTUS SHOP' : 'VIRTUS') + '</span></div>'
                         + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
                         + avatar
                         + '<h1 style="margin:14px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em">' + esc(profile.name)
-                        + ((profile.role === 'verificado' || profile.role === 'owner' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
+                        + ((profile.userId === 'virtus' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
                         + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
                         + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(displayId(profile)) + '</span>'
@@ -8382,7 +8390,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const avatar = '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'"><span style="display:none">' + esc(profileInitials(profile.name)) + '</span>';
                 const summary = current
                     ? 'Você está no <strong style="color:#f4f7f3">' + esc(current.level) + ' · ' + esc(current.name) + '</strong> (' + esc(current.price) + ' ' + esc(current.period) + '). '
-                        + (profile.role === 'owner'
+                        + (profile.userId === 'virtus'
                             ? 'Como Fundador, o Plano 2 · Nível 2 (Revendedor PRO) fica liberado na plataforma.'
                             : 'O selo do plano aparece no seu perfil, na prévia pública e no menu.')
                     : 'Seu plano é o <strong style="color:#f4f7f3">Plano 1 — Cliente grátis</strong> por login: carrinho, favoritos e cálculo de frete.';
@@ -8447,7 +8455,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (!profile || !plan) return;
                 const current = profileSocialPlan(profile);
                 if (profile.userId === 'cliente-teste') { psToast('Conta de teste fica no Plano Social Gratuito; nenhum plano foi aplicado.', 'error'); return; }
-                if (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') { psToast('Fundador/Admin fica no Verificado Social pelo cargo; downgrade não foi aplicado.', 'error'); return; }
+                if (profile.userId === 'virtus') { psToast('Fundador/Admin fica no Verificado Social pelo cargo; downgrade não foi aplicado.', 'error'); return; }
                 if (current.id === plan.id) { psToast('Esse já é o seu plano social atual.', 'success'); return; }
                 if (socialPlanRank(current.id) > socialPlanRank(plan.id)) {
                     const aviso = 'Confirmar downgrade do Social de ' + current.name + ' para ' + plan.name + '? Os benefícios acima de ' + plan.name + ' deixam de valer neste perfil.' + (socialPlanRank(plan.id) < 3 ? ' Os Boosts dos seus posts e reels serão removidos.' : '');
@@ -8621,7 +8629,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<span><b>Acesso</b> Conta local vinculada</span></div>';
                 }
                 const q = String(($('adminMemberSearch') || {}).value || '').trim().toLowerCase();
-                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, displayId(p), p.role, roleMeta(p.role).label, profilePlan(p) ? profilePlan(p).name : ''].join(' ').toLowerCase().includes(q));
+                const filtered = profiles.filter(p => !q || [p.name, p.email, p.userId, displayId(p), p.role, roleMeta(p.role, p).label, profilePlan(p) ? profilePlan(p).name : ''].join(' ').toLowerCase().includes(q));
                 const count = $('adminMembersCount');
                 if (count) count.textContent = filtered.length + ' usuário(s)';
                 if (!filtered.length) {
@@ -8630,8 +8638,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     return;
                 }
                 const html = '<div class="am-userList">' + filtered.map(p => {
-                    const meta = roleMeta(p.role);
-                    const isProtectedAdmin = p.role === 'admin';
+                    const meta = roleMeta(p.role, p);
+                    const isProtectedAdmin = p.userId === 'virtus';
                     const photo = window.virtusFotoPerfil(p);
                     const options = (p.userId === 'virtus' ? ['owner'] : ['user', 'verificado', 'influencer']).map(roleId =>
                         '<option value="' + roleId + '"' + (p.role === roleId ? ' selected' : '') + '>' + PROFILE_ROLES[roleId].label + '</option>').join('');
@@ -8655,8 +8663,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div class="am-userMain"><span class="am-avatar" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
                         + (photo ? '<img loading="lazy" decoding="async" src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
                         + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
-                        + ((p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
-                        + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12) + esc(meta.label) + '</span>'
+                        + ((p.userId === 'virtus' || p.role === 'verificado' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
+                        + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12, p) + esc(meta.label) + '</span>'
                         + profilePlanBadgeHtml(p, true) + socialPlanBadgeHtml(p, true) + '</div>'
                         + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
                         + '<span class="am-userMeta">ID ' + esc(displayId(p)) + ' · Membro desde ' + esc(formatAdminDate(p.createdAt)) + ' · ' + profileProducts(p.userId).length + ' produto(s)</span>'
@@ -8668,6 +8676,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
             window.atualizarMembrosAdmin = function () { adminMembrosHtmlCache = null; renderAdminMembers(false); };
             window.alterarCargoMembro = function (userId, role) {
+                if (!window.virtusInternoVisivel()) return;
                 const profile = profileById(userId);
                 if (!profile || profile.userId === 'virtus' || !['user', 'verificado', 'influencer'].includes(role)) return;
                 profile.role = role;
@@ -8680,6 +8689,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('Cargo de ' + profile.name + ' atualizado.');
             };
             window.alterarPlanoMembro = function (userId, planId) {
+                if (!window.virtusInternoVisivel()) return;
                 const profile = profileById(userId);
                 if (!profile || profile.userId === 'virtus' || !PROFILE_PLANS[planId]) return;
                 const planoAnterior = profile.plan;
@@ -8696,6 +8706,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('Plano de ' + profile.name + ': ' + PROFILE_PLANS[planId].name + ' ativado.');
             };
             window.alterarPlanoSocialMembro = function (userId, planId) {
+                if (!window.virtusInternoVisivel()) return;
                 const profile = profileById(userId);
                 if (!profile || profile.userId === 'virtus' || !SOCIAL_PLANS[planId]) return;
                 if (profile.userId === 'cliente-teste') { showToast('Conta de teste fica no Plano Social Gratuito; nada foi aplicado.'); renderAdminMembers(); return; }
@@ -8712,6 +8723,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('Plano Social de ' + profile.name + ': ' + SOCIAL_PLANS[planId].name + ' ativado.');
             };
             window.removerProdutosMembro = function (userId) {
+                if (!window.virtusInternoVisivel()) return;
                 const profile = profileById(userId);
                 const total = profileProducts(userId).length;
                 if (!profile || !total) { showToast('Esse membro não tem produtos.'); return; }
@@ -8726,6 +8738,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 showToast('Produtos de ' + profile.name + ' removidos.');
             };
             window.removerMembro = function (userId) {
+                if (!window.virtusInternoVisivel()) return;
                 const profile = profileById(userId);
                 if (!profile || userId === 'virtus' || userId === currentProfileId) return;
                 if (!window.confirm('Remover o membro ' + profile.name + ' e todos os produtos dele?')) return;
@@ -9650,19 +9663,19 @@ function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove(
 function loadJSON(k,f){return window.virtusLerJSONGuardado(k,f);}
 function profiles(){if(window.virtusMigrarPerfisArmazenados)window.virtusMigrarPerfisArmazenados();var stored=loadJSON('virtus_profiles_v1',null);var p=stored;var cur='';try{cur=localStorage.getItem('virtus_current_profile')||'';}catch(e){}if(!Array.isArray(p)||!p.length){p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'',role:'owner',plan:'revendedor-pro',socialPlan:'verificado'}];if(cur==='cliente-teste')p.push({userId:'cliente-teste',name:'Cliente Virtus',bio:'Cliente da Virtus Shop.',photoUrl:'',role:'user',plan:'cliente',socialPlan:'gratuito',testClient:true});}var seenIds={};p=p.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x)&&window.virtusJsId(x.userId)&&!seenIds[x.userId]&&(seenIds[x.userId]=1);});if(!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'',role:'owner',plan:'revendedor-pro',socialPlan:'verificado'}];p.forEach(function(x){x.name=typeof x.name==='string'&&x.name.trim()?x.name.slice(0,60):'Membro';x.bio=typeof x.bio==='string'?x.bio.slice(0,180):'';});var mudou=false;p.forEach(function(x){if(window.virtusLimparFotoPerfil(x))mudou=true;});if(window.virtusEnsureNumericIds(p))mudou=true;if(mudou){try{window.virtusQuarentenaSeCorrompido('virtus_profiles_v1');localStorage.setItem('virtus_profiles_v1',JSON.stringify(p));}catch(e){}}return p.filter(function(x){return window.virtusPodeVerTeste()||x.userId!=='cliente-teste'||cur==='cliente-teste';});}
 function numId(p){return window.virtusDisplayId(p);}
-function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return profiles().some(function(p){return p.userId===id;})?id:profiles()[0].userId;}
+function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}var lista=profiles();if(lista.some(function(p){return p.userId===id;}))return id;var comum=lista.find(function(p){return p.userId==='convidado';})||lista.find(function(p){return p.userId!=='virtus'&&p.userId!=='cliente-teste';});return comum?comum.userId:'convidado';}
 function profile(id){return profiles().find(function(p){return p.userId===id;})||null;}
 function me(){return profile(meId());}
-function socialPlanOf(p){if(!p||p.userId==='cliente-teste')return 'gratuito';if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'verificado';return ['gratuito','criador','criador-pro','verificado'].indexOf(p.socialPlan)>-1?p.socialPlan:'gratuito';}
+function socialPlanOf(p){if(!p||p.userId==='cliente-teste'||p.userId==='convidado')return 'gratuito';if(p.userId==='virtus')return 'verificado';return ['gratuito','criador','criador-pro','verificado'].indexOf(p.socialPlan)>-1?p.socialPlan:'gratuito';}
 function socialRank(p){return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[socialPlanOf(p)]||1;}
 function isGifMedia(u){u=String(u||'');return /^data:image\/gif/i.test(u)||/(^|[.\/_?&=-])gif([.\/?#&=_-]|$)/i.test(u);}
 function canCreateContent(){return socialRank(me())>=2;}
 function socialPill(p){var sp=socialPlanOf(p);if(sp==='gratuito')return '';var info={'criador':['Criador de Conteúdo','Criador'],'criador-pro':['Criador de Conteúdo Pro autenticado','Criador Pro'],'verificado':['Verificado autenticado','Verificado']}[sp];return '<span class="vsoc-planpill vsoc-planpill-'+sp+'" title="Plano Social '+info[0]+'">'+window.virtusCargoIcon(sp,13)+info[1]+'</span>';}
 function photo(p){return window.virtusFotoPerfil(p);}
-function username(p){return String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';}
-function roleInfo(p){if(p&&p.userId==='cliente-teste')return ['Usuário','#a7b0ab'];var r={owner:['Fundador','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[(p&&p.role)||'user']||r.user;}
-function planOf(p){if(!p)return null;if(p.userId==='cliente-teste')return 'cliente';if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 'revendedor-pro';var m={comprador:'cliente',reels:'cliente',pro:'revendedor-pro'};var pl=m[p.plan]||p.plan;return ['cliente','revendedor','revendedor-pro'].indexOf(pl)>-1?pl:null;}
-function seal(p){if(!p)return '';var out='';if(p.userId!=='cliente-teste'&&(p.role==='owner'||p.role==='verificado'||p.role==='admin'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro'))out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(4,20,10,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#04140a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#04140a" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg></span>';
+function username(p){if(p&&p.userId==='virtus')return 'virtus.shop';var u=String((p&&p.name)||'membro').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')||'membro';return u==='virtus.shop'?'membro.virtus':u;}
+function roleInfo(p){if(p&&p.userId==='cliente-teste')return ['Usuário','#a7b0ab'];var r={owner:['Fundador','#ff3b4e'],admin:['Admin','#ff7d86'],influencer:['Influencer','#ffd166'],verificado:['Verificado','#67ff86'],user:['Usuário','#a7b0ab']};return r[window.virtusCargoPerfil(p)]||r.user;}
+function planOf(p){if(!p)return null;if(p.userId==='cliente-teste'||p.userId==='convidado')return 'cliente';if(p.userId==='virtus')return 'revendedor-pro';var m={comprador:'cliente',reels:'cliente',pro:'revendedor-pro'};var pl=m[p.plan]||p.plan;return ['cliente','revendedor','revendedor-pro'].indexOf(pl)>-1?pl:null;}
+function seal(p){if(!p)return '';var out='';if(p.userId!=='convidado'&&(p.userId==='virtus'||p.role==='verificado'||planOf(p)==='revendedor'||planOf(p)==='revendedor-pro'))out+='<span class="vsoc-badge" title="Perfil conferido"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#67ff86" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(4,20,10,.35)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#04140a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#04140a" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg></span>';
  var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);out+=socialPill(p);return out;}
 function avatarHtml(p,cls){return '<span class="vsoc-ring '+(cls||window.virtusStoryEstado(p&&p.userId))+'" style="display:block"><img src="'+esc(photo(p))+'" alt=""></span>';}
 function cleanId(v){var id=String(v==null?'':v).trim().slice(0,80);return id&&id!=='__proto__'&&id!=='constructor'&&id!=='prototype'&&!/\s/.test(id)?id:'';}
@@ -9769,7 +9782,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){$('vs
  var socialName=(window.VIRTUS_SOCIAL_PLANS&&window.VIRTUS_SOCIAL_PLANS[socialPlanOf(p)]||{}).name||'Gratuito';
  var mkt=planOf(p);var mktName={cliente:'Cliente',revendedor:'Revendedor ML','revendedor-pro':'Revendedor PRO'}[mkt]||'';
  var since=p.createdAt?new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'';
- var roles='<span class="vsoc-rolechip" style="color:'+ri[1]+'">'+window.virtusCargoIcon(p.role||'user',15)+esc(ri[0])+'</span>'
+ var roles='<span class="vsoc-rolechip" style="color:'+ri[1]+'">'+window.virtusCargoIcon(window.virtusCargoPerfil(p),15)+esc(ri[0])+'</span>'
   +'<span class="vsoc-rolechip" style="color:#ff9ec7">'+window.virtusCargoIcon(socialPlanOf(p),15)+'Social · '+esc(socialName)+'</span>'
   +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86">'+window.virtusCargoIcon(mkt,15)+'Marketplace · '+esc(mktName)+'</span>':'');
  var html='<div class="vsoc-profile" style="--vsoc-accent:'+accent+'"><div class="vsoc-pcard">'
@@ -9794,7 +9807,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){$('vs
  +'<div class="vsoc-pmeta">'
  +(since?'<div>Membro desde<b>'+esc(since)+'</b></div>':'')
  +'<div>ID Virtus Shop<b>'+esc(numId(p))+'</b></div>'
- +(p.storeName?'<div>Conexão · Loja<b>🛍️ '+esc(p.storeName)+'</b></div>':'')
+ +(p.storeName&&!/^\s*virtus\s*shop\s*$/i.test(p.storeName)?'<div>Conexão · Loja<b>🛍️ '+esc(p.storeName)+'</b></div>':'')
  +'<div>Plano Social<b>'+esc(socialName)+'</b></div>'
  +'</div></div>'
  +'<div class="vsoc-phigh"><h4 style="margin:18px 0 2px">Destaques</h4><div class="vsoc-highlights">';
@@ -9843,7 +9856,7 @@ function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=so
 window.vsocAssinarPlano=function(id){var ranks={gratuito:1,criador:2,'criador-pro':3,verificado:4};var plans=window.VIRTUS_SOCIAL_PLANS||{};if(!ranks[id]||!plans[id]){toast('Plano Social indisponível.');return;}
  var p=me(),cur=socialPlanOf(p);
  if(p&&p.userId==='cliente-teste'){toast('Conta de teste fica no Plano Social Gratuito; nenhum plano foi aplicado.');return;}
- if(p&&(p.userId==='virtus'||p.role==='owner'||p.role==='admin')){toast('Fundador/Admin fica no Verificado Social pelo cargo; downgrade não foi aplicado.');return;}
+ if(p&&(p.userId==='virtus')){toast('Fundador/Admin fica no Verificado Social pelo cargo; downgrade não foi aplicado.');return;}
  if(cur===id){toast('Esse já é o seu plano social atual.');return;}
  if(ranks[id]<ranks[cur]){
   var aviso='Confirmar downgrade do Social de '+((plans[cur]||{}).name||cur)+' para '+plans[id].name+'? Os benefícios acima de '+plans[id].name+' deixam de valer neste perfil.'+(ranks[id]<3?' Os Boosts dos seus posts e reels serão removidos.':'');
