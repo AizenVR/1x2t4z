@@ -4590,6 +4590,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     if (window.abrirVirtusSocial) window.abrirVirtusSocial();
                     window.setTimeout(() => { if (window.vsocGo) window.vsocGo('reels'); }, 80);
                 } else if (acao === 'carrinho') openCart();
+                else if (acao === 'planos') { if (window.abrirPlanosVirtus) window.abrirPlanosVirtus(); }
                 else if (acao === 'ia') { const b = $('aiChatBtn'); if (b) b.click(); }
                 else if (acao === 'mais') openMenu();
             };
