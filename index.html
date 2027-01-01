@@ -10019,22 +10019,22 @@ function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=so
   var ben=d.ben.map(function(b){return '<li'+(b[1]?' class="lock"':'')+'>'+(b[1]?lock:check)+'<span>'+esc(b[0])+'</span></li>';}).join('');
   var btn=isCur?'<button type="button" class="vsp-btn" disabled aria-current="true">'+esc(d.cta)+'</button>'
    :'<button type="button" class="vsp-btn" onclick="window.vsocAssinarPlano(\''+d.id+'\')">'+esc(d.cta)+'</button>';
-  var note=isCur?'<p class="vsp-note">Plano atual · ativo neste perfil</p>':incl?'<p class="vsp-note">Incluído no seu plano · downgrade com confirmação</p>':'';
+  var note=incl?'<p class="vsp-note">Incluído no seu plano · downgrade com confirmação</p>':'';
   var body=d.cols
-   ?'<div class="vsp-body solo"><div>'+d.chip+'<ul class="vsp-benefits cols">'+ben+'</ul></div></div>'
-   :'<div class="vsp-body"><div class="vsp-iconwrap"><div class="vsp-icon">'+d.icon+'</div><div class="vsp-seal">'+d.seal+'</div></div><div><ul class="vsp-benefits">'+ben+'</ul>'+btn+note+'</div></div>';
+   ?'<div class="vsp-body solo"><div><div class="vsp-chipline">'+d.chip+'<span class="vsp-line"></span></div><ul class="vsp-benefits cols">'+ben+'</ul></div></div>'
+   :'<div class="vsp-body"><div class="vsp-iconwrap"><div class="vsp-icon">'+d.icon+'</div><div class="vsp-sealline"><span class="vsp-line"></span><div class="vsp-seal">'+d.seal+'</div><span class="vsp-line"></span></div></div><div><ul class="vsp-benefits">'+ben+'</ul>'+btn+note+'</div></div>';
   return '<article class="vsp-card '+d.id+(isCur?' is-current':'')+'" aria-label="Plano Social '+esc(plan.name)+'">'
-   +'<div class="vsp-top"><div><h2>'+esc(d.title)+'</h2><span class="vsp-tier">'+esc(d.tier)+'</span>'+(isCur?'<span class="vsp-now">Plano atual</span>':'')+'</div>'
-   +'<div><div class="vsp-price">'+esc(d.price)+(d.per?'<small>'+esc(d.per)+'</small>':'')+'</div>'+(d.note?'<span class="vsp-price-note">'+esc(d.note)+'</span>':'')+'</div></div>'
+   +'<div class="vsp-top"><h2>'+esc(d.title)+'</h2><div class="vsp-price">'+esc(d.price)+(d.per?'<small>'+esc(d.per)+'</small>':'')+'</div></div>'
+   +'<div class="vsp-divider"><span class="vsp-tier">'+esc(d.tier)+'</span>'+(isCur?'<span class="vsp-now">Plano atual</span>':'')+'<span class="vsp-line"></span>'+(d.note?'<span class="vsp-price-note">'+esc(d.note)+'</span>':'')+'</div>'
    +body+(d.cols?btn+note:'')+'</article>';}).join('');
  var logo=(window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS.social)||'#asset-social';
  $('vsocMain').innerHTML='<div class="vsp-page">'
  +'<button type="button" class="vsp-back" onclick="window.vsocVoltarPlanos()" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>'
  +'<div class="vsp-head"><div class="vsp-headrow"><img class="vsp-logo" src="'+esc(logo)+'" alt="" aria-hidden="true"><div><h1>VIRTUS <span>SOCIAL</span></h1><div class="vsp-sub">PLANOS E NÍVEIS DE ASSINATURA</div></div></div>'
  +'<div class="vsp-rule"></div><p class="vsp-tag">Eleve sua presença, crie comunidades e compartilhe sem limites na Virtus</p>'
- +'<p class="vsp-current">ID '+esc(numId(me()))+' · Plano atual: '+esc((plans[cur]||{}).name||cur)+'</p></div>'
+ +'</div>'
  +cards
- +'<p class="vsp-foot">Planos sociais pagos: R$ 1,99 / R$ 4,99 / R$ 9,90 por mês, ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
+ +'</div>';}
 window.vsocAssinarPlano=function(id){var ranks={gratuito:1,criador:2,'criador-pro':3,verificado:4};var plans=window.VIRTUS_SOCIAL_PLANS||{};if(!ranks[id]||!plans[id]){toast('Plano Social indisponível.');return;}
  var p=me(),cur=socialPlanOf(p);
  if(p&&p.userId==='cliente-teste'){toast('Conta de teste fica no Plano Social Gratuito; nenhum plano foi aplicado.');return;}
@@ -11084,6 +11084,109 @@ img,video{object-fit:cover}
  .ps-topbarActions{flex-wrap:wrap;min-width:0}
  .vm-catalog-toolbar{flex-wrap:wrap;gap:8px;min-width:0}
  .vm-catalog-title{overflow-wrap:anywhere;min-width:0}
+}
+.vsp-page::before{background:radial-gradient(620px 420px at 8% -4%,rgba(124,58,237,.34),transparent 62%),radial-gradient(560px 420px at 98% 2%,rgba(255,122,26,.26),transparent 60%),radial-gradient(520px 520px at 0% 88%,rgba(168,85,247,.24),transparent 62%),radial-gradient(520px 420px at 100% 96%,rgba(255,77,141,.18),transparent 62%),linear-gradient(180deg,#160a2e,#0c0518 42%,#100722)}
+.vsp-head{padding:18px 4px 26px}
+.vsp-headrow{flex-wrap:nowrap;gap:18px}
+.vsp-logo{width:92px;height:92px;flex:0 0 auto}
+.vsp-head h1{white-space:nowrap;text-shadow:0 0 22px rgba(255,255,255,.28)}
+.vsp-head h1 span{background:linear-gradient(90deg,#ff5da2,#ff2e88 55%,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,46,136,.55))}
+.vsp-sub{color:#b9b3c9;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.vsp-rule{max-width:720px;height:2px;background:linear-gradient(90deg,transparent,#7c3aed,#ff2e88 55%,#ffb35c,transparent)}
+.vsp-tag{color:#ddd6ea}
+.vsp-card{border-radius:20px;padding:24px 28px 26px;margin-bottom:30px;overflow:visible}
+.vsp-card::after{content:"";position:absolute;top:-1px;left:18%;right:18%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--vsp),transparent);filter:drop-shadow(0 0 8px var(--vsp));pointer-events:none}
+.vsp-card.gratuito{background:linear-gradient(155deg,rgba(62,36,110,.82),rgba(24,13,48,.97) 58%)}
+.vsp-card.criador{background:linear-gradient(155deg,rgba(112,20,72,.82),rgba(34,8,42,.97) 58%)}
+.vsp-card.criador-pro{background:linear-gradient(155deg,rgba(112,80,18,.78),rgba(36,24,5,.97) 58%)}
+.vsp-card.verificado{background:linear-gradient(155deg,rgba(24,52,74,.8),rgba(16,10,44,.97) 58%)}
+.vsp-top{flex-wrap:nowrap;align-items:flex-start}
+.vsp-card h2{white-space:nowrap}
+.vsp-price{margin-left:auto}
+.vsp-price small{font-size:.42em;color:#b9b3c9;font-weight:600}
+.vsp-divider{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:26px}
+.vsp-tier{margin:0;flex:0 0 auto;padding:5px 20px}
+.vsp-now{margin:0;flex:0 0 auto}
+.vsp-line{flex:1 1 auto;height:1px;min-width:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--vsp) 65%,transparent),color-mix(in srgb,var(--vsp) 18%,transparent))}
+.vsp-price-note{margin:0;flex:0 1 auto;text-align:right}
+.vsp-body{grid-template-columns:minmax(190px,.92fr) minmax(0,1.35fr);gap:30px;align-items:center;margin-top:22px}
+.vsp-icon{width:158px;height:158px;border-radius:36px;border-width:2.5px;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--vsp) 34%,transparent),rgba(0,0,0,.55) 72%);box-shadow:0 0 44px color-mix(in srgb,var(--vsp) 58%,transparent),inset 0 0 0 2px color-mix(in srgb,var(--vsp) 35%,transparent),inset 0 0 34px color-mix(in srgb,var(--vsp) 38%,transparent)}
+.vsp-icon svg{width:96px;height:96px}
+.vsp-card.verificado .vsp-icon{border:0;background:none;box-shadow:none;width:168px;height:168px}
+.vsp-card.verificado .vsp-icon svg{width:150px;height:150px;filter:drop-shadow(0 0 22px rgba(232,121,249,.75)) drop-shadow(0 0 34px rgba(34,211,238,.45))}
+.vsp-sealline{display:flex;align-items:center;gap:8px;margin-top:18px}
+.vsp-seal{margin:0;flex:0 1 auto;padding:8px 16px;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--vsp2) 34%,rgba(0,0,0,.6)),color-mix(in srgb,var(--vsp) 30%,rgba(0,0,0,.6)))}
+.vsp-card.verificado .vsp-seal{border-color:transparent;background:linear-gradient(rgba(12,8,34,.92),rgba(12,8,34,.92)) padding-box,linear-gradient(90deg,#22d3ee,#a855f7,#ff4d8d,#ffb35c) border-box;border:1.5px solid transparent}
+.vsp-chipline{display:flex;align-items:center;gap:12px}
+.vsp-benefits{gap:14px}
+.vsp-benefits li{font-size:15.5px}
+.vsp-card.criador .vsp-benefits li svg{color:#ff5da2}
+.vsp-card.criador-pro .vsp-benefits li svg{color:#f5c542}
+.vsp-card.verificado .vsp-benefits li svg{color:#2ee6a8}
+.vsp-card.gratuito .vsp-benefits li svg{color:#a78bfa}
+.vsp-benefits li.lock svg{color:#8f84a8}
+.vsp-benefits.cols{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:40px;margin-top:20px}
+.vsp-btn{border-radius:13px;padding:15px 18px}
+.vsp-card.criador-pro::before{content:"✦";position:absolute;right:22px;bottom:64px;color:#ffe08a;font-size:20px;text-shadow:0 0 12px #f5c542,26px 22px 10px #f5c542;pointer-events:none}
+@media(max-width:680px){
+.vsp-page{padding:8px 10px 104px}
+.vsp-head{padding:12px 2px 20px}
+.vsp-headrow{gap:10px}
+.vsp-logo{width:58px;height:58px}
+.vsp-head h1{font-size:clamp(25px,7.6vw,34px);text-align:left}
+.vsp-sub{font-size:clamp(9.5px,2.9vw,12.5px);letter-spacing:.07em;text-align:left}
+.vsp-tag{font-size:13.5px;line-height:1.5}
+.vsp-card{padding:18px 16px 20px;margin-bottom:22px;border-radius:18px}
+.vsp-card h2{font-size:clamp(14.5px,4.4vw,19px)}
+.vsp-price{font-size:clamp(23px,7vw,31px);text-align:right;white-space:nowrap}
+.vsp-divider{gap:8px;margin-top:10px}
+.vsp-tier{padding:4px 14px;font-size:10px}
+.vsp-now{padding:4px 9px;font-size:9px}
+.vsp-price-note{font-size:11px}
+.vsp-body{grid-template-columns:118px minmax(0,1fr);gap:14px;margin-top:16px;align-items:center}
+.vsp-icon{width:104px;height:104px;border-radius:26px}
+.vsp-icon svg{width:64px;height:64px}
+.vsp-card.verificado .vsp-icon{width:112px;height:112px}
+.vsp-card.verificado .vsp-icon svg{width:100px;height:100px}
+.vsp-sealline{margin-top:12px;gap:5px}
+.vsp-seal{padding:6px 8px;font-size:11px;line-height:1.3}
+.vsp-seal small{font-size:10px}
+.vsp-benefits{gap:9px}
+.vsp-benefits li{font-size:12.8px;line-height:1.38;gap:7px}
+.vsp-benefits li svg{width:15px;height:15px}
+.vsp-benefits.cols{column-gap:18px;margin-top:16px}
+.vsp-idchip{padding:7px 11px;font-size:13px}
+.vsp-btn{margin-top:16px;padding:13px 10px;font-size:14.5px;min-height:48px}
+.vsp-note{font-size:10.5px}
+}
+@media(max-width:380px){
+.vsp-body{grid-template-columns:100px minmax(0,1fr);gap:11px}
+.vsp-icon{width:92px;height:92px}
+.vsp-icon svg{width:56px;height:56px}
+.vsp-card.verificado .vsp-icon{width:98px;height:98px}
+.vsp-card.verificado .vsp-icon svg{width:88px;height:88px}
+.vsp-benefits li{font-size:12px}
+.vsp-benefits.cols{column-gap:12px}
+.vsp-seal{font-size:10px;padding:5px 6px}
+}
+.vsp-iconwrap{min-width:0}
+.vsp-card.verificado .vsp-icon{border:0!important;background:none!important;box-shadow:none!important}
+@media(max-width:400px){
+.vsp-card{padding:16px 14px 18px}
+.vsp-card h2{font-size:13.5px;letter-spacing:0}
+.vsp-price{font-size:22px}
+.vsp-body{grid-template-columns:96px minmax(0,1fr);gap:10px}
+.vsp-icon{width:88px;height:88px;border-radius:22px}
+.vsp-icon svg{width:54px;height:54px}
+.vsp-card.verificado .vsp-icon{width:94px;height:94px}
+.vsp-card.verificado .vsp-icon svg{width:84px;height:84px}
+.vsp-sealline{gap:4px}
+.vsp-seal{font-size:9.5px;padding:5px 5px}
+.vsp-benefits li{font-size:11.8px}
+.vsp-benefits.cols{column-gap:10px}
+.vsp-idchip{font-size:12px;padding:6px 9px}
+.vsp-tier{padding:4px 11px}
+.vsp-price-note{font-size:10px}
 }
 </style>
 </body>
