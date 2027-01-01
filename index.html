@@ -2992,8 +2992,17 @@ window.virtusCargoIcon=function(kind,size){size=size||14;var paths={
 var k=String(kind||'user');var body=paths[k]||paths.user;
 return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+body+'</svg>';};
 </script>
+<style>
+#virtusTestBanner{position:fixed;top:0;left:0;right:0;z-index:180;background:linear-gradient(90deg,#3a2a00,#171106);border-bottom:2px solid #ffd166;color:#ffe9a8;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font:800 12px system-ui,sans-serif;text-align:center}
+#virtusTestBanner[hidden]{display:none!important}
+#virtusTestBanner button{background:#ffd166;color:#171106;border:0;border-radius:999px;padding:7px 12px;font:900 12px system-ui,sans-serif;cursor:pointer}
+#virtusTestBanner button.ghost{background:transparent;color:#ffe9a8;border:1px solid #ffd166}
+body.virtus-modo-teste{padding-top:52px}
+.vm-test-tag{position:absolute;left:8px;bottom:8px;background:#ffd166;color:#171106;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+</style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
+<div id="virtusTestBanner" hidden role="status"><span>🧪 MODO TESTE · visão do cliente (sem Fundador/Admin)</span><button type="button" id="virtusTestSealBtn" onclick="window.simularSeloTeste()">Simular pagamento e liberar selo</button><button type="button" class="ghost" onclick="window.abrirPerfilPublico('cliente-teste')">Ver meu perfil</button><button type="button" class="ghost" onclick="window.sairModoTesteCliente()">Sair do teste</button></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none">
 <a id="virtusTrapLink" href="#/internal-status" tabindex="-1" rel="nofollow">internal status</a>
 <label>Website<input id="virtusTrapField" type="text" name="website_url_hp" autocomplete="off" tabindex="-1" value=""></label>
@@ -3349,6 +3358,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 <button type="button" class="vm-item vm-item-social" onclick="window.menuVirtusAcao('social')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></span><span class="vm-label">Virtus Social &amp; Reels</span><i>Reels →</i></button>
                 <button type="button" class="vm-item" onclick="window.menuVirtusAcao('planos')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m9.5 9-2-6h4l1.5 4M14.5 9l2-6h-4"/><path d="m9.6 14.2 1.7 1.7 3.2-3.4"/></svg></span><span class="vm-label">Planos &amp; Selos</span><i>→</i></button>
                 <button type="button" class="vm-item" onclick="window.menuVirtusAcao('perfil')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.6 4.2-5.4 7.5-5.4s6 1.8 7.5 5.4"/></svg></span><span class="vm-label">Meu Perfil</span><i>→</i></button>
+                <button type="button" class="vm-item" onclick="window.entrarModoTesteCliente()"><span class="vm-ico">🧪</span><span class="vm-label">Entrar como cliente (teste)</span><i>Teste →</i></button>
                 <button type="button" class="vm-item vm-item-ai" onclick="window.menuVirtusAcao('ia')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span><span class="vm-label">Assistente IA</span><i>Chat →</i></button>
             </nav>
             <p class="vm-section">REDES SOCIAIS &amp; CONTATO</p>
@@ -3523,9 +3533,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <input type="hidden" id="pfId">
                         <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="va-field sm:col-span-2">🔗 Link de afiliado do Mercado Livre *
+                                <div class="va-field sm:col-span-2">🔗 Link de afiliado do Mercado Livre (opcional)
                                     <span class="ml-linkRow"><input id="pfUrl" type="url" inputmode="url" placeholder="Cola o link do ML aqui…" oninput="window.mlLinkDigitado('admin')" onpaste="window.mlLinkColado('admin')"><button type="button" class="ml-detectBtn" onclick="window.detectarLinkML('admin',true)">Detectar</button></span>
-                                    <small class="ml-hint">Ao colar, a prévia entra em carregamento e preenche sozinha com os dados reais do anúncio. Tudo continua editável.</small>
+                                    <small class="ml-hint">Ao colar, a prévia entra em carregamento e preenche sozinha com os dados reais do anúncio. Sem link também publica: vira produto de teste identificável, sem botão de compra inventado.</small>
                                     <p id="pfMlStatus" class="ml-status hidden" role="status"></p>
                                 </div>
                                 <label class="va-field sm:col-span-2">Título do produto *<input id="pfName" placeholder="Ex.: Fone Bluetooth Pro" oninput="window.atualizarPreviaProdutoAdmin()"></label>
@@ -3544,6 +3554,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 </div>
                                 <label class="flex items-center gap-2 text-xs font-bold text-zinc-200 px-1 py-2 cursor-pointer">
                                     <input id="pfFlash" type="checkbox" class="accent-emeraldNeon w-4 h-4" onchange="window.atualizarPreviaProdutoAdmin()"> Oferta Relâmpago
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-bold text-amber-200 px-1 py-2 cursor-pointer">
+                                    <input id="pfTest" type="checkbox" class="accent-amber-300 w-4 h-4"> 🧪 Produto de teste (selo TESTE no catálogo, removível no Admin)
                                 </label>
                             </div>
                             <div class="va-preview self-start" aria-label="Prévia do produto"><p class="va-previewLabel">Prévia na vitrine</p><span id="adminProductPreviewOff" class="va-off hidden"></span>
@@ -4261,7 +4274,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const name = window.virtusStr(raw.name,200).trim();
                 const url = normalizarUrlSegura(raw.url);
                 const price = Number(raw.price);
-                if (!name || !url || !Number.isFinite(price) || price < 0 || price > 1e7) return null;
+                if (!name || !Number.isFinite(price) || price < 0 || price > 1e7) return null;
                 const catValid = CATEGORIES.includes(raw.category) && raw.category !== 'Todos' ? raw.category : 'Ofertas';
                 const rawId = String(raw.id || '').trim();
                 const safeId = /^[A-Za-z0-9_-]{1,100}$/.test(rawId)
@@ -4277,6 +4290,11 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     image: normalizarUrlSegura(raw.image) || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent(name.slice(0, 12))}`,
                     description: window.virtusStr(raw.description,2000).trim(),
                     flash: Boolean(raw.flash),
+                    isTest: Boolean(raw.isTest),
+                    mlId: window.virtusJsId(raw.mlId),
+                    mlRating: window.virtusNum(raw.mlRating,0,5),
+                    mlReviews: Math.round(window.virtusNum(raw.mlReviews,0,1e9)),
+                    mlImages: Array.isArray(raw.mlImages) ? raw.mlImages.slice(0,8).map(x => window.virtusSafeMedia(x)).filter(Boolean) : [],
                     ownerUserId: /^[A-Za-z0-9_-]{1,100}$/.test(String(raw.ownerUserId || '')) ? String(raw.ownerUserId) : 'virtus',
                     storeName: window.virtusStr(raw.storeName,80).trim(),
                     sales: Number.isFinite(Number(raw.sales)) ? Math.max(0, Number(raw.sales)) : 0,
@@ -4568,7 +4586,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     <article class="vm-product-card product-card" style="animation-delay:${Math.min(idx, 8) * 45}ms">
                         <div class="vm-product-media" onclick="window.abrirProduto('${window.virtusJsId(p.id)}')">
                             <img src="${esc(window.virtusSafeMedia(img))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/600x600/090d0a/67ff86?text=Virtus+Shop'">
-                            ${p.flash ? '<span class="vm-flash-tag">⚡ RELÂMPAGO</span>' : ''}
+                            ${p.flash ? '<span class="vm-flash-tag">⚡ RELÂMPAGO</span>' : ''}${p.isTest ? '<span class="vm-test-tag">🧪 TESTE</span>' : ''}
                             ${sold > 0 ? '<span class="vm-best">MAIS VENDIDO</span>' : ''}
                             <button type="button" class="vm-card-share" onclick="event.stopPropagation();window.compartilharWhats('${window.virtusJsId(p.id)}')" title="Compartilhar produto" aria-label="Compartilhar produto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/></svg></button>
                             <button type="button" class="vm-card-cart" onclick="event.stopPropagation();window.addToCart('${window.virtusJsId(p.id)}')" title="Adicionar ao carrinho" aria-label="Adicionar ao carrinho">${cartIconSvg()}</button>
@@ -4626,7 +4644,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 ${p.oldPrice > p.price ? `<span class="block text-xs text-zinc-500 line-through">${fmtBRL(p.oldPrice)}</span>` : ''}
                                 <span class="text-3xl font-black text-neonLight">${fmtBRL(p.price)}</span>
                             </div>
-                            <p class="text-xs text-zinc-300 leading-relaxed bg-card border border-zinc-800 rounded-xl p-3">${esc(p.description || 'Produto selecionado pela Virtus Shop.')}</p>
+                            <p class="text-xs text-zinc-300 leading-relaxed bg-card border border-zinc-800 rounded-xl p-3">${esc(p.description || 'Produto selecionado pela Virtus Shop.')}${p.isTest ? '<br><strong class="text-amber-300">🧪 Produto de teste.</strong>' : ''}<br><span class="text-zinc-400">Cliques neste produto: <strong class="text-neonLight">${window.virtusNum(state.clicks[p.id],0,1e9)}</strong></span></p>
                             <div class="bg-card border border-zinc-800 rounded-xl p-3 space-y-2">
                                 <label class="block text-[11px] font-bold text-neonLight">Estimador de Frete (CEP)</label>
                                 <div class="flex gap-2">
@@ -4636,7 +4654,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <p id="cepResult" class="text-[11px] text-zinc-400"></p>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 mt-auto">
-                                <a href="${esc(window.virtusSafeHref(p.url))}" target="_blank" rel="noopener noreferrer" onclick="window.trackClick('${window.virtusJsId(p.id)}')" class="neon-btn py-3 rounded-xl text-center text-xs font-black">Ir para a Oferta ↗</a>
+                                ${p.url ? `<a href="${esc(window.virtusSafeHref(p.url))}" target="_blank" rel="noopener noreferrer" onclick="window.trackClick('${window.virtusJsId(p.id)}')" class="neon-btn py-3 rounded-xl text-center text-xs font-black">Ir para a Oferta ↗</a>` : '<button type="button" disabled class="py-3 rounded-xl bg-zinc-900 border border-amber-400/50 text-amber-200 text-xs font-black cursor-not-allowed">Sem link de compra (teste)</button>'}
                                 <button type="button" onclick="window.addToCart('${window.virtusJsId(p.id)}')" class="py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white cursor-pointer">Adicionar ao Carrinho</button>
                             </div>
                         </div>
@@ -4708,7 +4726,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                                 <button type="button" onclick="window.updateCartQty('${window.virtusJsId(p.id)}', -1)" class="w-6 h-6 rounded-md bg-zinc-800 text-xs font-bold cursor-pointer">-</button>
                                 <span class="text-xs font-bold">${window.virtusNum(c.qty,0,999)}</span>
                                 <button type="button" onclick="window.updateCartQty('${window.virtusJsId(p.id)}', 1)" class="w-6 h-6 rounded-md bg-zinc-800 text-xs font-bold cursor-pointer">+</button>
-                                <a href="${esc(window.virtusSafeHref(p.url))}" target="_blank" rel="noopener noreferrer" onclick="window.trackClick('${window.virtusJsId(p.id)}')" class="ml-auto text-[10px] font-bold text-neonLight hover:underline">Comprar ↗</a>
+                                ${p.url ? `<a href="${esc(window.virtusSafeHref(p.url))}" target="_blank" rel="noopener noreferrer" onclick="window.trackClick('${window.virtusJsId(p.id)}')" class="ml-auto text-[10px] font-bold text-neonLight hover:underline">Comprar ↗</a>` : '<span class="ml-auto text-[10px] font-bold text-amber-300">🧪 Teste · sem link</span>'}
                             </div>
                         </div>
                     </div>`;
@@ -5118,7 +5136,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const me = perfilAtualLocal();
                 const nome = ($('vitNome')?.value || '').trim();
                 const url = ($('vitUrl')?.value || '').trim();
-                if (!nome || !/^https?:\/\//i.test(url)) { showToast('Cola o link do ML para detectar, ou preenche o nome e o link de afiliado (https://).'); return; }
+                if (!nome) { showToast('Preenche o nome do produto.'); return; }
+                if (url && !/^https?:\/\//i.test(url)) { showToast('Link inválido: usa https:// ou deixa vazio para produto de teste.'); return; }
                 if (!(parseFloat($('vitPreco')?.value) > 0)) { showToast('Falta o preço — detecta pelo link ou preenche manual.'); $('vitPreco')?.focus(); return; }
                 state.products.unshift({
                     id: 'p' + Date.now(), name: nome,
@@ -5127,7 +5146,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     oldPrice: parseFloat($('vitPrecoAntigo')?.value) || 0,
                     url, image: ($('vitImagem')?.value || '').trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent(nome.slice(0, 12))}`,
                     description: ($('vitDesc')?.value || '').trim(),
-                    flash: Boolean($('vitFlash')?.checked),
+                    flash: Boolean($('vitFlash')?.checked), isTest: !url,
                     mlId: (window.__vitMlData || {}).mlId || '',
                     mlRating: Number((window.__vitMlData || {}).mlRating) || 0,
                     mlReviews: Number((window.__vitMlData || {}).mlReviews) || 0,
@@ -5200,7 +5219,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <form onsubmit="window.salvarProdutoVitrine(event)" class="bg-card border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
                             <h4 class="text-sm font-black text-white">Adicionar produto — cola só o link do ML</h4>
                             <div class="space-y-2">
-                                <span class="ml-linkRow"><input id="vitUrl" required value="${esc(prefillUrl || '')}" placeholder="🔗 Cola o link de afiliado do Mercado Livre…" oninput="window.mlLinkDigitado('vit')" onpaste="window.mlLinkColado('vit')" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none"><button type="button" class="ml-detectBtn" onclick="window.detectarLinkML('vit',true)">Detectar</button></span>
+                                <span class="ml-linkRow"><input id="vitUrl" value="${esc(prefillUrl || '')}" placeholder="🔗 Cola o link de afiliado do Mercado Livre…" oninput="window.mlLinkDigitado('vit')" onpaste="window.mlLinkColado('vit')" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2.5 text-xs text-white outline-none"><button type="button" class="ml-detectBtn" onclick="window.detectarLinkML('vit',true)">Detectar</button></span>
                                 <p class="ml-hint">Ao colar, a prévia carrega e preenche título, preço, fotos e avaliação reais do anúncio. Tudo continua editável.</p>
                                 <p id="vitMlStatus" class="ml-status hidden" role="status"></p>
                             </div>
@@ -5655,6 +5674,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             let adminResumoPendente = true;
             function adminAberto() { const m = $('adminModal'); return !!m && !m.classList.contains('hidden'); }
             window.abrirPainelAdmin = function (tab) {
+                if (window.__virtusModoTesteCliente) { showToast('🧪 Modo teste cliente: Painel Admin bloqueado nesta visão. Sai do teste para voltar à conta principal.'); return; }
                 if (!IS_ADMIN) return;
                 const modal = $('adminModal');
                 if (!modal) return;
@@ -6110,7 +6130,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <img src="${esc(window.virtusSafeMedia(resolveAsset(p.image || '')))}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=.25">
                         <div class="min-w-0 flex-1">
                             <p class="text-[13px] font-black text-white truncate">${esc(p.name)}</p>
-                            <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${window.virtusNum(state.clicks[p.id],0,1e9)} cliques · ${window.virtusNum(state.sales[p.id],0,1e9)} vendas</span></p>
+                            <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}${p.isTest ? '<span class="va-chip">🧪 TESTE</span>' : ''}<span class="text-[11px] text-zinc-400">${window.virtusNum(state.clicks[p.id],0,1e9)} cliques · ${window.virtusNum(state.sales[p.id],0,1e9)} vendas</span></p>
                             <p class="text-sm font-black text-neonLight mt-1">${fmtBRL(p.price)}${p.oldPrice > p.price ? ` <span class="text-[11px] font-bold text-zinc-500 line-through">${fmtBRL(p.oldPrice)}</span>` : ''}</p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -6166,6 +6186,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if ($('pfId')) $('pfId').value = '';
                 ['pfName', 'pfPrice', 'pfOldPrice', 'pfUrl', 'pfImage', 'pfDesc'].forEach(id => { const el = $(id); if (el) el.value = ''; });
                 if ($('pfFlash')) $('pfFlash').checked = false;
+                if ($('pfTest')) $('pfTest').checked = false;
                 window.__pfImageData = '';
                 ['pfImageFile', 'pfImageCamera'].forEach(id => { const el = $(id); if (el) el.value = ''; });
                 pfFotoStatus('');
@@ -6194,6 +6215,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 pfFotoStatus(window.__pfImageData ? '✓ Foto da galeria selecionada' : '');
                 $('pfDesc').value = p.description || '';
                 $('pfFlash').checked = Boolean(p.flash);
+                if ($('pfTest')) $('pfTest').checked = Boolean(p.isTest);
                 window.__pfMlData = (p.mlRating || (p.mlImages && p.mlImages.length) || p.mlId)
                     ? { mlId: p.mlId || '', mlRating: Number(p.mlRating) || 0, mlReviews: Number(p.mlReviews) || 0, mlImages: Array.isArray(p.mlImages) ? p.mlImages : [], sold: Number(p.sold) || 0, freeShipping: Boolean(p.freeShipping), full: Boolean(p.full) }
                     : null;
@@ -6461,7 +6483,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 box.classList.remove('hidden');
                 memberSearchTimer = window.setTimeout(() => {
                     if (seq !== memberSearchSeq) return;
-                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, numericId: window.virtusDisplayId(p), roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner'), photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
+                    const local = profiles.map(p => ({ name: p.name, email: p.email || '', userId: p.userId, numericId: window.virtusDisplayId(p), roleLabel: roleMeta(p.role).label, verified: (p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)), photoUrl: p.photoUrl ? resolveAsset(p.photoUrl) : '' }));
                     const members = local.filter(m => (m.name + ' ' + m.email + ' ' + m.userId + ' ' + m.numericId + ' ' + m.roleLabel).toLowerCase().includes(q.toLowerCase()));
                     if (!members.length) {
                         box.innerHTML = '<div style="padding:12px 14px;font-size:11px;color:#89928d">Nenhum membro encontrado.</div>';
@@ -7003,7 +7025,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar')
                     + '<span class="ps-avatarStatus"></span></div>'
                     + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name">' + esc(profile.name) + '</h2>'
-                    + ((profile.role === 'verificado' || profile.role === 'owner') ? verifiedSealHtml(20) : '')
+                    + ((profile.role === 'verificado' || profile.role === 'owner' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? verifiedSealHtml(20) : '')
                     + psRoleBadgeHtml(profile.role, false) + profilePlanBadgeHtml(profile, false) + '</div>'
                     + '<p class="ps-email">' + esc(profile.email || '') + '</p>'
                     + '<button type="button" class="ps-idButton" onclick="window.copiarIdPerfil(\'' + window.virtusJsId(profile.userId) + '\')" title="Copiar ID">'
@@ -7285,7 +7307,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '')
                         + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
                         + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(displayId(p)) + '</small></span>'
-                        + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
+                        + ((p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
                         + '<span style="color:#67ff86;font-size:11px;font-weight:800">Entrar</span></button>').join('')
                     + '</div></div></div>'
                     + '</section>'
@@ -7339,6 +7361,77 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 syncProfileBubble();
                 renderProfileWithSkeleton(renderMyProfile);
             };
+            const TESTE_CLIENTE_ID = 'cliente-teste';
+            const TESTE_KEY = 'virtus_modo_teste_cliente';
+            function testeEstado() { try { return JSON.parse(localStorage.getItem(TESTE_KEY) || 'null'); } catch (e) { return null; } }
+            function garantirClienteTeste() {
+                let p = profileById(TESTE_CLIENTE_ID);
+                if (!p) {
+                    p = { userId: TESTE_CLIENTE_ID, numericId: window.virtusNewNumericId(profiles), name: 'Cliente Teste', email: '', bio: 'Conta local de teste para enxergar a Virtus Shop como cliente.', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', testClient: true, createdAt: new Date().toISOString() };
+                    profiles.push(p);
+                }
+                p.name = 'Cliente Teste'; p.testClient = true;
+                return p;
+            }
+            function syncBannerTeste() {
+                const banner = $('virtusTestBanner');
+                const ativo = Boolean(window.__virtusModoTesteCliente);
+                if (banner) banner.hidden = !ativo;
+                document.body.classList.toggle('virtus-modo-teste', ativo);
+                const btn = $('virtusTestSealBtn');
+                const p = profileById(TESTE_CLIENTE_ID);
+                if (btn && p) btn.textContent = ['revendedor','revendedor-pro'].includes(p.plan) ? 'Remover selo de teste' : 'Simular pagamento e liberar selo';
+            }
+            window.entrarModoTesteCliente = function () {
+                const voltarPara = currentProfileId && currentProfileId !== TESTE_CLIENTE_ID ? currentProfileId : 'virtus';
+                const p = garantirClienteTeste();
+                p.role = 'user'; p.plan = 'cliente'; p.socialPlan = 'gratuito';
+                try { localStorage.setItem(TESTE_KEY, JSON.stringify({ voltarPara })); } catch (e) {}
+                window.__virtusModoTesteCliente = true;
+                currentProfileId = TESTE_CLIENTE_ID;
+                saveProfiles(); syncProfileBubble();
+                if (window.syncMenuVirtus) window.syncMenuVirtus();
+                closeMenu(); window.fecharSistemaPerfil();
+                $('welcomeOverlay')?.classList.add('hidden');
+                $('mainStore')?.classList.remove('hidden');
+                renderProducts(); syncBannerTeste();
+                showToast('🧪 Modo teste: tu estás como Cliente Teste, sem Fundador/Admin.');
+            };
+            window.sairModoTesteCliente = function () {
+                const estado = testeEstado();
+                window.__virtusModoTesteCliente = false;
+                try { localStorage.removeItem(TESTE_KEY); } catch (e) {}
+                currentProfileId = estado && profileById(estado.voltarPara) ? estado.voltarPara : 'virtus';
+                saveProfiles(); syncProfileBubble();
+                if (window.syncMenuVirtus) window.syncMenuVirtus();
+                window.fecharSistemaPerfil(); renderProducts(); syncBannerTeste();
+                showToast('Saíste do modo teste. Conta principal de volta.');
+            };
+            window.simularSeloTeste = function () {
+                if (!window.__virtusModoTesteCliente) return;
+                const p = garantirClienteTeste();
+                if (['revendedor','revendedor-pro'].includes(p.plan)) {
+                    p.plan = 'cliente'; p.role = 'user';
+                    saveProfiles(); syncProfileBubble();
+                    if (window.syncMenuVirtus) window.syncMenuVirtus();
+                    renderProducts(); syncBannerTeste();
+                    showToast('Selo de teste removido. Cliente Teste voltou ao Plano Cliente.');
+                    return;
+                }
+                p.plan = 'revendedor'; p.role = 'verificado';
+                p.planActivatedAt = new Date().toISOString(); p.updatedAt = p.planActivatedAt;
+                saveProfiles(); syncProfileBubble();
+                if (window.syncMenuVirtus) window.syncMenuVirtus();
+                renderProducts(); syncBannerTeste();
+                registrarAvisoMarketplace('plano', 'Selo liberado (simulação de teste)', 'Cliente Teste agora é Revendedor verificado. Sem cobrança real nesta simulação.');
+                showToast('✅ Simulação: pagamento confirmado (teste, sem cobrança real). Selo Revendedor liberado no perfil.');
+                window.abrirPerfilPublico(TESTE_CLIENTE_ID);
+            };
+            document.addEventListener('DOMContentLoaded', () => window.setTimeout(() => {
+                const estado = testeEstado();
+                if (estado && currentProfileId === TESTE_CLIENTE_ID) { window.__virtusModoTesteCliente = true; syncBannerTeste(); }
+                else if (estado) { try { localStorage.removeItem(TESTE_KEY); } catch (e) {} }
+            }, 60));
             window.copiarIdPerfil = function (userId) {
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(displayId(profileById(userId) || { userId }))
@@ -7391,7 +7484,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div style="padding:0 24px 26px;margin-top:-48px;position:relative">'
                         + avatar
                         + '<h1 style="margin:14px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.01em">' + esc(profile.name)
-                        + ((profile.role === 'verificado' || profile.role === 'owner') ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
+                        + ((profile.role === 'verificado' || profile.role === 'owner' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? ' ' + verifiedSealHtml(20) : '') + '</h1>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
                         + '<span style="font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:' + meta.tone + ';background:rgba(' + meta.rgb + ',.12);border:1px solid rgba(' + meta.rgb + ',.45);padding:5px 11px;border-radius:999px">' + esc(meta.label) + '</span>'
                         + '<span style="font-size:12px;color:#8a9d92;border:1px solid #24352a;padding:5px 11px;border-radius:999px">ID ' + esc(displayId(profile)) + '</span>'
@@ -7732,7 +7825,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         + '<div class="am-userMain"><span class="am-avatar" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
                         + (photo ? '<img loading="lazy" decoding="async" src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><b style="display:none">' + esc(profileInitials(p.name)) + '</b>' : '<b>' + esc(profileInitials(p.name)) + '</b>')
                         + '</span><div class="am-userText"><div class="am-userNameRow"><strong>' + esc(p.name || 'Usuário Virtus') + '</strong>'
-                        + ((p.role === 'verificado' || p.role === 'owner') ? verifiedSealHtml(16) : '')
+                        + ((p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
                         + '<span class="am-roleBadge" style="--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">' + roleGlyph(p.role, 12) + esc(meta.label) + '</span>'
                         + profilePlanBadgeHtml(p, true) + socialPlanBadgeHtml(p, true) + '</div>'
                         + '<span class="am-userEmail">' + esc(p.email || '—') + '</span>'
@@ -7889,7 +7982,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const linkProd = $('pfUrl').value.trim();
                     if (!nomeProd) { showToast('⚠️ Falta o título do produto.'); $('pfName').focus(); return; }
                     if (!(precoProd > 0)) { showToast('⚠️ Informe um preço maior que zero.'); $('pfPrice').focus(); return; }
-                    if (!/^https?:\/\//i.test(linkProd)) { showToast('⚠️ Cole o link de afiliado (começando com https://).'); $('pfUrl').focus(); return; }
+                    if (linkProd && !/^https?:\/\//i.test(linkProd)) { showToast('⚠️ Link inválido: usa https:// ou deixa vazio para produto de teste.'); $('pfUrl').focus(); return; }
                     const id = $('pfId').value;
                     const obj = {
                         id: id || 'p' + Date.now(),
@@ -7901,6 +7994,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         image: window.__pfImageData || $('pfImage').value.trim() || `https://placehold.co/600x600/090d0a/67ff86?text=${encodeURIComponent($('pfName').value.trim().slice(0, 12))}`,
                         description: $('pfDesc').value.trim(),
                         flash: $('pfFlash').checked,
+                        isTest: Boolean(($('pfTest') && $('pfTest').checked) || !linkProd),
                         mlId: (window.__pfMlData || {}).mlId || '',
                         mlRating: Number((window.__pfMlData || {}).mlRating) || 0,
                         mlReviews: Number((window.__pfMlData || {}).mlReviews) || 0,
