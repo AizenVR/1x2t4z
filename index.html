@@ -2994,6 +2994,11 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 </script>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none">
+<a id="virtusTrapLink" href="#/internal-status" tabindex="-1" rel="nofollow">internal status</a>
+<label>Website<input id="virtusTrapField" type="text" name="website_url_hp" autocomplete="off" tabindex="-1" value=""></label>
+</div>
+
     
     <div id="skeletonOverlay" aria-label="Carregando" aria-busy="true">
         <span class="virtus-skel" style="width:180px;height:34px;margin-bottom:22px"></span>
@@ -9287,6 +9292,110 @@ body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::befor
   envolver('abrirPainelAdmin', 'admin');
   envolver('abrirNotificacoesVirtus', 'avisos');
   envolver('abrirOpcaoVirtus', function (tipo) { return 'painel-' + (tipo || 'revendedor'); });
+})();
+</script>
+<script>
+(function(){
+var allow=/(googlebot|bingbot|duckduckbot|baiduspider|yandexbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|discordbot|linkedinbot|slackbot|pinterestbot|redditbot|embedly|quora link preview|showyoubot|outbrain|vkshare|w3c_validator)/i;
+var ua=String(navigator.userAgent||'');
+if(allow.test(ua))return;
+var scanner=/(nmap|nikto|sqlmap|dirb|gobuster|ffuf|wfuzz|masscan|zgrab|nuclei|hydra|medusa|acunetix|nessus|openvas|wpscan|joomscan|droopescan|whatweb|httpx|feroxbuster|dirsearch|katana|naabu|subfinder|amass|python-requests|go-http-client|libwww-perl|curl\/|wget\/)/i;
+var routes={'admin-old':1,'admin_old':1,'administrator':1,'backup':1,'backups':1,'.env':1,'env':1,'wp-admin':1,'wp-login.php':1,'xmlrpc.php':1,'phpmyadmin':1,'pma':1,'api':1,'api/v1':1,'api/v2':1,'config':1,'config.php':1,'configuration':1,'debug':1,'.git':1,'.git/config':1,'.svn':1,'.hg':1,'server-status':1,'server-info':1,'actuator':1,'actuator/health':1,'actuator/env':1,'swagger':1,'swagger-ui':1,'openapi.json':1,'graphql':1,'console':1,'internal':1,'internal-status':1,'private':1,'credentials':1,'.aws':1,'.aws/credentials':1,'phpinfo.php':1,'info.php':1,'test.php':1,'shell':1,'cmd':1,'uploads':1,'storage':1,'database':1,'db':1,'dump':1,'old':1,'dev':1,'staging':1,'painel-old':1,'login-old':1,'dashboard-old':1,'health':1,'metrics':1,'status':1,'.well-known/security.txt':1,'robots.txt':1,'sitemap.xml':1,'composer.json':1,'package.json':1,'.ds_store':1,'web.config':1,'appsettings.json':1};
+var hits=0,invalid=[],mode=false,overlay=null,routeEl=null,statusEl=null,actionBtn=null,exitBtn=null,timer=null;
+try{hits=Math.min(50,parseInt(sessionStorage.getItem('virtus_decoy_hits')||'0',10)||0);mode=sessionStorage.getItem('virtus_decoy_mode')==='1';}catch(e){}
+function save(){try{sessionStorage.setItem('virtus_decoy_hits',String(hits));sessionStorage.setItem('virtus_decoy_mode',mode?'1':'0');}catch(e){}}
+function delay(){return Math.min(10000,500*Math.pow(2,Math.min(5,Math.max(0,hits-1))));}
+function build(){
+if(overlay)return;
+overlay=document.createElement('div');overlay.id='virtusDecoy';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Área indisponível');
+overlay.style.cssText='position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(700px 420px at 50% -10%,rgba(103,255,134,.14),transparent 60%),#050807;color:#f4f7f3;font-family:system-ui,sans-serif;box-sizing:border-box';
+var card=document.createElement('div');card.style.cssText='width:min(460px,100%);border:1px solid rgba(142,255,161,.22);border-radius:24px;background:rgba(9,13,10,.96);padding:28px 24px;box-shadow:0 30px 70px rgba(0,0,0,.55);box-sizing:border-box';
+var kicker=document.createElement('p');kicker.textContent='VIRTUS SHOP';kicker.style.cssText='margin:0 0 10px;color:#67ff86;font-size:11px;font-weight:900;letter-spacing:.22em';
+var title=document.createElement('h2');title.textContent='Área indisponível';title.style.cssText='margin:0 0 10px;font-size:28px;line-height:1.15';
+var text=document.createElement('p');text.textContent='Esta rota não faz parte da loja e não contém dados da sua conta. Se você chegou aqui por engano, volte para a vitrine.';text.style.cssText='margin:0 0 18px;color:#a7b5ab;font-size:14px;line-height:1.55';
+routeEl=document.createElement('p');routeEl.style.cssText='margin:0 0 14px;padding:10px 12px;border:1px solid rgba(142,255,161,.16);border-radius:12px;background:rgba(103,255,134,.05);color:#cfe8d5;font-size:12px;word-break:break-all';
+statusEl=document.createElement('p');statusEl.textContent='Serviço: indisponível · Recurso: não publicado · Sessão: visitante';statusEl.style.cssText='margin:0 0 20px;color:#89928d;font-size:12px;line-height:1.6';
+var maze=document.createElement('div');maze.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px';
+['status','health','metrics','internal','api','backup','config','debug'].forEach(function(name){var a=document.createElement('a');a.href='#/'+name;a.textContent='/'+name;a.style.cssText='color:#67ff86;border:1px solid rgba(142,255,161,.25);border-radius:999px;padding:6px 11px;font-size:12px;text-decoration:none';a.addEventListener('click',function(ev){ev.preventDefault();enter('/'+name,true);});maze.appendChild(a);});
+actionBtn=document.createElement('button');actionBtn.type='button';actionBtn.textContent='Verificar novamente';actionBtn.style.cssText='display:block;width:100%;margin:0 0 10px;padding:13px 16px;border:1px solid rgba(142,255,161,.35);border-radius:999px;background:transparent;color:#67ff86;font-weight:800;cursor:pointer';
+actionBtn.addEventListener('click',function(){enter(routeEl.getAttribute('data-route')||'status',true);});
+exitBtn=document.createElement('button');exitBtn.type='button';exitBtn.textContent='Voltar à vitrine';exitBtn.style.cssText='display:block;width:100%;padding:13px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#67ff86,#10b83c);color:#07130b;font-weight:900;cursor:pointer';
+exitBtn.addEventListener('click',exit);
+card.appendChild(kicker);card.appendChild(title);card.appendChild(text);card.appendChild(routeEl);card.appendChild(statusEl);card.appendChild(maze);card.appendChild(actionBtn);card.appendChild(exitBtn);overlay.appendChild(card);document.body.appendChild(overlay);
+}
+function show(route){
+build();routeEl.textContent='Rota solicitada: '+String(route||'').slice(0,120);routeEl.setAttribute('data-route',String(route||'status').slice(0,120));
+statusEl.textContent='Serviço: indisponível · Recurso: não publicado · Sessão: visitante';
+overlay.style.display='flex';document.documentElement.style.overflow='hidden';
+}
+function enter(route,tarpit){
+mode=true;hits=Math.min(50,hits+1);save();show(route);
+if(tarpit&&hits>1){var wait=delay();actionBtn.disabled=true;actionBtn.textContent='Aguarde…';statusEl.textContent='Processando solicitação. Aguarde.';
+clearTimeout(timer);timer=setTimeout(function(){actionBtn.disabled=false;actionBtn.textContent='Verificar novamente';statusEl.textContent='Serviço: indisponível · Recurso: não publicado · Sessão: visitante';},wait);}
+}
+function exit(){
+mode=false;hits=0;save();clearTimeout(timer);
+if(overlay)overlay.style.display='none';document.documentElement.style.overflow='';
+try{history.replaceState(null,'',location.pathname);}catch(e){location.hash='';}
+}
+function norm(raw){
+var s=String(raw||'');
+try{s=decodeURIComponent(s);}catch(e){}
+return s.replace(/^#\/?/,'').replace(/^\/+/,'').split(/[?&#]/)[0].replace(/\/+$/,'').toLowerCase().slice(0,160);
+}
+function suspiciousRoute(raw){
+var r=norm(raw);if(!r)return '';
+if(routes[r])return r;
+if(/(^|\/)(\.env|\.git|\.svn|\.aws|wp-admin|wp-login|phpmyadmin|xmlrpc|actuator|swagger|phpinfo)(\/|$|\.)/.test(r))return r;
+if(/\.(php|env|sql|bak|backup|zip|tar|gz|log|ini|conf|config|yml|yaml)$/.test(r))return r;
+if(r.indexOf('../')>-1||r.indexOf('..\\')>-1)return r;
+return '';
+}
+function legitHash(raw){
+var s=String(raw||'');
+return !s||s==='#'||s.indexOf('#membro/')===0||s.indexOf('#social')===0||s==='#catalogSection'||s.indexOf('#asset-')===0;
+}
+function checkHash(){
+var raw=location.hash||'';
+var bad=suspiciousRoute(raw);
+if(bad){enter('/'+bad,mode);return true;}
+if(!legitHash(raw)){
+var now=Date.now();invalid=invalid.filter(function(t){return now-t<15000;});invalid.push(now);
+if(invalid.length>=6){invalid=[];enter('/'+norm(raw),true);return true;}
+}
+return false;
+}
+function checkQuery(){
+var q;try{q=new URLSearchParams(location.search||'');}catch(e){return false;}
+var keys=['admin','debug','config','backup','env','shell','cmd','exec','phpinfo'];
+var found='';
+keys.forEach(function(k){if(!found&&q.has(k)){var v=String(q.get(k)||'').toLowerCase();if(k==='admin'||k==='debug'||k==='config'||k==='backup'||k==='env'){if(v==='1'||v==='true'||v==='yes'||v==='')found=k;}else found=k;}});
+if(found){enter('?'+found+'=',mode);return true;}
+var count=0;q.forEach(function(){count++;});
+if(count>=20){enter('?consulta',true);return true;}
+return false;
+}
+function headlessScore(){
+var score=0;
+if(navigator.webdriver)score+=2;
+if(/headless/i.test(ua))score+=2;
+if(!navigator.languages||!navigator.languages.length)score+=1;
+if(navigator.plugins&&navigator.plugins.length===0)score+=1;
+return score;
+}
+function init(){
+var link=document.getElementById('virtusTrapLink');
+if(link)link.addEventListener('click',function(ev){ev.preventDefault();enter('/internal-status',true);});
+var field=document.getElementById('virtusTrapField');
+if(field)field.addEventListener('input',function(){if(String(field.value||'').trim().length>2)enter('/internal-status',true);});
+window.addEventListener('hashchange',checkHash);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode&&overlay&&overlay.style.display!=='none')exit();});
+if(scanner.test(ua)){enter('/status',true);return;}
+if(checkQuery())return;
+if(checkHash())return;
+if(mode)show('/status');else if(headlessScore()>=5)enter('/status',true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
