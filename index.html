@@ -2869,6 +2869,20 @@
 .vm-sheet-avatar{display:grid;place-items:center;color:#67ff86;font-weight:1000;border:1px solid rgba(103,255,134,.45)}
 .vm-sheet-row strong{display:block;font-size:14px}.vm-sheet-row small{display:block;color:#93a69a;font-size:11px;margin-top:2px;line-height:1.4}
 .vm-coupon-pct{margin-left:auto;color:#67ff86;font-size:19px;font-weight:1000;white-space:nowrap}
+.vm-notice-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.vm-notice-tools small{color:#93a69a;font-size:11px;font-weight:800}
+.vm-notice-readall{border:1px solid rgba(103,255,134,.45);background:rgba(103,255,134,.1);color:#67ff86;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:900;cursor:pointer}
+.vm-notice{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:16px;border:1px solid rgba(142,255,161,.14);background:rgba(255,255,255,.03);margin-top:9px}
+.vm-notice.unread{border-color:rgba(103,255,134,.55);background:rgba(103,255,134,.08)}
+.vm-notice-ico{width:42px;height:42px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;color:#67ff86;background:rgba(103,255,134,.1);border:1px solid rgba(103,255,134,.3)}
+.vm-notice-ico svg{width:21px;height:21px}
+.vm-notice-body{min-width:0;flex:1}
+.vm-notice-body strong{display:block;color:#fff;font-size:13.5px;line-height:1.35}
+.vm-notice-body p{color:#aebbb2;font-size:12px;line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+.vm-notice-body time{display:block;color:#7f9488;font-size:10.5px;font-weight:800;margin-top:5px}
+.vm-notice-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#67ff86;box-shadow:0 0 10px rgba(103,255,134,.8);margin-top:6px}
+.vm-notice-empty{padding:30px 18px;text-align:center;border:1px dashed rgba(142,255,161,.25);border-radius:18px;color:#93a69a;font-size:13px;line-height:1.6}
+.vm-notice-empty strong{display:block;color:#fff;font-size:16px;margin-bottom:4px}
 #bottomNav{display:none}
 @media(min-width:641px){.vm-market-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#heroBannerSection{grid-column:span 1}.vm-flash-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1024px){.vm-market-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#heroBannerSection{grid-column:span 2}.vm-flash-track{grid-template-columns:repeat(4,minmax(0,1fr))}.vm-home-tools,.vm-catbar-inner{padding-left:32px;padding-right:32px}}
@@ -3944,6 +3958,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
             window.salvarCupomAdmin = function () {
                 if (!IS_ADMIN) return;
+                const cupomAnterior = { code: branding.couponCode || '', desc: branding.couponDesc || '', valid: branding.couponValid || '' };
                 branding.couponCode = String(($('cupomCodigoInput') || {}).value || '').trim().slice(0, 40);
                 branding.couponDesc = String(($('cupomDescricaoInput') || {}).value || '').trim().slice(0, 90);
                 branding.couponValid = String(($('cupomValidadeInput') || {}).value || '').trim().slice(0, 40);
@@ -3952,11 +3967,18 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 renderCupom();
                 salvarSnapshotAutomatico('Cupom atualizado');
                 registrarMudanca(branding.couponCode ? 'Cupom atualizado: ' + branding.couponCode : 'Cupom removido', 'Loja');
+                if (branding.couponCode && (branding.couponCode !== cupomAnterior.code || branding.couponDesc !== cupomAnterior.desc || branding.couponValid !== cupomAnterior.valid)) {
+                    registrarAvisoMarketplace('cupom', cupomAnterior.code ? 'Cupom atualizado' : 'Cupom novo na vitrine',
+                        branding.couponCode + (branding.couponDesc ? ' — ' + branding.couponDesc : '') + (branding.couponValid ? ' · ' + branding.couponValid : ''));
+                } else if (!branding.couponCode && cupomAnterior.code) {
+                    registrarAvisoMarketplace('cupom', 'Cupom removido', 'O cupom ' + cupomAnterior.code + ' saiu da vitrine.');
+                }
                 showToast(branding.couponCode ? 'Cupom salvo e já está na vitrine!' : 'Cupom removido da vitrine.');
             };
 
             window.limparCupomAdmin = function () {
                 if (!IS_ADMIN) return;
+                const cupomRemovido = branding.couponCode || '';
                 branding.couponCode = '';
                 branding.couponDesc = '';
                 branding.couponValid = '';
@@ -3966,6 +3988,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 syncCupomInputs();
                 salvarSnapshotAutomatico('Cupom removido');
                 registrarMudanca('Cupom removido', 'Loja');
+                if (cupomRemovido) registrarAvisoMarketplace('cupom', 'Cupom removido', 'O cupom ' + cupomRemovido + ' saiu da vitrine.');
                 showToast('Cupom removido da vitrine.');
             };
 
@@ -4641,21 +4664,93 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const input = $('photoSearchInput');
                 if (input) input.click();
             };
+            // ===== AVISOS DO MARKETPLACE (caixa propria do sininho, sem Social) =====
+            const MARKET_NOTICES_KEY = 'virtus_market_notices_v1';
+            function carregarAvisosMarketplace() {
+                const lista = safeGetJSON(MARKET_NOTICES_KEY, []);
+                return Array.isArray(lista) ? lista.filter(a => a && a.titulo) : [];
+            }
+            function salvarAvisosMarketplace(lista) {
+                safeSetJSON(MARKET_NOTICES_KEY, lista.slice(0, 100));
+            }
             function sincronizarSinoMarketplace() {
                 const badge = $('marketBellBadge');
                 if (!badge) return;
-                let count = 0;
-                try {
-                    const social = JSON.parse(localStorage.getItem('virtus_social_v1') || '{}');
-                    const current = localStorage.getItem('virtus_current_profile') || 'virtus';
-                    if (Array.isArray(social.activity)) count = social.activity.filter(a => a.to === current && a.from !== current).length;
-                } catch (e) {}
+                const count = carregarAvisosMarketplace().filter(a => !a.lido).length;
                 badge.textContent = count > 99 ? '99+' : String(count);
                 badge.hidden = !count;
+                const btn = $('marketBellBtn');
+                if (btn) btn.setAttribute('aria-label', count ? ('Avisos do Marketplace, ' + count + ' não lido(s)') : 'Avisos do Marketplace');
             }
+            function registrarAvisoMarketplace(tipo, titulo, texto) {
+                const lista = carregarAvisosMarketplace();
+                lista.unshift({
+                    id: 'av' + Date.now() + Math.random().toString(36).slice(2, 7),
+                    tipo: String(tipo || 'aviso'),
+                    titulo: String(titulo || 'Aviso').slice(0, 90),
+                    texto: String(texto || '').slice(0, 180),
+                    at: new Date().toISOString(),
+                    lido: false
+                });
+                salvarAvisosMarketplace(lista);
+                sincronizarSinoMarketplace();
+            }
+            window.registrarAvisoMarketplace = registrarAvisoMarketplace;
+            function iconeAvisoMarketplace(tipo) {
+                const paths = {
+                    cupom: '<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5Z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
+                    produto: '<path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+                    relampago: '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/>',
+                    plano: '<circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/><path d="m9.6 9 1.7 1.7 3.2-3.4"/>',
+                    avaliacao: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>',
+                    editado: '<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4Z"/><path d="m14.5 6.5 3 3"/>',
+                    removido: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+                    aviso: '<path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>'
+                };
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[tipo] || paths.aviso) + '</svg>';
+            }
+            function dataAvisoMarketplace(at) {
+                const d = new Date(at);
+                if (isNaN(d.getTime())) return '';
+                try {
+                    return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
+                } catch (e) { return d.toLocaleString('pt-BR'); }
+            }
+            function renderAvisosMarketplace(listaOpt) {
+                const lista = Array.isArray(listaOpt) ? listaOpt : carregarAvisosMarketplace();
+                const naoLidos = lista.filter(a => !a.lido).length;
+                let corpo = '<div class="vm-notice-tools"><small>' + (lista.length ? (naoLidos ? naoLidos + ' não lido(s)' : 'Tudo lido') : 'Marketplace') + '</small>'
+                    + (lista.length ? '<button type="button" class="vm-notice-readall" onclick="window.marcarAvisosMarketplaceLidos()">Marcar tudo como lido</button>' : '')
+                    + '</div>';
+                if (!lista.length) {
+                    corpo += '<div class="vm-notice-empty"><strong>Nenhum aviso por aqui ainda</strong>Quando rolar cupom novo, produto na vitrine, oferta relâmpago, plano ou avaliação na loja, o aviso aparece aqui.</div>';
+                } else {
+                    corpo += lista.map(a =>
+                        '<article class="vm-notice' + (a.lido ? '' : ' unread') + '">'
+                        + '<span class="vm-notice-ico">' + iconeAvisoMarketplace(a.tipo) + '</span>'
+                        + '<span class="vm-notice-body"><strong>' + esc(a.titulo) + '</strong>'
+                        + (a.texto ? '<p>' + esc(a.texto) + '</p>' : '')
+                        + '<time datetime="' + esc(a.at || '') + '">' + esc(dataAvisoMarketplace(a.at)) + '</time></span>'
+                        + (a.lido ? '' : '<span class="vm-notice-dot" aria-label="Não lido"></span>')
+                        + '</article>').join('');
+                }
+                abrirFolhaMarketplace('Avisos do Marketplace', 'Cupons, produtos, ofertas, planos e avaliações da loja.', corpo);
+            }
+            window.marcarAvisosMarketplaceLidos = function () {
+                const lista = carregarAvisosMarketplace();
+                lista.forEach(a => { a.lido = true; });
+                salvarAvisosMarketplace(lista);
+                sincronizarSinoMarketplace();
+                renderAvisosMarketplace(lista);
+            };
             window.abrirNotificacoesVirtus = function () {
-                if (window.abrirVirtusSocial) window.abrirVirtusSocial();
-                window.setTimeout(() => { if (window.vsocGo) window.vsocGo('atividade'); sincronizarSinoMarketplace(); }, 80);
+                const lista = carregarAvisosMarketplace();
+                renderAvisosMarketplace(lista);
+                if (lista.some(a => !a.lido)) {
+                    lista.forEach(a => { a.lido = true; });
+                    salvarAvisosMarketplace(lista);
+                    sincronizarSinoMarketplace();
+                }
             };
             window.fecharFolhaMarketplace = function () {
                 const sheet = $('marketplaceSheet');
@@ -4930,13 +5025,17 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     ownerUserId: me.userId, storeName: me.storeName || ''
                 });
                 saveState(); renderCategories(); renderProducts();
+                registrarAvisoMarketplace('produto', 'Produto novo na vitrine', nome);
+                if ($('vitFlash')?.checked) registrarAvisoMarketplace('relampago', 'Oferta relâmpago ativa', nome);
                 showToast('Produto publicado na tua vitrine!');
                 window.abrirOpcaoVirtus('vitrine');
             };
             window.removerProdutoVitrine = function (id) {
                 const me = perfilAtualLocal();
+                const removido = state.products.find(x => x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.role === 'owner' || me.role === 'admin'));
                 state.products = state.products.filter(x => !(x.id === id && ((x.ownerUserId || 'virtus') === me.userId || me.role === 'owner' || me.role === 'admin')));
                 saveState(); renderCategories(); renderProducts();
+                if (removido) registrarAvisoMarketplace('removido', 'Produto removido da vitrine', removido.name);
                 window.abrirOpcaoVirtus('vitrine');
             };
             window.irPlanosDoPainel = function () {
@@ -5613,6 +5712,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 saveState(); renderCategories(); renderProducts(); renderAdminProducts();
                 salvarSnapshotAutomatico('Produto excluído');
                 registrarMudanca(`Removido "${found ? found.name : id}" do catálogo`, 'Catálogo');
+                if (found) registrarAvisoMarketplace('removido', 'Produto removido da vitrine', found.name);
                 showToast('Produto excluído.');
             };
 
@@ -6231,6 +6331,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 map[targetId] = map[targetId] || {};
                 map[targetId][currentProfileId] = stars;
                 safeSetJSON(STORE_RATINGS_KEY, map);
+                registrarAvisoMarketplace('avaliacao', 'Avaliação recebida na loja',
+                    stars + (stars === 1 ? ' estrela' : ' estrelas') + ' para ' + profileById(targetId).name + '.');
                 psToast('Avaliação salva: ' + stars + (stars === 1 ? ' estrela' : ' estrelas') + ' para ' + profileById(targetId).name + '.');
                 window.abrirPerfilPublico(targetId);
             };
@@ -7021,6 +7123,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     if (window.syncMenuVirtus) window.syncMenuVirtus();
                     renderAdminMembers();
                     renderPlansVirtus();
+                    registrarAvisoMarketplace('plano', 'Plano ativado', 'Plano 1 Cliente ativo: carrinho, favoritos e frete liberados.');
                     psToast('Plano 1 Cliente ativado! Carrinho, favoritos e frete liberados.', 'success');
                     return;
                 }
@@ -7154,6 +7257,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             window.alterarPlanoMembro = function (userId, planId) {
                 const profile = profileById(userId);
                 if (!profile || profile.userId === 'virtus' || !PROFILE_PLANS[planId]) return;
+                const planoAnterior = profile.plan;
                 profile.plan = planId;
                 profile.planActivatedAt = new Date().toISOString();
                 profile.updatedAt = profile.planActivatedAt;
@@ -7162,6 +7266,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (window.syncMenuVirtus) window.syncMenuVirtus();
                 renderAdminMembers();
                 renderProducts();
+                if (planoAnterior !== planId) registrarAvisoMarketplace('plano', 'Plano ativado/alterado', profile.name + ' agora está no plano ' + PROFILE_PLANS[planId].name + '.');
                 showToast('Plano de ' + profile.name + ': ' + PROFILE_PLANS[planId].name + ' ativado.');
             };
             window.alterarPlanoSocialMembro = function (userId, planId) {
@@ -7187,6 +7292,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 renderProducts();
                 renderAdminProducts();
                 renderAdminMembers();
+                registrarAvisoMarketplace('removido', 'Produtos removidos da vitrine', total + ' produto(s) de ' + profile.name + ' removido(s).');
                 showToast('Produtos de ' + profile.name + ' removidos.');
             };
             window.removerMembro = function (userId) {
@@ -7305,6 +7411,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     saveState(); renderCategories(); renderProducts(); renderAdminProducts();
                     salvarSnapshotAutomatico(id ? 'Produto editado' : 'Produto salvo');
                     registrarMudanca(id ? `Produto "${obj.name}" editado` : `Novo produto "${obj.name}" salvo`, 'Catálogo');
+                    if (id) registrarAvisoMarketplace('editado', 'Produto editado na vitrine', obj.name);
+                    else registrarAvisoMarketplace('produto', 'Produto novo na vitrine', obj.name);
+                    if (obj.flash) registrarAvisoMarketplace('relampago', 'Oferta relâmpago ativa', obj.name);
                     window.cancelarFormularioProduto();
                     showToast(id ? '✅ Alterações salvas na vitrine!' : '✅ Produto publicado na vitrine!');
                 });
