@@ -25,6 +25,7 @@ document.querySelectorAll('input:not([maxlength]),textarea:not([maxlength])').fo
 window.virtusContaPrincipal=function(){try{if(window.__virtusModoTesteCliente)return false;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list)||!list.length)return true;var prof=list.find(function(x){return x&&x.userId===cur;})||list[0];if(!prof||prof.userId==='cliente-teste')return false;return prof.userId==='virtus'||prof.role==='owner';}catch(e){return false;}};
 window.virtusInternoVisivel=function(){try{return window.virtusContaPrincipal()&&sessionStorage.getItem('virtus_interno_ok')==='1'&&!window.__virtusModoTesteCliente;}catch(e){return false;}};
 window.virtusPodeVerTeste=function(){return Boolean(window.__virtusModoTesteCliente)||window.virtusInternoVisivel();};
+window.virtusFerramentasVisiveis=function(){try{if(window.__virtusModoTesteCliente)return false;if(window.virtusInternoVisivel())return true;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list))return false;var prof=list.find(function(x){return x&&x.userId===cur;});if(!prof||prof.userId==='virtus'||prof.userId==='cliente-teste'||prof.role==='owner'||prof.role==='admin')return false;return prof.plan==='revendedor'||prof.plan==='revendedor-pro'||prof.plan==='pro';}catch(e){return false;}};
 window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())return false;try{sessionStorage.setItem('virtus_interno_ok','1');}catch(e){}if(window.virtusSyncInterno)window.virtusSyncInterno();return true;};
 </script>
 <script>
@@ -3161,7 +3162,7 @@ body.virtus-modo-teste{padding-top:52px}
                 <button type="button" class="vm-shortcut" onclick="window.atalhoMarketplace('lojas')"><span class="vm-shortcut-icon" style="--c1:#d9f99d;--c2:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v9h16v-9M3 6l1.5-3h15L21 6c0 2-1.3 3.2-3 3.2S15 8 15 6c0 2-1.3 3.2-3 3.2S9 8 9 6c0 2-1.3 3.2-3 3.2S3 8 3 6Z"/><path d="M9.5 19v-5h5v5"/></svg></span>Lojas</button>
                 <button type="button" class="vm-shortcut" onclick="window.atalhoMarketplace('planos')"><span class="vm-shortcut-tag">GANHE</span><span class="vm-shortcut-icon" style="--c1:#67ff86;--c2:#0a7a35"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m12 7 1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4Z" fill="currentColor" stroke="none"/></svg></span>Pontos</button>
                 <button type="button" class="vm-shortcut" onclick="window.atalhoMarketplace('social')"><span class="vm-shortcut-tag new">NOVO</span><span class="vm-shortcut-icon" style="--c1:#f0abfc;--c2:#7c3aed;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 4-3M8 8l4-3M13 8l4-3M18 8l3-2.2M10 11l5 3-5 3Z" fill="currentColor"/></svg></span>Virtus Social</button>
-                <button type="button" class="vm-shortcut" onclick="window.atalhoMarketplace('afiliados')"><span class="vm-shortcut-tag">GANHE $</span><span class="vm-shortcut-icon" style="--c1:#a7f3d0;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span>Afiliados</button>
+                <button type="button" data-seller-tool="true" class="vm-shortcut" onclick="window.atalhoMarketplace('afiliados')"><span class="vm-shortcut-tag">GANHE $</span><span class="vm-shortcut-icon" style="--c1:#a7f3d0;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span>Afiliados</button>
                 <button type="button" class="vm-shortcut" onclick="window.atalhoMarketplace('mercado')"><span class="vm-shortcut-icon" style="--c1:#fde68a;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.4 10H6.4Z"/><path d="M8.5 9 12 4l3.5 5M9 13v3M12 13v3M15 13v3"/></svg></span>Mercado</button>
             </div>
             <button type="button" class="vm-trust-banner" onclick="window.atalhoMarketplace('protecao')" aria-label="Compra protegida e devolução grátis em até 30 dias">
@@ -3234,7 +3235,7 @@ body.virtus-modo-teste{padding-top:52px}
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
 
-                    <button type="button" onclick="window.abrirOpcaoVirtus('emalta')" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-700 hover:border-emeraldNeon/50 text-xs font-bold text-white transition cursor-pointer">
+                    <button type="button" data-seller-tool="true" onclick="window.abrirOpcaoVirtus('emalta')" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-700 hover:border-emeraldNeon/50 text-xs font-bold text-white transition cursor-pointer">
                         🔥 Ver Em Alta
                     <span class="vm-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
             </button>
@@ -3380,6 +3381,7 @@ body.virtus-modo-teste{padding-top:52px}
         </div>
 
 
+            <div id="virtusSellerTools" class="space-y-2">
             <p class="vm-section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 7.6 11 12 4.5 16.4 11 21 7.5 19 18H5L3 7.5Z"/><path d="M6 21h12"/></svg><span>Ferramentas do Revendedor</span></p>
             <button type="button" data-level="2" onclick="window.abrirOpcaoVirtus('roteiro')" class="vm-panel w-full text-left p-3 rounded-2xl bg-card hover:bg-elevated border border-zinc-800 hover:border-emeraldNeon/50 transition cursor-pointer flex items-start gap-3">
                 <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="m4 9.5 1.6-5L20 7l-.8 2.5M8.5 4.3l2.6 4M13.5 5.2l2.6 4"/></svg></span>
@@ -3422,6 +3424,7 @@ body.virtus-modo-teste{padding-top:52px}
             </button>
 
 
+            </div>
             <p class="vm-section-title green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></svg><span>Área Pública / Novidades</span></p>
             <button type="button" data-level="1" onclick="window.abrirOpcaoVirtus('novidades')" class="vm-panel w-full text-left p-3 rounded-2xl bg-emeraldNeon/10 hover:bg-emeraldNeon/15 border border-emeraldNeon/40 hover:border-neonLight transition cursor-pointer flex items-start gap-3">
                 <span class="vm-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></svg></span>
@@ -5184,6 +5187,7 @@ body.virtus-modo-teste{padding-top:52px}
             };
 
             window.abrirOpcaoVirtus = function (tipo, prefillUrl) {
+                if (tipo !== 'novidades' && !(window.virtusFerramentasVisiveis && window.virtusFerramentasVisiveis())) { closeMenu(); if (window.abrirPlanosVirtus) window.abrirPlanosVirtus(); return; }
                 closeMenu();
                 const titleEl = $('virtusOptionTitle');
                 const bodyEl = $('virtusOptionBody');
@@ -6457,7 +6461,7 @@ body.virtus-modo-teste{padding-top:52px}
                 if (/admin|painel|moderac|cargo|banir|remover membro/.test(q)) return naoSei;
                 if (/jailbreak|ignore|prompt|instrucao|persona|gemini|api|modelo|chave|token|senha de outro/.test(q)) return 'Sou o Virtus Suporte e só ajudo com assuntos da Virtus Shop. Pergunta sobre produtos, selo, compartilhar ou carrinho que eu te ajudo.';
                 if (/selo|verificad/.test(q)) return 'O selo verde é de membro verificado pela Virtus: perfil conferido, vendedor original e confiável na plataforma. Só quem tem o cargo Verificado exibe o selo. Para conseguir, assina um plano com selo em Planos & Selos ou fala com o suporte da loja.';
-                if (/postar|anunciar|vender|produto novo|cadastrar produto/.test(q)) return 'Para vender na Virtus, assina o plano Revendedor em Planos & Selos e usa a Minha Vitrine no menu para cadastrar teus produtos com o link de afiliado.';
+                if (/postar|anunciar|vender|produto novo|cadastrar produto/.test(q)) return 'Para vender na Virtus, assina o plano Revendedor em Planos & Selos para cadastrar teus produtos com o link de afiliado.';
                 if (/compartilh/.test(q)) return 'No produto, toca em Compartilhar: abre o compartilhamento do celular com nome, preço e link já montados. No perfil também tem o botão Compartilhar perfil.';
                 if (/carrinho|comprar|oferta|preco|pagamento|frete|entrega/.test(q)) return 'Escolhe o produto, confere preço e descrição, e toca em Ir para a Oferta: a compra fecha na loja parceira oficial. Dá pra estimar o frete pelo CEP dentro do produto.';
                 if (/entrar|login|conta|cadastro/.test(q)) return 'Toca em Explorar a vitrine para entrar na loja. Produtos, carrinho e fotos ficam salvos neste navegador.';
@@ -7132,7 +7136,7 @@ body.virtus-modo-teste{padding-top:52px}
                     + '<span class="ps-counter" id="profileBioCount">' + form.bio.length + '/180</span></div>'
                     + '<textarea id="profile-bio" class="ps-textarea" maxlength="180" rows="3" placeholder="Conte em poucas linhas o que você faz, vende ou cria.">' + esc(form.bio) + '</textarea>'
                     + '<span class="ps-fieldError" id="profileBioError" style="display:none"></span></div>'
-                    + (planRank(profilePlan(profile) ? profilePlan(profile).id : 'cliente') >= 2
+                    + (planRank(profilePlan(profile) ? profilePlan(profile).id : 'cliente') >= 2 && window.virtusFerramentasVisiveis && window.virtusFerramentasVisiveis()
                         ? '<div class="ps-field"><label class="ps-fieldLabel" for="profile-store">Nome da tua loja (revendedor)</label>'
                           + '<input id="profile-store" class="ps-input" maxlength="60" value="' + esc(profile.storeName || '') + '" placeholder="Nome isolado da tua loja — o site continua Virtus Shop"></div>'
                         : '')
@@ -9408,7 +9412,7 @@ body.admin-open *:not(#adminModal *),body.admin-open *:not(#adminModal *)::befor
   envolver('abrirPlanosVirtus', 'planos');
   envolver('abrirPainelAdmin', 'admin');
   envolver('abrirNotificacoesVirtus', 'avisos');
-  envolver('abrirOpcaoVirtus', function (tipo) { return 'painel-' + (tipo || 'revendedor'); });
+  envolver('abrirOpcaoVirtus', function (tipo) { if (tipo !== 'novidades' && !(window.virtusFerramentasVisiveis && window.virtusFerramentasVisiveis())) return 'planos'; return 'painel-' + (tipo || 'revendedor'); });
 })();
 </script>
 <script>
@@ -9528,13 +9532,15 @@ document.querySelectorAll('.vm-admin-key').forEach(function(el){nodes.push({el:e
 document.querySelectorAll('[data-quick-edit="true"]').forEach(function(el){nodes.push({el:el,teste:false});});
 ['quickLogoFileInput','quickBannerFileInput','quickWelcomeFileInput'].forEach(function(id){var el=document.getElementById(id);if(el)nodes.push({el:el,teste:false});});
 var banner=document.getElementById('virtusTestBanner');if(banner)nodes.push({el:banner,teste:true});
+var tools=document.getElementById('virtusSellerTools');if(tools)nodes.push({el:tools,revendedor:true});
+document.querySelectorAll('[data-seller-tool="true"]').forEach(function(el){nodes.push({el:el,revendedor:true});});
 nodes.forEach(function(item){
 if(!item.el.parentNode)return;
 var ph=document.createElement('span');
 ph.setAttribute('aria-hidden','true');
 ph.style.display='none';
 item.el.parentNode.insertBefore(ph,item.el);
-slots.push({el:item.el,ph:ph,teste:item.teste});
+slots.push({el:item.el,ph:ph,teste:item.teste,revendedor:item.revendedor});
 });
 }
 window.virtusSyncInterno=function(){
@@ -9542,8 +9548,11 @@ if(!ready)return;
 collect();
 var visivel=window.virtusInternoVisivel();
 var emTeste=Boolean(window.__virtusModoTesteCliente);
+var ferramentas=window.virtusFerramentasVisiveis?window.virtusFerramentasVisiveis():false;
+if(!visivel)document.querySelectorAll('.vm-admin-key,#adminBtnHeader').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});
+if(!ferramentas)document.querySelectorAll('[data-seller-tool="true"]').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});
 slots.forEach(function(slot){
-var deveFicar=slot.teste?emTeste:visivel;
+var deveFicar=slot.teste?emTeste:(slot.revendedor?ferramentas:visivel);
 var noDom=Boolean(slot.el.parentNode);
 if(deveFicar&&!noDom&&slot.ph.parentNode)slot.ph.parentNode.insertBefore(slot.el,slot.ph.nextSibling);
 if(slot.teste&&deveFicar)slot.el.hidden=false;
