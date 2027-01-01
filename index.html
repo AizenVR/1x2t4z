@@ -8368,7 +8368,19 @@ return '<span class="vmed vmed-'+chave+'" role="img" aria-label="'+c.rotulo+'">'
             };
 
             
+            let perfilPublicoOrigem = '';
+            window.voltarPerfilPublico = function () {
+                const origem = perfilPublicoOrigem;
+                perfilPublicoOrigem = '';
+                if (origem === 'central') { renderMyProfile(); return; }
+                if (origem === 'planos') { renderPlansVirtus(); return; }
+                window.fecharSistemaPerfil();
+                const inp = $('storeSearchInput');
+                const termo = inp ? String(inp.value || '').trim() : '';
+                if (termo.length >= 2) { buscarMembros(termo); if (inp) inp.focus(); }
+            };
             window.abrirPerfilPublico = function (userId) {
+                if (profileSystemView !== 'publico') perfilPublicoOrigem = profileSystemView || '';
                 profileSystemView = 'publico'; profileSystemUserId = userId;
                 let profile = profileById(userId);
                 if (profile && userId === currentProfileId) window.setTimeout(() => verificarSeloConquista(profileById(userId), true), 540);
@@ -8378,7 +8390,7 @@ return '<span class="vmed vmed-'+chave+'" role="img" aria-label="'+c.rotulo+'">'
                     if (!profile) {
                         showProfileSystem('<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
                             + '<div style="max-width:780px;margin:0 auto">'
-                            + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
+                            + '<button type="button" onclick="window.voltarPerfilPublico()" aria-label="Voltar" style="display:inline-flex;align-items:center;gap:8px;color:#07130b;background:#67ff86;font-size:13.5px;font-weight:900;border:0;border-radius:999px;cursor:pointer;padding:10px 18px 10px 14px;box-shadow:0 10px 26px rgba(103,255,134,.28)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>'
                             + '<p style="margin-top:40px;color:#9fb3a7">Membro não encontrado.</p></div></main>');
                         return;
                     }
@@ -8402,7 +8414,7 @@ return '<span class="vmed vmed-'+chave+'" role="img" aria-label="'+c.rotulo+'">'
                     showProfileSystem(
                         '<main style="min-height:100vh;background:radial-gradient(900px 500px at 50% -10%, rgba(103,255,134,.09), transparent 60%), #050807;color:#f4f5f2;padding:20px 16px 56px;box-sizing:border-box;font-family:system-ui, sans-serif">'
                         + '<div style="max-width:780px;margin:0 auto">'
-                        + '<button type="button" onclick="window.fecharSistemaPerfil()" style="color:#67ff86;font-size:13px;font-weight:800;background:none;border:0;cursor:pointer;padding:0">← Voltar à vitrine</button>'
+                        + '<button type="button" onclick="window.voltarPerfilPublico()" aria-label="Voltar" style="display:inline-flex;align-items:center;gap:8px;color:#07130b;background:#67ff86;font-size:13.5px;font-weight:900;border:0;border-radius:999px;cursor:pointer;padding:10px 18px 10px 14px;box-shadow:0 10px 26px rgba(103,255,134,.28)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>'
                         + '<section style="margin-top:18px;border:1px solid #1e2c22;border-radius:26px;background:rgba(11,18,14,.94);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)">'
                         + '<div class="profile-cover" style="position:relative;height:150px;overflow:hidden;background:radial-gradient(420px 220px at 22% 18%, rgba(' + meta.rgb + ',.42), transparent 68%), radial-gradient(420px 220px at 88% 95%, rgba(103,255,134,.14), transparent 72%), linear-gradient(135deg, #0d1710, #050807)">' + (bannerPublico ? '<img src="' + esc(bannerPublico) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : '')
                         + '<span style="position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:44px 44px"></span>'
@@ -9646,6 +9658,70 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 .plan-card-social-verificado .plan-btn{background:linear-gradient(90deg,#22d3ee,#a855f7,#ff4d8d)}
 .plan-card-social-gratuito .plan-btn{background:rgba(167,139,250,.16);color:#cdbffa;border:1px solid rgba(167,139,250,.5);box-shadow:none}
  
+.vsp-page{max-width:920px;margin:0 auto;padding:10px 14px 110px;position:relative}
+.vsp-page::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 15% -5%,rgba(168,85,247,.28),transparent 65%),radial-gradient(700px 460px at 90% 8%,rgba(255,77,141,.22),transparent 65%),linear-gradient(180deg,#150826,#0d0518 55%,#12071f);z-index:0}
+.vsp-page>*{position:relative;z-index:1}
+.vsp-back{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,158,199,.45);color:#fff;border-radius:999px;padding:9px 16px 9px 12px;font:900 13px inherit;cursor:pointer;box-shadow:0 0 18px rgba(255,77,141,.18)}
+.vsp-back svg{width:18px;height:18px}
+.vsp-back:hover{border-color:#ff4d8d;transform:translateX(-2px)}
+.vsp-head{text-align:center;padding:14px 6px 22px}
+.vsp-headrow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.vsp-logo{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,77,141,.65));animation:posterShieldFloat 3.6s ease-in-out infinite}
+.vsp-head h1{margin:0;font-size:clamp(34px,7vw,56px);font-weight:950;letter-spacing:.01em;color:#fff;line-height:1;text-align:left}
+.vsp-head h1 span{color:#ff4d8d;text-shadow:0 0 26px rgba(255,77,141,.75)}
+.vsp-sub{margin-top:8px;font-size:clamp(13px,2.6vw,19px);font-weight:800;letter-spacing:.14em;color:#d8cdea;text-transform:uppercase;text-align:left}
+.vsp-rule{height:2px;max-width:640px;margin:18px auto 14px;background:linear-gradient(90deg,transparent,#a855f7,#ff4d8d,#ffb35c,transparent);box-shadow:0 0 14px rgba(255,77,141,.6)}
+.vsp-tag{margin:0 auto;color:#e6ddf2;font-size:clamp(14px,2.8vw,17px)}
+.vsp-current{margin:12px auto 0;color:#b9a8d4;font-size:12.5px;font-weight:700}
+.vsp-card{--vsp:#a78bfa;--vsp2:#7c5cd6;position:relative;border:1.5px solid var(--vsp);border-radius:22px;padding:22px 26px 24px;margin:0 auto 26px;background:linear-gradient(160deg,rgba(43,24,74,.88),rgba(16,8,32,.96));box-shadow:0 0 26px color-mix(in srgb,var(--vsp) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.08);animation:ps-riseIn .55s cubic-bezier(.2,.8,.2,1) both}
+.vsp-card.criador{--vsp:#ff4d8d;--vsp2:#a855f7;background:linear-gradient(160deg,rgba(74,16,52,.9),rgba(24,7,34,.97));animation-delay:.06s}
+.vsp-card.criador-pro{--vsp:#f5c542;--vsp2:#d99a16;background:linear-gradient(160deg,rgba(74,54,10,.9),rgba(26,18,4,.97));animation-delay:.12s}
+.vsp-card.verificado{--vsp:#e879f9;--vsp2:#22d3ee;background:linear-gradient(160deg,rgba(28,20,64,.92),rgba(10,8,34,.97));animation-delay:.18s;border-color:transparent;background-clip:padding-box}
+.vsp-card.verificado::before{content:"";position:absolute;inset:-1.5px;border-radius:23px;padding:1.5px;background:linear-gradient(120deg,#22d3ee,#a855f7,#ff4d8d,#ffb35c,#67ff86);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.vsp-card.is-current{box-shadow:0 0 0 1px var(--vsp),0 0 44px color-mix(in srgb,var(--vsp) 55%,transparent)}
+.vsp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.vsp-card h2{margin:0;color:#fff;font-size:clamp(19px,4vw,27px);font-weight:950;letter-spacing:.01em}
+.vsp-tier{display:inline-block;margin-top:10px;padding:5px 18px;border-radius:999px;background:linear-gradient(90deg,var(--vsp2),var(--vsp));color:#fff;font-size:11px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 0 16px color-mix(in srgb,var(--vsp) 55%,transparent)}
+.vsp-card.verificado .vsp-tier{background:linear-gradient(90deg,#22d3ee,#a855f7,#ff4d8d,#ffb35c)}
+.vsp-card.criador-pro .vsp-tier{color:#231a02}
+.vsp-now{display:inline-block;margin:10px 0 0 8px;padding:5px 13px;border-radius:999px;border:1px solid #67ff86;color:#67ff86;font-size:10.5px;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.vsp-price{text-align:right;color:#fff;font-size:clamp(30px,6vw,42px);font-weight:950;line-height:1;white-space:nowrap}
+.vsp-price small{font-size:16px;color:#cbb8e6;font-weight:700}
+.vsp-price-note{display:block;margin-top:7px;font-size:13px;color:#c9bce0;font-weight:600;text-align:right}
+.vsp-body{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center;margin-top:18px}
+.vsp-body.solo{grid-template-columns:1fr}
+.vsp-iconwrap{text-align:center}
+.vsp-icon{width:148px;height:148px;margin:0 auto;display:grid;place-items:center;border-radius:34px;border:2px solid var(--vsp);color:var(--vsp);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--vsp) 26%,transparent),rgba(0,0,0,.5));box-shadow:0 0 38px color-mix(in srgb,var(--vsp) 50%,transparent),inset 0 0 26px color-mix(in srgb,var(--vsp) 32%,transparent);animation:posterShieldFloat 3.8s ease-in-out infinite}
+.vsp-icon svg{width:86px;height:86px;filter:drop-shadow(0 0 10px currentColor)}
+.vsp-icon .vsp-play{animation:vspPlay 1.8s ease-in-out infinite;transform-origin:center}
+.vsp-icon .vsp-clap{animation:vspClap 2.6s ease-in-out infinite;transform-origin:4px 9px}
+@keyframes vspPlay{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes vspClap{0%,72%,100%{transform:rotate(0)}80%{transform:rotate(-7deg)}90%{transform:rotate(0)}}
+.vsp-seal{margin:16px auto 0;width:max-content;max-width:100%;padding:8px 18px;border-radius:12px;border:1.5px solid var(--vsp);color:#fff;font-weight:900;font-size:14px;background:rgba(0,0,0,.35);box-shadow:0 0 18px color-mix(in srgb,var(--vsp) 40%,transparent)}
+.vsp-seal small{display:block;margin-top:3px;color:#e9d5ff;font-size:12px;font-weight:700}
+.vsp-idchip{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:12px;border:1.5px solid var(--vsp);color:#fff;font-weight:900;background:rgba(124,92,214,.28);box-shadow:0 0 18px rgba(167,139,250,.35)}
+.vsp-idchip svg{width:19px;height:19px;color:#cdbffa}
+.vsp-benefits{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.vsp-benefits.cols{grid-template-columns:1fr 1fr;column-gap:34px;margin-top:18px}
+.vsp-benefits li{display:flex;gap:10px;align-items:flex-start;color:#f2ecfb;font-size:15px;line-height:1.45}
+.vsp-benefits li svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--vsp)}
+.vsp-benefits li.lock{color:#b9a8d4}
+.vsp-benefits li.lock svg{color:#9d8bc0}
+.vsp-btn{display:block;width:100%;margin-top:22px;border:0;border-radius:14px;padding:16px 18px;color:#fff;background:linear-gradient(90deg,var(--vsp2),var(--vsp));font:950 16px inherit;cursor:pointer;box-shadow:0 14px 34px color-mix(in srgb,var(--vsp) 42%,transparent);transition:transform .18s,filter .18s}
+.vsp-card.criador .vsp-btn{background:linear-gradient(90deg,#ff2e7e,#9333ea)}
+.vsp-card.criador-pro .vsp-btn{color:#231a02;background:linear-gradient(90deg,#ffe08a,#f5a623)}
+.vsp-card.verificado .vsp-btn{background:linear-gradient(90deg,#22d3ee,#a855f7,#ff4d8d)}
+.vsp-card.gratuito .vsp-btn{background:rgba(124,92,214,.4);box-shadow:none;color:#e6ddf8}
+.vsp-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+.vsp-btn:disabled{cursor:default;opacity:.95}
+.vsp-note{margin:10px 0 0;text-align:center;color:#c9bce0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.vsp-foot{color:#b9a8d4;font-size:13px;text-align:center;line-height:1.65;max-width:720px;margin:4px auto 0}
+.vsoc-profback{position:absolute;top:12px;left:12px;z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(5,7,6,.68);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.vsoc-profback svg{width:20px;height:20px}
+.vsoc-profback:hover{border-color:#ff4d8d;transform:translateX(-2px)}
+@media(max-width:680px){.vsp-body{grid-template-columns:1fr;gap:18px}.vsp-icon{width:124px;height:124px}.vsp-benefits.cols{grid-template-columns:1fr}.vsp-card{padding:20px 18px}.vsp-price{text-align:left}.vsp-price-note{text-align:left}.vsp-head h1,.vsp-sub{text-align:center}.vsp-logo{width:70px;height:70px}}
+@media(prefers-reduced-motion:reduce){.vsp-card,.vsp-icon,.vsp-logo,.vsp-icon .vsp-play,.vsp-icon .vsp-clap{animation:none}.vsp-btn,.vsp-back,.vsoc-profback{transition:none}}
+
 .vsoc-direct{max-width:620px;margin:0 auto;padding:8px 14px 96px}
 .vsoc-direct-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 12px}
 .vsoc-direct-user{display:flex;align-items:center;gap:6px;background:none;border:0;color:#f4f7f3;font:950 20px inherit;cursor:pointer;padding:4px}
@@ -9751,7 +9827,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 (function(){
 'use strict';
 var KEY='virtus_social_v1';
-var view='inicio', profileId=null, lastMeId=null, profileTab='posts', exploreQ='', createType='post', createStep='tipo', createDraft={caption:'',people:'',location:'',url:''}, pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null, reelMuted=true, chatDrafts={}, chatSearchQ='';
+var view='inicio', profileId=null, lastMeId=null, planosOrigem='inicio', perfilOrigem=null, profileTab='posts', exploreQ='', createType='post', createStep='tipo', createDraft={caption:'',people:'',location:'',url:''}, pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null, reelMuted=true, chatDrafts={}, chatSearchQ='';
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
@@ -9867,7 +9943,7 @@ function renderReels(){var d=data();var reels=sortForYou(annotateBoost(d.reels.s
  if(reelObserver)reelObserver.disconnect();
  reelObserver=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(!v)return;if(en.isIntersecting&&en.intersectionRatio>0.6){v.muted=reelMuted;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(!reelMuted){v.muted=true;reelMuted=true;document.querySelectorAll('.vsoc-reel-sound').forEach(function(b){b.textContent='🔇';b.setAttribute('aria-label','Ativar som do reel');});v.play().catch(function(){});}});}else v.pause();});},{root:$('vsocReels'),threshold:[0.6]});
  document.querySelectorAll('.vsoc-reel').forEach(function(el){reelObserver.observe(el);});}
-function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){$('vsocMain').innerHTML='<div class="vsoc-wrap"><div class="vsoc-empty"><h3>Perfil indisponível</h3><p>Este perfil não existe neste navegador. Nada foi substituído pelo seu perfil.</p><button type="button" class="vsoc-cta" onclick="window.vsocGo(\'explorar\')">Explorar membros</button></div></div>';return;}
+function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){$('vsocMain').innerHTML='<div class="vsoc-wrap"><button type="button" class="vsp-back" onclick="window.vsocVoltarPerfil()" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><div class="vsoc-empty" style="margin-top:14px"><h3>Perfil indisponível</h3><p>Este perfil não existe neste navegador. Nada foi substituído pelo seu perfil.</p><button type="button" class="vsoc-cta" onclick="window.vsocGo(\'explorar\')">Explorar membros</button></div></div>';return;}
  var d=data();var posts=allPosts().filter(function(x){return x.authorId===id;});var reels=annotateBoost(d.reels.filter(function(x){return x.authorId===id;}));
  var savedIds=d.saves[meId()]||[];var saved=allPosts().concat(d.reels).filter(function(x){return savedIds.indexOf(x.id)>-1;});
  var own=id===meId();var ri=roleInfo(p);
@@ -9882,6 +9958,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){$('vs
   +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86">'+window.virtusCargoIcon(mkt,15)+'Marketplace · '+esc(mktName)+'</span>':'');
  var html='<div class="vsoc-profile" style="--vsoc-accent:'+accent+'"><div class="vsoc-pcard">'
  +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(banner)+'" alt="">':'')
+ +'<button type="button" class="vsoc-profback" onclick="window.vsocVoltarPerfil()" aria-label="Voltar" title="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
  +(own?'<button type="button" class="vsoc-plansbtn" onclick="window.vsocGo(\'planos\')">✦ Planos do Social</button>':'')+'</div>'
  +'<div class="vsoc-pbody"><div class="vsoc-pava-wrap"><div class="vsoc-pava '+window.virtusStoryEstado(p.userId)+'">'+'<img src="'+esc(photo(p))+'" alt="">'+'</div>'
 +'</div>'
@@ -9926,28 +10003,38 @@ function socialPlanBigIcon(id){vsocGradSeq++;var gid='vsocVerifGrad'+vsocGradSeq
  if(id==='verificado')return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".4" stop-color="#a855f7"/><stop offset=".75" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><path fill="url(#'+gid+')" d="M12 2.2 19.8 6.7v10.6L12 21.8 4.2 17.3V6.7Z"/><path fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".9" d="M12 4.6 17.7 7.9v8.2L12 19.4 6.3 16.1V7.9Z"/><path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M7.4 8.4 12 16.5 16.6 8.4"/><path fill="#fff" d="M12 4.8 13.2 6.1 12 7.4 10.8 6.1Z"/></svg>';
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.6" cy="11" r="2.1"/><path d="M5.8 16.6c.6-1.5 1.6-2.2 2.8-2.2s2.2.7 2.8 2.2M14.5 9.5h4M14.5 13h4"/></svg>';}
 function renderSocialPlans(){var plans=window.VIRTUS_SOCIAL_PLANS||{};var cur=socialPlanOf(me());var rank=socialRank(me());
- var meta={gratuito:['1º · Gratuito','Básico','ID Unificado Virtus Shop'],criador:['2º · Criador de Conteúdo','Crescimento','✦ Selo de Criador'],'criador-pro':['3º · Criador Pro','Popular','✦ Selo Autenticado Pro'],verificado:['4º · Verificado','Mais Completo','✓ Selo Verificado Virtus Social']};
- var cards=['gratuito','criador','criador-pro','verificado'].map(function(id){var plan=plans[id];if(!plan)return '';
-  var isCur=cur===id;var incl=!isCur&&rank>({gratuito:1,criador:2,'criador-pro':3,verificado:4}[id]||1);
-  var ben=(plan.benefits||[]).map(function(b){return '<li><span style="color:var(--plan);font-weight:900">✓</span><span>'+esc(b)+'</span></li>';}).join('')
-   +(plan.limits||[]).map(function(b){return '<li class="plan-limit"><span aria-hidden="true">🔒</span><span>'+esc(b)+'</span></li>';}).join('');
-  var btn=isCur?'<button type="button" class="plan-btn" disabled aria-current="true">Plano social atual</button><p class="plan-current-note">Ativo neste perfil</p>'
-   :incl?'<button type="button" class="plan-btn" onclick="window.vsocAssinarPlano(\''+id+'\')">Voltar para '+esc(plan.name)+'</button><p class="plan-current-note">Incluído no seu plano · downgrade com confirmação</p>'
-   :'<button type="button" class="plan-btn" onclick="window.vsocAssinarPlano(\''+id+'\')">'+esc(plan.cta)+'</button>';
-  return '<article class="plan-card plan-card-social-'+id+(isCur?' is-current':'')+'" aria-label="Plano Social '+esc(plan.name)+'">'
-   +'<div class="plan-social-head"><h2>'+esc(meta[id][0])+'</h2><span class="plan-tier">'+esc(meta[id][1])+'</span>'
-   +'<div class="plan-price"><strong>'+esc(plan.price)+'</strong>'+(plan.period?'<span>'+esc(plan.period)+'</span>':'')+'</div>'
-   +'<p class="plan-tagline">'+esc(plan.tagline)+'</p>'
-   +'<div class="plan-bigicon">'+socialPlanBigIcon(id)+'</div>'
-   +'<span class="plan-sealname">'+esc(meta[id][2])+'</span></div>'
-   +'<ul class="plan-benefits">'+ben+'</ul>'+btn+'</article>';}).join('');
- $('vsocMain').innerHTML='<div class="vsoc-wrap" style="max-width:1180px">'
- +'<div class="plans-poster-head"><div class="poster-shield" style="border-color:rgba(255,77,141,.55);color:#ff9ec7;box-shadow:0 0 42px rgba(255,77,141,.3)">'+socialPlanBigIcon('verificado')+'</div>'
- +'<h1>VIRTUS <span class="pink">SOCIAL</span></h1>'
- +'<div class="poster-sub">Planos e Níveis de Assinatura</div>'
- +'<p>Eleve sua presença, crie comunidades e compartilhe sem limites na Virtus. O ID é o mesmo do Virtus Shop: <strong style="color:#f4f7f3">ID '+esc(numId(me()))+'</strong> · Plano atual: <strong style="color:#f4f7f3">'+esc((plans[cur]||{}).name||cur)+'</strong></p></div>'
- +'<div class="plans-grid social">'+cards+'</div>'
- +'<p class="plans-footnote">Planos sociais pagos: R$ 1,99 / R$ 4,99 / R$ 9,90 por mês, ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
+ var check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+ var lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
+ var clapper='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9.5" width="18" height="10.5" rx="3"/><g class="vsp-clap"><path d="m3.6 9.5 1.7-4A1.7 1.7 0 0 1 7.2 4.4L19.8 7a1.7 1.7 0 0 1 1.2 2.1l-.2.4Z"/><path d="m7.6 5 2.3 4M12.6 6l2.3 3.9M17.4 7l2 3.2"/></g><path class="vsp-play" d="m10.2 12.4 4.8 2.7-4.8 2.7Z" fill="currentColor" stroke="none"/></svg>';
+ vsocGradSeq++;var gid='vspVerifGrad'+vsocGradSeq;
+ var sealIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".35" stop-color="#a855f7"/><stop offset=".7" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><path fill="url(#'+gid+')" d="M12 1.8 14.2 3.6 17.1 3.1 18.4 5.7 21.2 6.9 20.6 9.8 22.2 12 20.6 14.2 21.2 17.1 18.4 18.3 17.1 20.9 14.2 20.4 12 22.2 9.8 20.4 6.9 20.9 5.6 18.3 2.8 17.1 3.4 14.2 1.8 12 3.4 9.8 2.8 6.9 5.6 5.7 6.9 3.1 9.8 3.6Z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.2 12.4 3.2 3.2 6.4-7"/></svg>';
+ var defs=[
+  {id:'gratuito',title:'1º · GRATUITO',tier:'Básico',price:'R$ 0,00',per:'',note:'Incluso no Login • ID Virtus Shop',cta:'Standard User',cols:true,chip:'<span class="vsp-idchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.6" cy="11" r="2.1"/><path d="M5.8 16.6c.6-1.5 1.6-2.2 2.8-2.2s2.2.7 2.8 2.2M14.5 9.5h4M14.5 13h4"/></svg>ID Unificado Virtus Shop</span>',ben:[['ID Unificado no Virtus Shop & Social',0],['Calibrar algoritmo "For You"',0],['Sem banner no perfil',1],['Curtir, comentar, seguir e salvar',0],['Publicar Stories',0],['Sem publicar Posts ou Reels',1]]},
+  {id:'criador',title:'2º · CRIADOR DE CONTEÚDO',tier:'Crescimento',price:'R$ 1,99',per:' /mês',cta:'+ Ativar Plano',icon:clapper,seal:'✦ Selo de Criador',ben:[['Criar Reels, Posts no Feed & Stories',0],['Selo de Criador exclusivo no perfil',0],['Banner de perfil liberado (Imagem)',0],['Todas as interações sem limites',0],['Banner/Foto estáticos (sem GIF)',1]]},
+  {id:'criador-pro',title:'3º · CRIADOR PRO',tier:'Popular',price:'R$ 4,99',per:' /mês',cta:'+ Ativar Plano Pro',icon:clapper,seal:'✦ Selo Autenticado Pro',ben:[['Boost de Alcance (Viralizar conteúdo)',0],['Selo Autenticado de Criador de Conteúdo',0],['Foto e Banner suportando GIF animado',0],['Cor personalizada no perfil (visível a todos)',0],['Todos os recursos do Criador inclusos',0]]},
+  {id:'verificado',title:'4º · VERIFICADO',tier:'Mais Completo',price:'R$ 9,90',per:' /mês',cta:'+ Assinar Verificado',icon:sealIcon,seal:'✓ Selo Verificado Virtus Social<small>(Cor customizável no perfil) 🎨</small>',ben:[['Criar Comunidades & Grupos (jogos, filmes, etc.)',0],['Selo Verificado Oficial no Perfil',0],['Autorizado a mudar a cor do selo no perfil',0],['Boost Máximo de Visibilidade',0],['Foto e Banner suportando GIF animado',0],['Cor de perfil personalizada visível a todos',0],['Convidar seguidores para seus grupos',0]]}
+ ];
+ var cards=defs.map(function(d){var plan=plans[d.id];if(!plan)return '';
+  var isCur=cur===d.id;var incl=!isCur&&rank>({gratuito:1,criador:2,'criador-pro':3,verificado:4}[d.id]||1);
+  var ben=d.ben.map(function(b){return '<li'+(b[1]?' class="lock"':'')+'>'+(b[1]?lock:check)+'<span>'+esc(b[0])+'</span></li>';}).join('');
+  var btn=isCur?'<button type="button" class="vsp-btn" disabled aria-current="true">'+esc(d.cta)+'</button>'
+   :'<button type="button" class="vsp-btn" onclick="window.vsocAssinarPlano(\''+d.id+'\')">'+esc(d.cta)+'</button>';
+  var note=isCur?'<p class="vsp-note">Plano atual · ativo neste perfil</p>':incl?'<p class="vsp-note">Incluído no seu plano · downgrade com confirmação</p>':'';
+  var body=d.cols
+   ?'<div class="vsp-body solo"><div>'+d.chip+'<ul class="vsp-benefits cols">'+ben+'</ul></div></div>'
+   :'<div class="vsp-body"><div class="vsp-iconwrap"><div class="vsp-icon">'+d.icon+'</div><div class="vsp-seal">'+d.seal+'</div></div><div><ul class="vsp-benefits">'+ben+'</ul>'+btn+note+'</div></div>';
+  return '<article class="vsp-card '+d.id+(isCur?' is-current':'')+'" aria-label="Plano Social '+esc(plan.name)+'">'
+   +'<div class="vsp-top"><div><h2>'+esc(d.title)+'</h2><span class="vsp-tier">'+esc(d.tier)+'</span>'+(isCur?'<span class="vsp-now">Plano atual</span>':'')+'</div>'
+   +'<div><div class="vsp-price">'+esc(d.price)+(d.per?'<small>'+esc(d.per)+'</small>':'')+'</div>'+(d.note?'<span class="vsp-price-note">'+esc(d.note)+'</span>':'')+'</div></div>'
+   +body+(d.cols?btn+note:'')+'</article>';}).join('');
+ var logo=(window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS.social)||'#asset-social';
+ $('vsocMain').innerHTML='<div class="vsp-page">'
+ +'<button type="button" class="vsp-back" onclick="window.vsocVoltarPlanos()" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>'
+ +'<div class="vsp-head"><div class="vsp-headrow"><img class="vsp-logo" src="'+esc(logo)+'" alt="" aria-hidden="true"><div><h1>VIRTUS <span>SOCIAL</span></h1><div class="vsp-sub">PLANOS E NÍVEIS DE ASSINATURA</div></div></div>'
+ +'<div class="vsp-rule"></div><p class="vsp-tag">Eleve sua presença, crie comunidades e compartilhe sem limites na Virtus</p>'
+ +'<p class="vsp-current">ID '+esc(numId(me()))+' · Plano atual: '+esc((plans[cur]||{}).name||cur)+'</p></div>'
+ +cards
+ +'<p class="vsp-foot">Planos sociais pagos: R$ 1,99 / R$ 4,99 / R$ 9,90 por mês, ativação com o suporte via Pix, sem cobrança automática dentro do site e sem ativar antes da confirmação.</p></div>';}
 window.vsocAssinarPlano=function(id){var ranks={gratuito:1,criador:2,'criador-pro':3,verificado:4};var plans=window.VIRTUS_SOCIAL_PLANS||{};if(!ranks[id]||!plans[id]){toast('Plano Social indisponível.');return;}
  var p=me(),cur=socialPlanOf(p);
  if(p&&p.userId==='cliente-teste'){toast('Conta de teste fica no Plano Social Gratuito; nenhum plano foi aplicado.');return;}
@@ -10075,14 +10162,16 @@ function renderActivity(){var d=data(),my=meId();var rows=[];d.activityReads[my]
  followers(my).forEach(function(id){if(!d.activity.some(function(a){return a.type==='follow'&&a.from===id&&a.to===my;})){var p=profile(id);if(p)rows.push('<div class="vsoc-actrow"><div style="flex:1"><strong>'+esc(username(p))+'</strong> segue você</div>'+followBtn(id)+'</div>');}});
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><h3 style="margin:2px 0 10px">Atividade</h3>'+(rows.length?rows.join(''):'<div class="vsoc-empty"><div style="font-size:40px">♡</div><h3>Sem atividade ainda</h3><p>Curtidas, comentários e novos seguidores aparecem aqui.</p></div>')+'</div>';}
 function syncActivityBadge(){var b=$('vsocActivityBadge'),btn=$('vsocActivityBtn');if(!b)return;var d=data(),lido=d.activityReads[meId()]||0;var n=d.activity.filter(function(a){return a.to===meId()&&a.from!==meId()&&a.at>lido;}).length;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='atividade';if(btn)btn.classList.toggle('active',view==='atividade');}
-function syncContaSocial(){var id=meId();if(lastMeId!==null&&lastMeId!==id){profileId=null;chatId=null;profileTab='posts';exploreQ='';chatSearchQ='';chatDrafts={};reelMuted=true;if(view==='perfil'||view==='chat')view='inicio';}lastMeId=id;}window.__virtusSyncSocialUI=function(){syncContaSocial();var app=$('virtusSocialApp');if(app&&app.classList.contains('open'))render();else syncBadges();};function render(){syncBadges();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){var nav=b.getAttribute('data-vsoc-nav');b.classList.toggle('active',nav===view||(view==='chat'&&nav==='chats'));});
+function syncContaSocial(){var id=meId();if(lastMeId!==null&&lastMeId!==id){profileId=null;chatId=null;profileTab='posts';exploreQ='';chatSearchQ='';chatDrafts={};reelMuted=true;if(view==='perfil'||view==='chat')view='inicio';planosOrigem='inicio';perfilOrigem=null;}lastMeId=id;}window.__virtusSyncSocialUI=function(){syncContaSocial();var app=$('virtusSocialApp');if(app&&app.classList.contains('open'))render();else syncBadges();};function render(){syncBadges();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){var nav=b.getAttribute('data-vsoc-nav');b.classList.toggle('active',nav===view||(view==='chat'&&nav==='chats'));});
  if(reelObserver&&view!=='reels'){reelObserver.disconnect();reelObserver=null;}
  if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else if(view==='planos')renderSocialPlans();else if(view==='chats')renderChats();else if(view==='chat')renderChatThread();else renderFeed();syncBadges();}
 window.vsocAbrirGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.add('open');w.setAttribute('aria-hidden','false');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','true');};
 window.vsocFecharGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.remove('open');w.setAttribute('aria-hidden','true');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','false');};
 window.vsocGavetaAcao=function(acao){window.vsocFecharGaveta();if(acao==='planos')window.vsocGo('planos');else if(window.virtusTransicaoArea)window.virtusTransicaoArea('marketplace',function(){window.fecharVirtusSocial();});else window.fecharVirtusSocial();};
-window.vsocGo=function(v){window.vsocFecharGaveta();view=v;if(v==='perfil'){profileId=meId();profileTab='posts';}render();$('vsocMain').scrollTop=0;};
-window.vsocPerfil=function(id){profileId=id;profileTab='posts';view='perfil';$('vsocMain').innerHTML='<div class="vsoc-profile"><div class="vsoc-skel"></div><div class="vsoc-skel" style="height:180px"></div></div>';setTimeout(function(){if(view==='perfil')render();},320);$('vsocMain').scrollTop=0;};
+window.vsocGo=function(v){window.vsocFecharGaveta();if(v==='planos'&&view!=='planos')planosOrigem=view;if(v==='perfil'&&view!=='perfil')perfilOrigem={view:view,profileId:profileId};view=v;if(v==='perfil'){profileId=meId();profileTab='posts';}render();$('vsocMain').scrollTop=0;};
+window.vsocVoltarPlanos=function(){var o=planosOrigem&&planosOrigem!=='planos'?planosOrigem:'inicio';view=o;render();$('vsocMain').scrollTop=0;};
+window.vsocVoltarPerfil=function(){var o=perfilOrigem;perfilOrigem=null;if(o&&o.view){view=o.view;if(o.view==='perfil')profileId=o.profileId||meId();render();}else{view='explorar';render();}$('vsocMain').scrollTop=0;};
+window.vsocPerfil=function(id){if(view!=='perfil'||profileId!==id)perfilOrigem={view:view,profileId:profileId};profileId=id;profileTab='posts';view='perfil';$('vsocMain').innerHTML='<div class="vsoc-profile"><div class="vsoc-skel"></div><div class="vsoc-skel" style="height:180px"></div></div>';setTimeout(function(){if(view==='perfil')render();},320);$('vsocMain').scrollTop=0;};
 window.vsocTab=function(t){profileTab=t;renderProfile();};
 window.vsocBuscar=function(q){exploreQ=q;renderExplore();};
 window.abrirVirtusSocial=function(){syncContaSocial();var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
