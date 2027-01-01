@@ -4621,6 +4621,9 @@ body.virtus-modo-teste{padding-top:52px}
             window.trackClick = function (id) {
                 state.clicks[id] = (state.clicks[id] || 0) + 1;
                 saveState();
+                adminPendente.produtos = true; adminPendente.metricas = true; adminResumoPendente = true;
+                if (adminAberto() && adminAbaAtual === 'produtos') renderAdminProducts();
+                if (adminAberto() && adminAbaAtual === 'metricas') renderAdminMetrics();
             };
 
             
@@ -5704,8 +5707,8 @@ body.virtus-modo-teste{padding-top:52px}
                 if (acoesProduto) acoesProduto.classList.toggle('hidden', tab !== 'produtos');
                 
                 if (adminResumoPendente) renderAdminStats();
-                if (tab === 'produtos' && adminPendente.produtos) { renderAdminProducts(); renderPreviaProdutoAdmin(); }
-                if (tab === 'metricas' && adminPendente.metricas) renderAdminMetrics();
+                if (tab === 'produtos') { renderAdminProducts(); if (adminPendente.produtos) renderPreviaProdutoAdmin(); }
+                if (tab === 'metricas') renderAdminMetrics();
                 if (tab === 'membros' && adminPendente.membros) renderAdminMembers(false);
                 if (tab === 'loja' && adminPendente.loja && adminAberto()) { syncBrandingInputs(); atualizarStatusBackupUI(); adminPendente.loja = false; }
             };
@@ -7401,10 +7404,16 @@ body.virtus-modo-teste{padding-top:52px}
                 const estado = testeEstado();
                 window.__virtusModoTesteCliente = false;
                 try { localStorage.removeItem(TESTE_KEY); } catch (e) {}
-                currentProfileId = estado && profileById(estado.voltarPara) ? estado.voltarPara : 'virtus';
+                const destino = estado && estado.voltarPara && estado.voltarPara !== TESTE_CLIENTE_ID && profileById(estado.voltarPara) ? estado.voltarPara : 'virtus';
+                currentProfileId = destino;
+                saveProfiles();
+                loadProfiles();
+                currentProfileId = profileById(destino) ? destino : 'virtus';
                 saveProfiles(); syncProfileBubble();
                 if (window.syncMenuVirtus) window.syncMenuVirtus();
                 window.fecharSistemaPerfil(); renderProducts(); syncBannerTeste();
+                if (window.syncMenuVirtus) window.syncMenuVirtus();
+                syncProfileBubble();
                 showToast('Saíste do modo teste. Conta principal de volta.');
             };
             window.simularSeloTeste = function () {
