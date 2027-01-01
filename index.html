@@ -2742,6 +2742,27 @@ window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())retur
 .vm-footer button svg{width:15px;height:15px}
 .vm-footer button:hover,.vm-footer button:active{background:rgba(255,90,104,.18);transform:translateX(2px)}
 #virtusMenuDrawer[aria-hidden="false"] .vm-member-card{animation:vmIn .45s cubic-bezier(.2,.9,.25,1.15) both}
+.virtus-social-symbol{display:inline-grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:conic-gradient(from 210deg,#67ff86,#ff4d8d,#f5c542,#67ff86);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 2px rgba(5,7,6,.72);color:#fff;vertical-align:middle}
+.virtus-social-symbol svg{width:15px;height:15px;margin-left:2px}
+.vm-menu-title{display:flex;align-items:center;gap:8px}
+.vsoc-drawertitle{display:flex;align-items:center;gap:9px}
+.vm-member-card{padding-top:0!important}
+.vm-member-banner{display:block;width:calc(100% + 32px);height:82px;margin:0 -16px;overflow:hidden;background:linear-gradient(120deg,#04140a,#0a2e18,#1d7a3a,#67ff86,#0a2e18);background-size:280% 280%}
+.vm-member-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.vm-member-avatar{margin-top:-42px;--member-accent:#67ff86}
+.vm-member-avatar::before{background:conic-gradient(from 210deg,var(--member-accent),#ff4d8d,#f5c542,var(--member-accent))!important}
+.vm-member-seal,.plans-current-seal{position:absolute;left:-2px;bottom:0;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#07130c;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.vm-member-seal svg,.plans-current-seal svg{width:22px;height:22px}
+.plans-current{overflow:hidden;padding-top:104px!important;align-items:flex-end!important}
+.plans-current-banner{position:absolute;inset:0 0 auto;height:86px;overflow:hidden;background:linear-gradient(120deg,#04140a,#0a2e18,#1d7a3a,#67ff86,#0a2e18);background-size:280% 280%}
+.plans-current-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.plans-current-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,7,6,.78))}
+.plans-current-avatar-wrap{position:relative;z-index:2;flex:0 0 auto;margin-top:-58px}
+.plans-current-avatar{width:76px!important;height:76px!important;border:4px solid #0a0f0b!important;box-shadow:0 0 0 4px var(--member-accent,#67ff86),0 12px 28px rgba(0,0,0,.5);font-size:28px!important}
+.plans-current-status{position:absolute;right:1px;bottom:5px;z-index:3;width:17px;height:17px;border-radius:50%;background:#67ff86;border:3px solid #0a0f0b;box-sizing:border-box}
+.plans-current-main,.plans-current-actions{position:relative;z-index:2}
+@media(max-width:560px){.plans-current{padding-top:96px!important}.plans-current-main{min-width:180px}}
+
 #virtusMenuDrawer[aria-hidden="false"] .vm-item{animation:vmIn .42s ease both}
 #virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(1){animation-delay:.05s}
 #virtusMenuDrawer[aria-hidden="false"] .vm-item:nth-child(2){animation-delay:.11s}
@@ -3395,7 +3416,7 @@ body.virtus-modo-teste{padding-top:52px}
                     <svg class="site-logo-fallback hidden w-4 h-4 text-neonLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18 6 8l6 5 6-5 3 10Z"/></svg>
                 </div>
                 <div>
-                    <h3 class="text-base font-black text-white">Menu Virtus</h3>
+                    <h3 class="text-base font-black text-white vm-menu-title"><span class="virtus-social-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5.5 11 6.5-11 6.5z"/></svg></span>Menu Virtus</h3>
                 </div>
             </div>
             <button type="button" data-close="virtusMenu" class="vm-close cursor-pointer" aria-label="Fechar menu">✕</button>
@@ -3403,8 +3424,9 @@ body.virtus-modo-teste{padding-top:52px}
 
         <nav class="p-3 space-y-2 overflow-y-auto flex-1 scrollbar-thin">
         <div class="vm-member-wrap">
-            <div class="vm-member-card">
-                <span class="vm-member-avatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
+            <div class="vm-member-card" id="menuMemberCard">
+                <span class="vm-member-banner"><img id="menuMemberBanner" alt="" class="hidden"></span>
+                <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span><span id="menuMemberSeal" class="vm-member-seal hidden" title="Perfil conferido"></span></span>
                 <strong id="menuMemberName">Virtus Shop</strong>
                 <small id="menuMemberId">ID ••••••••</small>
                 <span id="menuMemberRole" class="vm-member-role"></span>
@@ -5084,8 +5106,18 @@ body.virtus-modo-teste{padding-top:52px}
                 document.querySelectorAll('#virtusMenuDrawer .vm-panel[data-level]').forEach(b => b.classList.toggle('vm-locked', rankMenu < Number(b.getAttribute('data-level') || 1)));
                 const planEl = $('menuMemberPlan');
                 if (planEl) planEl.innerHTML = window.virtusPlanBadgeHtml ? window.virtusPlanBadgeHtml(profile.plan) : '';
-                let photo = profile.photoUrl || '';
+                const socialRankMenu = (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') ? 4 : ({ gratuito: 1, criador: 2, 'criador-pro': 3, verificado: 4 }[profile.socialPlan] || 1);
+                let photo = (socialRankMenu >= 3 && profile.socialAvatarGif) ? profile.socialAvatarGif : (profile.photoUrl || '');
                 if (photo.indexOf('#asset-') === 0 && window.__VIRTUS_ASSETS) photo = window.__VIRTUS_ASSETS[photo.slice(7)] || '';
+                photo = window.virtusSafeMedia(photo);
+                const bannerMenu = (socialRankMenu >= 2 && profile.socialBanner && !(socialRankMenu < 3 && (/^data:image\/gif/i.test(profile.socialBanner) || /\.gif(\?|#|$)/i.test(profile.socialBanner)))) ? window.virtusSafeMedia(profile.socialBanner) : '';
+                const bannerEl = $('menuMemberBanner');
+                if (bannerEl) { if (bannerMenu) { bannerEl.src = bannerMenu; bannerEl.classList.remove('hidden'); } else { bannerEl.removeAttribute('src'); bannerEl.classList.add('hidden'); } }
+                const accentMenu = (socialRankMenu >= 3 && /^#[0-9a-fA-F]{6}$/.test(profile.socialColor || '')) ? profile.socialColor : '#67ff86';
+                const avatarEl = $('menuMemberAvatar'); if (avatarEl) avatarEl.style.setProperty('--member-accent', accentMenu);
+                const sealEl = $('menuMemberSeal');
+                const hasSealMenu = profile.role === 'owner' || profile.role === 'admin' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan);
+                if (sealEl) { sealEl.innerHTML = hasSealMenu ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#67ff86" d="M12 1.8 14.5 4l3.3-.4 1 3.2 3 1.5-1.3 3 1.3 3-3 1.5-1 3.2-3.3-.4L12 22.2 9.5 19.6l-3.3.4-1-3.2-3-1.5 1.3-3-1.3-3 3-1.5 1-3.2 3.3.4Z"/><path fill="#04140a" d="m10.6 15.6-2.3-2.3 1.2-1.2 1.1 1.1 3.9-3.9 1.2 1.2Z"/></svg>' : ''; sealEl.classList.toggle('hidden', !hasSealMenu); }
                 if (window.virtusSyncInterno) window.virtusSyncInterno();
                 if (photo) { img.src = photo; img.classList.remove('hidden'); initial.classList.add('hidden'); }
                 else { img.classList.add('hidden'); initial.classList.remove('hidden'); initial.textContent = String(profile.name || 'V').trim().charAt(0).toUpperCase(); }
@@ -7754,7 +7786,12 @@ body.virtus-modo-teste{padding-top:52px}
                 const profile = currentProfile();
                 if (!profile) { renderCreateProfile(); return; }
                 const current = profilePlan(profile);
-                const photo = profile.photoUrl ? resolveAsset(profile.photoUrl) : '';
+                const socialRankPlan = (profile.userId === 'virtus' || profile.role === 'owner' || profile.role === 'admin') ? 4 : ({ gratuito: 1, criador: 2, 'criador-pro': 3, verificado: 4 }[profile.socialPlan] || 1);
+                const photoRaw = (socialRankPlan >= 3 && profile.socialAvatarGif) ? profile.socialAvatarGif : (profile.photoUrl || '');
+                const photo = photoRaw ? window.virtusSafeMedia(resolveAsset(photoRaw)) : '';
+                const bannerPlan = (socialRankPlan >= 2 && profile.socialBanner && !(socialRankPlan < 3 && (/^data:image\/gif/i.test(profile.socialBanner) || /\.gif(\?|#|$)/i.test(profile.socialBanner)))) ? window.virtusSafeMedia(profile.socialBanner) : '';
+                const accentPlan = (socialRankPlan >= 3 && /^#[0-9a-fA-F]{6}$/.test(profile.socialColor || '')) ? profile.socialColor : '#67ff86';
+                const hasSealPlan = profile.role === 'owner' || profile.role === 'admin' || profile.role === 'verificado' || ['revendedor','revendedor-pro'].includes(profile.plan);
                 const avatar = photo
                     ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span style="display:none">' + esc(profileInitials(profile.name)) + '</span>'
                     : '<span>' + esc(profileInitials(profile.name)) + '</span>';
@@ -7771,7 +7808,7 @@ body.virtus-modo-teste{padding-top:52px}
                     + '<h1>VIRTUS <b>SHOP</b></h1>'
                     + '<div class="poster-sub">Planos e Níveis — Revendedor ML</div>'
                     + '<p>Compradores e Revendedores Afiliados Mercado Livre</p></div>'
-                    + '<div class="plans-current"><span class="plans-current-avatar">' + avatar + '</span>'
+                    + '<div class="plans-current" style="--member-accent:' + accentPlan + '"><span class="plans-current-banner">' + (bannerPlan ? '<img src="' + esc(bannerPlan) + '" alt="">' : '') + '</span><span class="plans-current-avatar-wrap"><span class="plans-current-avatar">' + avatar + '</span><span class="plans-current-status" title="Online agora"></span>' + (hasSealPlan ? '<span class="plans-current-seal" title="Perfil conferido">' + verifiedSealHtml(22) + '</span>' : '') + '</span>'
                     + '<div class="plans-current-main"><small>Resumo do plano atual</small>'
                     + '<strong>' + esc(profile.name) + ' ' + profilePlanBadgeHtml(profile, false) + '</strong>'
                     + '<p>' + summary + '</p></div>'
@@ -8795,7 +8832,7 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
   <div class="vsoc-drawerwrap" id="vsocDrawerWrap" aria-hidden="true">
     <div class="vsoc-drawerscrim" onclick="window.vsocFecharGaveta()"></div>
     <aside class="vsoc-drawer" role="dialog" aria-modal="true" aria-label="Menu do Virtus Social">
-      <div class="vsoc-drawerhead"><div class="vsoc-drawertitle">Virtus <b>Social</b></div><button type="button" class="vsoc-drawerclose" aria-label="Fechar menu" onclick="window.vsocFecharGaveta()">✕</button></div>
+      <div class="vsoc-drawerhead"><div class="vsoc-drawertitle"><span class="virtus-social-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5.5 11 6.5-11 6.5z"/></svg></span><span>Virtus <b>Social</b></span></div><button type="button" class="vsoc-drawerclose" aria-label="Fechar menu" onclick="window.vsocFecharGaveta()">✕</button></div>
       <button type="button" class="vsoc-draweritem" onclick="window.vsocGavetaAcao('shop')"><span class="vsoc-drawerico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span><span><strong>Voltar Virtus Shop</strong><small>Marketplace e vitrine</small></span><span class="vsoc-drawerarrow">→</span></button>
       <button type="button" class="vsoc-draweritem plans" onclick="window.vsocGavetaAcao('planos')"><span class="vsoc-drawerico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m9.5 9-2-6h4l1.5 4M14.5 9l2-6h-4"/><path d="m9.6 14.2 1.7 1.7 3.2-3.4"/></svg></span><span><strong>Planos &amp; Selos</strong><small>Planos do Virtus Social</small></span><span class="vsoc-drawerarrow">→</span></button>
     </aside>
