@@ -4583,6 +4583,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     $('selosProtecao')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
             };
+            window.resetBottomNavInicio = function () {
+                document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.getAttribute('data-market-nav') === 'inicio'));
+            };
             window.navegacaoMarketplace = function (acao, btn) {
                 document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b === btn));
                 if (acao === 'inicio') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4690,6 +4693,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('virtusMenuDrawer').setAttribute('aria-hidden', 'false');
             }
             function closeMenu() {
+                if (window.resetBottomNavInicio) window.resetBottomNavInicio();
                 $('virtusMenuOverlay').classList.add('hidden');
                 $('virtusMenuDrawer').classList.add('-translate-x-full');
                 $('virtusMenuDrawer').setAttribute('aria-hidden', 'true');
@@ -4699,6 +4703,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('cartDrawer').classList.remove('translate-x-full');
             }
             function closeCart() {
+                if (window.resetBottomNavInicio) window.resetBottomNavInicio();
                 $('cartOverlay').classList.add('hidden');
                 $('cartDrawer').classList.add('translate-x-full');
             }
@@ -6178,7 +6183,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<button type="button" class="ps-ghostBtn ps-logoutBtn" onclick="window.sairContaPerfil()">' + psIcon('logout', 16) + '<span>Sair</span></button>'
                     + '</div></header>';
             }
-            window.fecharSistemaPerfil = function () { $('profileModal')?.classList.add('hidden'); };
+            window.fecharSistemaPerfil = function () { $('profileModal')?.classList.add('hidden'); if (window.resetBottomNavInicio) window.resetBottomNavInicio(); };
             window.abrirAdminDoPerfil = function () {
                 window.fecharSistemaPerfil();
                 window.abrirPainelAdmin();
@@ -7184,6 +7189,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         else if (t === 'cartDrawer') closeCart();
                         else if (t === 'adminModal') window.fecharPainelAdmin();
                         else $(t)?.classList.add('hidden');
+                        if (window.resetBottomNavInicio) window.resetBottomNavInicio();
                     });
                 });
 
