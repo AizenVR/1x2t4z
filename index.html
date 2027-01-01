@@ -7017,9 +7017,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 size = size || 20;
                 return '<span class="ps-verifiedSeal" title="Verificado" aria-label="Verificado"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path fill="#67ff86" d="M12 1.8l2.5 2 3.2-.3 1 3 3 1.2-1.2 3 1.2 3-3 1.2-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-3-1.2L3.5 11 2.3 8l3-1.2 1-3 3.2.3z"/><path fill="#07130b" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>';
             }
-            function psAvatarHtml(src, name, roleId, size, extraClass, idAttr, userId) {
+            function psAvatarHtml(src, name, roleId, size, extraClass, idAttr, userId, ownerProfile) {
                 const meta = roleMeta(roleId);
-                const photo = window.virtusFotoPerfil({ userId: userId || '', role: roleId, photoUrl: src || '' });
+                const owner = ownerProfile && typeof ownerProfile === 'object' ? Object.assign({}, ownerProfile, { userId: ownerProfile.userId || userId || '', role: ownerProfile.role || roleId, photoUrl: src || '' }) : { userId: userId || '', role: roleId, photoUrl: src || '' };
+                const photo = window.virtusFotoPerfil(owner);
                 const storyCls = userId ? ' ' + window.virtusStoryEstado(userId) : '';
                 return '<span ' + (idAttr ? 'id="' + idAttr + '" ' : '') + 'class="ps-avatar ' + (extraClass || '') + storyCls + '" style="width:' + size + 'px;height:' + size + 'px;--tone:' + meta.tone + ';--tone-rgb:' + meta.rgb + '">'
                     + '<img src="' + esc(photo) + '" alt="Foto de ' + esc(name || 'perfil') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'
@@ -7119,7 +7120,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-previewHeader"><span>PRÉVIA PÚBLICA</span></div>'
                     + '<div class="ps-previewCover"' + (window.virtusBannerPerfil(preview) ? ' style="background-image:linear-gradient(rgba(5,8,6,.08),rgba(5,8,6,.42)),url(&quot;' + esc(window.virtusBannerPerfil(preview)) + '&quot;)!important;background-size:cover!important;background-position:center!important"' : '') + '><span class="ps-previewCoverGrid"></span></div>'
                     + '<div class="ps-previewBody">'
-                    + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar', preview.userId)
+                    + '<div class="ps-previewAvatarRow">' + psAvatarHtml(preview.photoUrl, preview.name, preview.role, 84, 'ps-previewAvatar', 'psPreviewAvatar', preview.userId, preview)
                     + '<span class="ps-previewVerified">' + psIcon('check', 12) + '</span></div>'
                     + '<div class="ps-previewNameRow"><h3 id="psPreviewName">' + esc(preview.name) + '</h3>'
                     + '<span id="psPreviewBadge">' + psRoleBadgeHtml(preview.role, true) + '</span>'
@@ -7142,7 +7143,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-coverTop"><span class="ps-coverTag"><i></i>Perfil Virtus</span>'
                     + '<span class="ps-coverId">ID ' + esc(displayId(profile)) + '</span></div></div>'
                     + '<div class="ps-identityRow"><div class="ps-avatarWrap">'
-                    + psAvatarHtml(editing ? form.photoUrl : window.virtusFotoPerfil(profile), editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar', profile.userId)
+                    + psAvatarHtml(editing ? form.photoUrl : profile.photoUrl, editing ? form.name : profile.name, editing ? form.role : profile.role, 108, '', 'psIdentityAvatar', profile.userId, profile)
                     + '<span class="ps-avatarStatus"></span></div>'
                     + '<div class="ps-identityText"><div class="ps-nameRow"><h2 class="ps-name">' + esc(profile.name) + '</h2>'
                     + ((profile.role === 'verificado' || profile.role === 'owner' || ['revendedor','revendedor-pro'].includes(profile.plan)) ? verifiedSealHtml(20) : '')
@@ -7256,7 +7257,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                           + '<input id="profile-store" class="ps-input" maxlength="60" value="' + esc(profile.storeName || '') + '" placeholder="Nome isolado da tua loja — o site continua Virtus Shop"></div>'
                         : '')
                     + '<div class="ps-photoEditor"><div class="ps-photoAvatar">'
-                    + psAvatarHtml(form.photoUrl, form.name, form.role, 92, '', 'psPhotoAvatar', profile.userId)
+                    + psAvatarHtml(form.photoUrl, form.name, form.role, 92, '', 'psPhotoAvatar', profile.userId, profile)
                     + '<label class="ps-cameraButton" title="Escolher imagem">' + psIcon('camera', 16)
                     + '<input type="file" id="profilePhotoFileCamera" accept="image/jpeg,image/png,image/webp"></label></div>'
                     + '<div class="ps-photoText"><span class="ps-fieldLabel">Foto de perfil</span>'
@@ -7304,7 +7305,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     const pb = $('psPreviewBio'); if (pb) pb.textContent = bio;
                     [['psPreviewAvatar', 84, 'ps-previewAvatar'], ['psIdentityAvatar', 108, ''], ['psPhotoAvatar', 92, '']].forEach(cfg => {
                         const old = $(cfg[0]);
-                        if (old) old.outerHTML = psAvatarHtml(photo, nameEl.value, form.role, cfg[1], cfg[2], cfg[0], profile.userId);
+                        if (old) old.outerHTML = psAvatarHtml(photo, nameEl.value, form.role, cfg[1], cfg[2], cfg[0], profile.userId, profile);
                     });
                     const removeBtn = $('profileRemovePhoto');
                     if (removeBtn) removeBtn.style.display = photo ? '' : 'none';
@@ -7503,7 +7504,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     + '<div class="ps-rolesHead"><span class="ps-sectionLabel">Contas neste navegador</span><small>' + profiles.filter(p => window.virtusPodeVerTeste() || p.userId !== 'cliente-teste').length + ' conta(s)</small></div>'
                     + '<div style="display:flex;flex-direction:column;gap:8px">'
                     + profiles.filter(p => window.virtusPodeVerTeste() || p.userId !== 'cliente-teste').map(p => '<button type="button" onclick="window.entrarContaPerfil(\'' + window.virtusJsId(p.userId) + '\')" class="ps-idButton" style="justify-content:flex-start;width:100%;padding:10px 12px;border-radius:14px">'
-                        + psAvatarHtml(window.virtusFotoPerfil(p), p.name, p.role, 42, '', '', p.userId)
+                        + psAvatarHtml(p.photoUrl, p.name, p.role, 42, '', '', p.userId, p)
                         + '<span style="flex:1;min-width:0;text-align:left"><strong style="display:block;color:#f5f8f5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>'
                         + '<small style="color:#7e8c85">' + esc(roleMeta(p.role).label) + ' · ID ' + esc(displayId(p)) + '</small></span>'
                         + ((p.role === 'verificado' || p.role === 'owner' || ['revendedor','revendedor-pro'].includes(p.plan)) ? verifiedSealHtml(16) : '')
