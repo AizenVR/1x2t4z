@@ -19,7 +19,7 @@ window.virtusSafeMedia=function(v){var s=String(v||'').trim();if(s.indexOf('#ass
 window.virtusFotoPadrao=function(){return (window.__VIRTUS_ASSETS&&window.__VIRTUS_ASSETS['avatar-padrao'])||'#asset-avatar-padrao';};
 window.virtusRankSocialPerfil=function(p){if(!p)return 1;if(p.userId==='virtus'||p.role==='owner'||p.role==='admin')return 4;return {gratuito:1,criador:2,'criador-pro':3,verificado:4}[p.socialPlan]||1;};
 window.virtusResolveAsset=function(u){u=String(u||'');if(u.indexOf('#asset-')===0&&window.__VIRTUS_ASSETS)return window.__VIRTUS_ASSETS[u.slice(7)]||'';return u;};
-window.virtusFotoPerfil=function(p){if(!p)return window.virtusFotoPadrao();var u=(window.virtusRankSocialPerfil(p)>=3&&p.socialAvatarGif)?p.socialAvatarGif:(p.photoUrl||'');if(!u||u==='#asset-logo')return window.virtusFotoPadrao();u=window.virtusResolveAsset(window.virtusSafeMedia(u));return u||window.virtusFotoPadrao();};
+window.virtusFotoPerfil=function(p){if(!p)return window.virtusFotoPadrao();var u=(window.virtusRankSocialPerfil(p)>=3&&p.socialAvatarGif)?p.socialAvatarGif:(p.photoUrl||'');if(!u||u==='#asset-logo'||u==='#asset-avatar-padrao'||(window.__VIRTUS_ASSETS&&u===window.__VIRTUS_ASSETS['avatar-padrao']))return p.userId==='virtus'?window.virtusResolveAsset('#asset-logo'):window.virtusFotoPadrao();u=window.virtusResolveAsset(window.virtusSafeMedia(u));return u||window.virtusFotoPadrao();};
 window.virtusBannerTech=function(u){u=String(u||'').trim();return u==='#asset-banner-fundo'||u==='assets/banner-fundo.jpg'||u==='/assets/banner-fundo.jpg'||Boolean(window.__VIRTUS_ASSETS&&u&&u===window.__VIRTUS_ASSETS['banner-fundo']);};
 window.virtusBannerPerfil=function(p){if(!p)return '';var u=String(p.socialBanner||'').trim();var tech=window.virtusBannerTech(u);if(p.userId==='virtus'&&(!u||tech))return window.virtusResolveAsset('#asset-banner-fundo');if(tech||window.virtusRankSocialPerfil(p)<2)return '';if(window.virtusRankSocialPerfil(p)<3&&(/^data:image\/gif/i.test(u)||/\.gif(\?|#|$)/i.test(u)))return '';return window.virtusResolveAsset(window.virtusSafeMedia(u));};
 window.virtusStoryEstado=function(userId){try{var d=JSON.parse(localStorage.getItem('virtus_social_v1')||'{}')||{};var cutoff=Date.now()-24*3600*1000;var list=(Array.isArray(d.stories)?d.stories:[]).filter(function(x){return x&&x.authorId===userId&&x.createdAt>cutoff;});if(!list.length)return 'none';var cur='';try{cur=localStorage.getItem('virtus_current_profile')||'';}catch(e){}var seen=(d.seenStories&&Array.isArray(d.seenStories[cur]))?d.seenStories[cur]:[];return list.every(function(x){return seen.indexOf(x.id)>-1;})?'seen':'story-unseen';}catch(e){return 'none';}};
@@ -2757,7 +2757,7 @@ window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())retur
 .vsoc-drawertitle{display:flex;align-items:center;gap:9px}
 .vm-member-card{padding-top:0!important}
 .vm-member-banner{display:block;width:calc(100% + 32px);height:82px;margin:0 -16px;overflow:hidden;background:linear-gradient(120deg,#04140a,#0a2e18,#1d7a3a,#67ff86,#0a2e18);background-size:280% 280%}
-.vm-member-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.vm-member-banner img{width:100%;height:100%;object-fit:cover;display:block}.vm-member-banner img.hidden{display:none!important}
 .vm-member-avatar{margin-top:-42px;--member-accent:#67ff86}
 .vm-member-avatar::before{background:conic-gradient(from 210deg,var(--member-accent),#ff4d8d,#f5c542,var(--member-accent))!important}
 .vm-member-card strong{position:relative;z-index:2;margin-top:12px!important;max-width:100%;overflow-wrap:anywhere}
@@ -3424,7 +3424,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
         <nav class="p-3 space-y-2 overflow-y-auto flex-1 scrollbar-thin">
         <div class="vm-member-wrap">
             <div class="vm-member-card" id="menuMemberCard">
-                <span class="vm-member-banner"><img id="menuMemberBanner" alt="" class="hidden"></span>
+                <span class="vm-member-banner"><img id="menuMemberBanner" alt="" class="hidden" style="display:none" onerror="this.classList.add('hidden');this.style.display='none'"></span>
                 <span class="vm-member-avatar" id="menuMemberAvatar"><img id="menuMemberImg" alt="" class="hidden"><span id="menuMemberInitial">V</span></span>
                 <strong id="menuMemberName">Virtus Shop</strong>
                 <small id="menuMemberId">ID ••••••••</small>
@@ -5106,7 +5106,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const photo = window.virtusFotoPerfil(profile);
                 const bannerMenu = window.virtusBannerPerfil(profile);
                 const bannerEl = $('menuMemberBanner');
-                if (bannerEl) { if (bannerMenu) { bannerEl.src = bannerMenu; bannerEl.classList.remove('hidden'); } else { bannerEl.removeAttribute('src'); bannerEl.classList.add('hidden'); } }
+                if (bannerEl) { if (bannerMenu) { bannerEl.src = bannerMenu; bannerEl.classList.remove('hidden'); bannerEl.style.display='block'; } else { bannerEl.removeAttribute('src'); bannerEl.classList.add('hidden'); bannerEl.style.display='none'; } }
                 const accentMenu = (window.virtusRankSocialPerfil(profile) >= 3 && /^#[0-9a-fA-F]{6}$/.test(profile.socialColor || '')) ? profile.socialColor : '#67ff86';
                 const avatarEl = $('menuMemberAvatar'); if (avatarEl) { avatarEl.style.setProperty('--member-accent', accentMenu); avatarEl.classList.remove('story-unseen','seen','none'); avatarEl.classList.add(window.virtusStoryEstado(profile.userId)); }
                 if (window.virtusSyncInterno) window.virtusSyncInterno();
@@ -7162,7 +7162,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     numericId: displayId(profile),
                     name: profile.name || '',
                     bio: profile.bio || 'Este perfil ainda não tem uma bio. Edite para contar um pouco sobre você.',
-                    photoUrl: window.virtusFotoPerfil(profile), socialBanner: profile.socialBanner || '', socialPlan: profile.socialPlan || '', socialAvatarGif: profile.socialAvatarGif || '',
+                    photoUrl: profile.photoUrl || '', socialBanner: profile.socialBanner || '', socialPlan: profile.socialPlan || '', socialAvatarGif: profile.socialAvatarGif || '',
                     role: profile.role,
                     plan: profilePlan(profile) ? profilePlan(profile).id : ''
                 };
@@ -7558,7 +7558,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     p = { userId: TESTE_CLIENTE_ID, numericId: window.virtusNewNumericId(profiles), name: 'Cliente Virtus', email: '', bio: 'Cliente da Virtus Shop.', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', testClient: true, createdAt: new Date().toISOString() };
                     profiles.push(p);
                 }
-                p.name = 'Cliente Virtus'; if (!p.bio || /teste/i.test(p.bio)) p.bio = 'Cliente da Virtus Shop.'; if (window.virtusBannerTech(p.socialBanner)) p.socialBanner = ''; p.testClient = true;
+                p.name = 'Cliente Virtus'; if (!p.bio || /teste/i.test(p.bio)) p.bio = 'Cliente da Virtus Shop.'; if (window.virtusBannerTech(p.socialBanner)) p.socialBanner = ''; if (p.photoUrl === '#asset-logo') p.photoUrl = ''; p.testClient = true;
                 return p;
             }
             function syncBannerTeste() {
@@ -8948,12 +8948,12 @@ document.querySelectorAll('[style]').forEach(function(el){if(el.style.background
 (function(){
 'use strict';
 var KEY='virtus_social_v1';
-var view='inicio', profileId=null, profileTab='posts', exploreQ='', createType='post', createStep='tipo', createDraft={caption:'',people:'',location:'',url:''}, pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null;
+var view='inicio', profileId=null, lastMeId=null, profileTab='posts', exploreQ='', createType='post', createStep='tipo', createDraft={caption:'',people:'',location:'',url:''}, pendingMedia=null, storyCtx=null, storyTimer=null, reelObserver=null, chatId=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function toast(m){var el=$('toast');if(el){el.textContent=m;el.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.add('hidden');},3200);}else alert(m);}
 function loadJSON(k,f){try{var v=window.virtusCleanJSON(JSON.parse(localStorage.getItem(k)||'null'));return v==null?f:v;}catch(e){return f;}}
-function profiles(){var stored=loadJSON('virtus_profiles_v1',null);var p=stored;if(!Array.isArray(p)||!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'',role:'owner',plan:'revendedor-pro'}];if(window.virtusEnsureNumericIds(p)&&Array.isArray(stored)&&stored.length){try{localStorage.setItem('virtus_profiles_v1',JSON.stringify(p));}catch(e){}}return p.filter(function(x){return window.virtusPodeVerTeste()||!x||x.userId!=='cliente-teste';});}
+function profiles(){var stored=loadJSON('virtus_profiles_v1',null);var p=stored;if(!Array.isArray(p)||!p.length)p=[{userId:'virtus',name:'Virtus Shop',bio:'Sua loja de achados e tendências.',photoUrl:'',role:'owner',plan:'revendedor-pro'}];if(window.virtusEnsureNumericIds(p)&&Array.isArray(stored)&&stored.length){try{localStorage.setItem('virtus_profiles_v1',JSON.stringify(p));}catch(e){}}var cur='';try{cur=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return p.filter(function(x){return window.virtusPodeVerTeste()||!x||x.userId!=='cliente-teste'||cur==='cliente-teste';});}
 function numId(p){return window.virtusDisplayId(p);}
 function meId(){var id='';try{id=localStorage.getItem('virtus_current_profile')||'';}catch(e){}return profiles().some(function(p){return p.userId===id;})?id:profiles()[0].userId;}
 function profile(id){return profiles().find(function(p){return p.userId===id;})||null;}
@@ -9232,7 +9232,7 @@ function renderActivity(){var d=data(),my=meId();var rows=[];
  followers(my).forEach(function(id){if(!d.activity.some(function(a){return a.type==='follow'&&a.from===id&&a.to===my;})){var p=profile(id);if(p)rows.push('<div class="vsoc-actrow"><div style="flex:1"><strong>'+esc(username(p))+'</strong> segue-te</div>'+followBtn(id)+'</div>');}});
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><h3 style="margin:2px 0 10px">Atividade</h3>'+(rows.length?rows.join(''):'<div class="vsoc-empty"><div style="font-size:40px">♡</div><h3>Sem atividade ainda</h3><p>Curtidas, comentários e novos seguidores aparecem aqui.</p></div>')+'</div>';}
 function syncActivityBadge(){var b=$('vsocActivityBadge'),btn=$('vsocActivityBtn');if(!b)return;var n=data().activity.filter(function(a){return a.to===meId()&&a.from!==meId();}).length;b.textContent=n>99?'99+':String(n);b.hidden=!n||view==='atividade';if(btn)btn.classList.toggle('active',view==='atividade');}
-window.__virtusSyncSocialUI=function(){var app=$('virtusSocialApp');if(app&&app.classList.contains('open'))render();else syncBadges();};function render(){syncBadges();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){var nav=b.getAttribute('data-vsoc-nav');b.classList.toggle('active',nav===view||(view==='chat'&&nav==='chats'));});
+function syncContaSocial(){var id=meId();if(lastMeId!==null&&lastMeId!==id){profileId=null;chatId=null;profileTab='posts';exploreQ='';if(view==='perfil'||view==='chat')view='inicio';}lastMeId=id;}window.__virtusSyncSocialUI=function(){syncContaSocial();var app=$('virtusSocialApp');if(app&&app.classList.contains('open'))render();else syncBadges();};function render(){syncBadges();document.querySelectorAll('[data-vsoc-nav]').forEach(function(b){var nav=b.getAttribute('data-vsoc-nav');b.classList.toggle('active',nav===view||(view==='chat'&&nav==='chats'));});
  if(reelObserver&&view!=='reels'){reelObserver.disconnect();reelObserver=null;}
  if(view==='explorar')renderExplore();else if(view==='reels')renderReels();else if(view==='perfil')renderProfile();else if(view==='atividade')renderActivity();else if(view==='planos')renderSocialPlans();else if(view==='chats')renderChats();else if(view==='chat')renderChatThread();else renderFeed();syncBadges();}
 window.vsocAbrirGaveta=function(){var w=$('vsocDrawerWrap');if(!w)return;w.classList.add('open');w.setAttribute('aria-hidden','false');var b=$('vsocMenuBtn');if(b)b.setAttribute('aria-expanded','true');};
@@ -9242,7 +9242,7 @@ window.vsocGo=function(v){window.vsocFecharGaveta();view=v;if(v==='perfil'){prof
 window.vsocPerfil=function(id){profileId=id;profileTab='posts';view='perfil';$('vsocMain').innerHTML='<div class="vsoc-profile"><div class="vsoc-skel"></div><div class="vsoc-skel" style="height:180px"></div></div>';setTimeout(function(){if(view==='perfil')render();},320);$('vsocMain').scrollTop=0;};
 window.vsocTab=function(t){profileTab=t;renderProfile();};
 window.vsocBuscar=function(q){exploreQ=q;renderExplore();};
-window.abrirVirtusSocial=function(){var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+window.abrirVirtusSocial=function(){syncContaSocial();var app=$('virtusSocialApp');app.classList.add('open');app.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  $('vsocMain').innerHTML='<div class="vsoc-wrap"><div class="vsoc-skel"></div><div class="vsoc-skel"></div></div>';
  setTimeout(function(){view='inicio';render();},450);};
 window.fecharVirtusSocial=function(){window.vsocFecharGaveta();var app=$('virtusSocialApp');app.classList.remove('open');app.setAttribute('aria-hidden','true');document.body.style.overflow='';
