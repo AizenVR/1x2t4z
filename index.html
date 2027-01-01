@@ -24,7 +24,8 @@ document.querySelectorAll('input:not([maxlength]),textarea:not([maxlength])').fo
     <script>
 window.virtusContaPrincipal=function(){try{if(window.__virtusModoTesteCliente)return false;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list)||!list.length)return true;var prof=list.find(function(x){return x&&x.userId===cur;})||list[0];if(!prof||prof.userId==='cliente-teste')return false;return prof.userId==='virtus'||prof.role==='owner';}catch(e){return false;}};
 window.virtusInternoVisivel=function(){try{return window.virtusContaPrincipal()&&sessionStorage.getItem('virtus_interno_ok')==='1'&&!window.__virtusModoTesteCliente;}catch(e){return false;}};
-window.virtusPodeVerTeste=function(){return Boolean(window.__virtusModoTesteCliente)||window.virtusInternoVisivel();};
+window.virtusPodeVerTeste=function(){return window.virtusInternoVisivel();};
+window.virtusTesteDesbloqueado=function(){try{return Boolean(window.__virtusModoTesteCliente)&&sessionStorage.getItem('virtus_teste_ok')==='1';}catch(e){return false;}};
 window.virtusFerramentasVisiveis=function(){try{if(window.__virtusModoTesteCliente)return false;if(window.virtusInternoVisivel())return true;var list=JSON.parse(localStorage.getItem('virtus_profiles_v1')||'[]');var cur=localStorage.getItem('virtus_current_profile')||'';if(!Array.isArray(list))return false;var prof=list.find(function(x){return x&&x.userId===cur;});if(!prof||prof.userId==='virtus'||prof.userId==='cliente-teste'||prof.role==='owner'||prof.role==='admin')return false;return prof.plan==='revendedor'||prof.plan==='revendedor-pro'||prof.plan==='pro';}catch(e){return false;}};
 window.virtusDestravarInterno=function(){if(!window.virtusContaPrincipal())return false;try{sessionStorage.setItem('virtus_interno_ok','1');}catch(e){}if(window.virtusSyncInterno)window.virtusSyncInterno();return true;};
 </script>
@@ -3020,11 +3021,6 @@ var k=String(kind||'user');var body=paths[k]||paths.user;
 return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+body+'</svg>';};
 </script>
 <style>
-#virtusTestBanner{position:fixed;top:0;left:0;right:0;z-index:180;background:linear-gradient(90deg,#3a2a00,#171106);border-bottom:2px solid #ffd166;color:#ffe9a8;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font:800 12px system-ui,sans-serif;text-align:center}
-#virtusTestBanner[hidden]{display:none!important}
-#virtusTestBanner button{background:#ffd166;color:#171106;border:0;border-radius:999px;padding:7px 12px;font:900 12px system-ui,sans-serif;cursor:pointer}
-#virtusTestBanner button.ghost{background:transparent;color:#ffe9a8;border:1px solid #ffd166}
-body.virtus-modo-teste{padding-top:52px}
 .vm-test-tag{position:absolute;left:8px;bottom:8px;background:#ffd166;color:#171106;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
 </style>
 <style id="virtusSeloConquistaCss">
@@ -3080,7 +3076,6 @@ body.virtus-modo-teste{padding-top:52px}
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-emeraldNeon/30 selection:text-neonLight overflow-x-hidden">
-<div id="virtusTestBanner" hidden role="status"><span>🧪 MODO TESTE · visão do cliente</span><button type="button" id="virtusTestSealBtn" onclick="window.simularSeloTeste()">Simular pagamento e liberar selo</button><button type="button" class="ghost" onclick="window.abrirPerfilPublico('cliente-teste')">Ver meu perfil</button><button type="button" class="ghost" onclick="window.sairModoTesteCliente()">Sair do teste</button></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none">
 <a id="virtusTrapLink" href="#/internal-status" tabindex="-1" rel="nofollow">internal status</a>
 <label>Website<input id="virtusTrapField" type="text" name="website_url_hp" autocomplete="off" tabindex="-1" value=""></label>
@@ -3430,7 +3425,9 @@ body.virtus-modo-teste{padding-top:52px}
                 <button type="button" class="vm-item vm-item-social" onclick="window.menuVirtusAcao('social')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></span><span class="vm-label">Virtus Social &amp; Reels</span><i>Reels →</i></button>
                 <button type="button" class="vm-item" onclick="window.menuVirtusAcao('planos')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m9.5 9-2-6h4l1.5 4M14.5 9l2-6h-4"/><path d="m9.6 14.2 1.7 1.7 3.2-3.4"/></svg></span><span class="vm-label">Planos &amp; Selos</span><i>→</i></button>
                 <button type="button" class="vm-item" onclick="window.menuVirtusAcao('perfil')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.6 4.2-5.4 7.5-5.4s6 1.8 7.5 5.4"/></svg></span><span class="vm-label">Meu Perfil</span><i>→</i></button>
-                <button type="button" id="virtusMenuTesteBtn" class="vm-item" onclick="window.entrarModoTesteCliente()"><span class="vm-ico">🧪</span><span class="vm-label">Entrar como cliente (teste)</span><i>Teste →</i></button>
+                <button type="button" id="virtusMenuTesteBtn" class="vm-item" onclick="window.entrarModoTesteCliente()"><span class="vm-ico">🧪</span><span class="vm-label">Entrar como cliente</span><i>→</i></button>
+                <button type="button" hidden id="virtusMenuVoltarBtn" class="vm-item" onclick="window.sairModoTesteCliente()"><span class="vm-ico">↩</span><span class="vm-label">Voltar à conta principal</span><i>→</i></button>
+                <button type="button" hidden id="virtusMenuSeloBtn" class="vm-item" onclick="window.simularSeloTeste()"><span class="vm-ico">✓</span><span class="vm-label" id="virtusMenuSeloLabel">Simular pagamento e liberar selo</span><i>→</i></button>
                 <button type="button" class="vm-item vm-item-ai" onclick="window.menuVirtusAcao('ia')"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span><span class="vm-label">Assistente IA</span><i>Chat →</i></button>
             </nav>
             <p class="vm-section">REDES SOCIAIS &amp; CONTATO</p>
@@ -7456,21 +7453,17 @@ body.virtus-modo-teste{padding-top:52px}
             function garantirClienteTeste() {
                 let p = profileById(TESTE_CLIENTE_ID);
                 if (!p) {
-                    p = { userId: TESTE_CLIENTE_ID, numericId: window.virtusNewNumericId(profiles), name: 'Cliente Teste', email: '', bio: 'Conta local de teste para enxergar a Virtus Shop como cliente.', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', testClient: true, createdAt: new Date().toISOString() };
+                    p = { userId: TESTE_CLIENTE_ID, numericId: window.virtusNewNumericId(profiles), name: 'Cliente Virtus', email: '', bio: 'Cliente da Virtus Shop.', photoUrl: '', role: 'user', plan: 'cliente', socialPlan: 'gratuito', testClient: true, createdAt: new Date().toISOString() };
                     profiles.push(p);
                 }
-                p.name = 'Cliente Teste'; p.testClient = true;
+                p.name = 'Cliente Virtus'; if (!p.bio || /teste/i.test(p.bio)) p.bio = 'Cliente da Virtus Shop.'; p.testClient = true;
                 return p;
             }
             function syncBannerTeste() {
-                if (window.virtusSyncInterno) window.virtusSyncInterno();
-                const banner = $('virtusTestBanner');
-                const ativo = Boolean(window.__virtusModoTesteCliente);
-                if (banner) banner.hidden = !ativo;
-                document.body.classList.toggle('virtus-modo-teste', ativo);
-                const btn = $('virtusTestSealBtn');
+                const label = $('virtusMenuSeloLabel');
                 const p = profileById(TESTE_CLIENTE_ID);
-                if (btn && p) btn.textContent = ['revendedor','revendedor-pro'].includes(p.plan) ? 'Remover selo de teste' : 'Simular pagamento e liberar selo';
+                if (label && p) label.textContent = ['revendedor','revendedor-pro'].includes(p.plan) ? 'Remover selo' : 'Simular pagamento e liberar selo';
+                if (window.virtusSyncInterno) window.virtusSyncInterno();
             }
             window.entrarModoTesteCliente = function () {
                 if (!window.virtusInternoVisivel()) return;
@@ -7478,6 +7471,7 @@ body.virtus-modo-teste{padding-top:52px}
                 const p = garantirClienteTeste();
                 p.role = 'user'; p.plan = 'cliente'; p.socialPlan = 'gratuito';
                 try { localStorage.setItem(TESTE_KEY, JSON.stringify({ voltarPara })); } catch (e) {}
+                try { sessionStorage.removeItem('virtus_teste_ok'); } catch (e) {}
                 window.__virtusModoTesteCliente = true;
                 currentProfileId = TESTE_CLIENTE_ID;
                 saveProfiles(); syncProfileBubble();
@@ -7486,11 +7480,11 @@ body.virtus-modo-teste{padding-top:52px}
                 $('welcomeOverlay')?.classList.add('hidden');
                 $('mainStore')?.classList.remove('hidden');
                 renderProducts(); syncBannerTeste();
-                showToast('🧪 Modo teste: tu estás como Cliente Teste.');
             };
             window.sairModoTesteCliente = function () {
                 const estado = testeEstado();
                 window.__virtusModoTesteCliente = false;
+                try { sessionStorage.removeItem('virtus_teste_ok'); } catch (e) {}
                 try { localStorage.removeItem(TESTE_KEY); } catch (e) {}
                 const destino = estado && estado.voltarPara && estado.voltarPara !== TESTE_CLIENTE_ID && profileById(estado.voltarPara) ? estado.voltarPara : 'virtus';
                 currentProfileId = destino;
@@ -7502,7 +7496,7 @@ body.virtus-modo-teste{padding-top:52px}
                 window.fecharSistemaPerfil(); renderProducts(); syncBannerTeste();
                 if (window.syncMenuVirtus) window.syncMenuVirtus();
                 syncProfileBubble();
-                showToast('Saíste do modo teste. Conta principal de volta.');
+                showToast('Conta principal de volta.');
             };
             const SELO_VISTO_KEY = 'virtus_selo_conquista_visto_v1';
             const SELO_RANK = { criador: 1, 'criador-pro': 2, 'social-verificado': 3, verificado: 4, revendedor: 5, 'revendedor-pro': 6 };
@@ -7627,7 +7621,8 @@ body.virtus-modo-teste{padding-top:52px}
                 if (profile.userId === currentProfileId) window.setTimeout(() => verificarSeloConquista(profileById(profile.userId), false), 90);
             }
             window.simularSeloTeste = function () {
-                if (!window.__virtusModoTesteCliente) return;
+                if (!window.virtusTesteDesbloqueado || !window.virtusTesteDesbloqueado()) return;
+                closeMenu();
                 const p = garantirClienteTeste();
                 if (['revendedor','revendedor-pro'].includes(p.plan)) {
                     p.plan = 'cliente'; p.role = 'user';
@@ -7635,7 +7630,7 @@ body.virtus-modo-teste{padding-top:52px}
                     saveProfiles(); syncProfileBubble();
                     if (window.syncMenuVirtus) window.syncMenuVirtus();
                     renderProducts(); syncBannerTeste();
-                    showToast('Selo de teste removido. Cliente Teste voltou ao Plano Cliente.');
+                    showToast('Selo removido.');
                     return;
                 }
                 p.plan = 'revendedor'; p.role = 'verificado';
@@ -7644,11 +7639,11 @@ body.virtus-modo-teste{padding-top:52px}
                 if (window.syncMenuVirtus) window.syncMenuVirtus();
                 renderProducts(); syncBannerTeste();
                 window.abrirPerfilPublico(TESTE_CLIENTE_ID);
-                celebrarSeloConquista(p, { jaNoPerfil: true, nota: 'Simulação de teste · sem cobrança real' });
+                celebrarSeloConquista(p, { jaNoPerfil: true, nota: 'Sem cobrança real' });
             };
             document.addEventListener('DOMContentLoaded', () => window.setTimeout(() => {
                 const estado = testeEstado();
-                if (estado && currentProfileId === TESTE_CLIENTE_ID) { window.__virtusModoTesteCliente = true; syncBannerTeste(); }
+                if (estado && currentProfileId === TESTE_CLIENTE_ID) { try { sessionStorage.removeItem('virtus_teste_ok'); } catch (e) {} window.__virtusModoTesteCliente = true; garantirClienteTeste(); saveProfiles(); syncProfileBubble(); if (window.syncMenuVirtus) window.syncMenuVirtus(); syncBannerTeste(); }
                 else if (estado) { try { localStorage.removeItem(TESTE_KEY); } catch (e) {} }
             }, 60));
             window.copiarIdPerfil = function (userId) {
@@ -8179,6 +8174,14 @@ body.virtus-modo-teste{padding-top:52px}
                 let brandTaps = 0, brandTapTimer = null;
                 $('brandLogoBtn').addEventListener('click', () => {
                     if (window.virtusInternoVisivel()) { openAdmin(); return; }
+                    if (window.__virtusModoTesteCliente) {
+                        if (window.virtusTesteDesbloqueado && window.virtusTesteDesbloqueado()) { if (window.toggleVirtusMenu) window.toggleVirtusMenu(); return; }
+                        brandTaps += 1;
+                        clearTimeout(brandTapTimer);
+                        brandTapTimer = setTimeout(() => { brandTaps = 0; }, 2500);
+                        if (brandTaps >= 5) { brandTaps = 0; try { sessionStorage.setItem('virtus_teste_ok', '1'); } catch (e) {} if (window.virtusSyncInterno) window.virtusSyncInterno(); if (window.toggleVirtusMenu) window.toggleVirtusMenu(); }
+                        return;
+                    }
                     if (!window.virtusContaPrincipal()) return;
                     brandTaps += 1;
                     clearTimeout(brandTapTimer);
@@ -9740,7 +9743,7 @@ var tb=document.getElementById('virtusMenuTesteBtn');if(tb)nodes.push({el:tb,tes
 document.querySelectorAll('.vm-admin-key').forEach(function(el){nodes.push({el:el,teste:false});});
 document.querySelectorAll('[data-quick-edit="true"]').forEach(function(el){nodes.push({el:el,teste:false});});
 ['quickLogoFileInput','quickBannerFileInput','quickWelcomeFileInput'].forEach(function(id){var el=document.getElementById(id);if(el)nodes.push({el:el,teste:false});});
-var banner=document.getElementById('virtusTestBanner');if(banner)nodes.push({el:banner,teste:true});
+['virtusMenuVoltarBtn','virtusMenuSeloBtn'].forEach(function(id){var el=document.getElementById(id);if(el)nodes.push({el:el,teste:true});});
 var tools=document.getElementById('virtusSellerTools');if(tools)nodes.push({el:tools,revendedor:true});
 document.querySelectorAll('[data-seller-tool="true"]').forEach(function(el){nodes.push({el:el,revendedor:true});});
 nodes.forEach(function(item){
@@ -9756,15 +9759,14 @@ window.virtusSyncInterno=function(){
 if(!ready)return;
 collect();
 var visivel=window.virtusInternoVisivel();
-var emTeste=Boolean(window.__virtusModoTesteCliente);
+var emTeste=window.virtusTesteDesbloqueado?window.virtusTesteDesbloqueado():false;
 var ferramentas=window.virtusFerramentasVisiveis?window.virtusFerramentasVisiveis():false;
 if(!visivel)document.querySelectorAll('.vm-admin-key,#adminBtnHeader').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});
 if(!ferramentas)document.querySelectorAll('[data-seller-tool="true"]').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});
 slots.forEach(function(slot){
 var deveFicar=slot.teste?emTeste:(slot.revendedor?ferramentas:visivel);
 var noDom=Boolean(slot.el.parentNode);
-if(deveFicar&&!noDom&&slot.ph.parentNode)slot.ph.parentNode.insertBefore(slot.el,slot.ph.nextSibling);
-if(slot.teste&&deveFicar)slot.el.hidden=false;
+if(deveFicar&&!noDom&&slot.ph.parentNode)slot.ph.parentNode.insertBefore(slot.el,slot.ph.nextSibling);if(slot.teste&&deveFicar)slot.el.hidden=false;
 else if(!deveFicar&&noDom)slot.el.parentNode.removeChild(slot.el);
 });
 };
