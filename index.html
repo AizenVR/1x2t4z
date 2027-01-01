@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src https:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
     <script>
 (function(){
-function clean(v,d){d=d||0;if(d>12)return null;if(Array.isArray(v))return v.slice(0,2000).map(function(x){return clean(x,d+1);});
+function clean(v,d){d=d||0;if(d>12)return null;if(Array.isArray(v))return v.slice(0,1000).map(function(x){return clean(x,d+1);});
 if(v&&typeof v==='object'){var o={};Object.keys(v).slice(0,500).forEach(function(k){if(k==='__proto__'||k==='constructor'||k==='prototype')return;o[k]=clean(v[k],d+1);});return o;}
-if(typeof v==='string')return v.slice(0,3000000);return v;}
+if(typeof v==='string')return v.replace(/\u0000/g,'').slice(0,3000000);return v;}
 window.virtusCleanJSON=clean;
+window.virtusNum=function(v,min,max){var n=Number(v);if(!isFinite(n))n=0;if(min!=null&&n<min)n=min;if(max!=null&&n>max)n=max;return n;};
+window.virtusStr=function(v,max){return String(v==null?'':v).replace(/\u0000/g,'').slice(0,max||500);};
 window.virtusJsId=function(v){return String(v==null?'':v).replace(/[^A-Za-z0-9_-]/g,'').slice(0,80);};
 window.virtusSafeHref=function(v){try{var u=new URL(String(v||'').trim());return (u.protocol==='https:'||u.protocol==='http:')?u.toString():'#';}catch(e){return '#';}};
 window.virtusSafeMedia=function(v){var s=String(v||'').trim();if(s.indexOf('#asset-')===0)return s;if(/^data:(image\/(png|jpe?g|gif|webp)|video\/(mp4|webm));base64,/i.test(s))return s;try{var u=new URL(s);return (u.protocol==='https:'||u.protocol==='http:'||u.protocol==='blob:')?u.toString():'';}catch(e){return '';}};
@@ -4125,10 +4127,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     pendingBranding = { ...branding };
                     saveBranding();
                 }
-                if (Array.isArray(snap.products)) state.products = snap.products.map(sanitizarProdutoRemoto).filter(Boolean);
+                if (Array.isArray(snap.products)) state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean);
                 if (snap.clicks && typeof snap.clicks === 'object') state.clicks = snap.clicks;
-                if (snap.sales && typeof snap.sales === 'object') state.sales = snap.sales;
-                if (Array.isArray(snap.salesByDay) && snap.salesByDay.length === 7) state.salesByDay = snap.salesByDay;
+                if (snap.sales && typeof snap.sales === 'object') state.sales = numMap(snap.sales);
+                if (Array.isArray(snap.salesByDay) && snap.salesByDay.length === 7) state.salesByDay = snap.salesByDay.map(v => window.virtusNum(v,0,1e9));
                 if (snap.social && typeof snap.social === 'object') {
                     socialConfig = { ...DEFAULT_SOCIAL, ...snap.social };
                     safeSetJSON(SOCIAL_KEY, socialConfig);
@@ -4153,26 +4155,27 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const snap = safeGetJSON(BACKUP_KEY, null);
 
                 const p = safeGetJSON(PRODUCTS_KEY, null);
-                if (Array.isArray(p)) state.products = p.map(sanitizarProdutoRemoto).filter(Boolean);
-                else if (snap && Array.isArray(snap.products)) { state.products = snap.products.map(sanitizarProdutoRemoto).filter(Boolean); safeSetJSON(PRODUCTS_KEY, state.products); recovered = true; }
+                if (Array.isArray(p)) state.products = p.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean);
+                else if (snap && Array.isArray(snap.products)) { state.products = snap.products.slice(0,500).map(sanitizarProdutoRemoto).filter(Boolean); safeSetJSON(PRODUCTS_KEY, state.products); recovered = true; }
 
+                const numMap = o => { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0,1000).forEach(k => { const id = window.virtusJsId(k); if (id) out[id] = window.virtusNum(o[k],0,1e9); }); return out; };
                 const cl = safeGetJSON(CLICKS_KEY, null);
-                if (cl) state.clicks = cl;
-                else if (snap && snap.clicks) { state.clicks = snap.clicks; safeSetJSON(CLICKS_KEY, state.clicks); recovered = true; }
+                if (cl) state.clicks = numMap(cl);
+                else if (snap && snap.clicks) { state.clicks = numMap(snap.clicks); safeSetJSON(CLICKS_KEY, state.clicks); recovered = true; }
 
                 const sl = safeGetJSON(SALES_KEY, null);
                 if (sl) {
-                    if (sl.sales && typeof sl.sales === 'object') state.sales = sl.sales;
-                    if (Array.isArray(sl.salesByDay) && sl.salesByDay.length === 7) state.salesByDay = sl.salesByDay;
+                    if (sl.sales && typeof sl.sales === 'object') state.sales = numMap(sl.sales);
+                    if (Array.isArray(sl.salesByDay) && sl.salesByDay.length === 7) state.salesByDay = sl.salesByDay.map(v => window.virtusNum(v,0,1e9));
                 } else if (snap && snap.sales) {
-                    state.sales = snap.sales;
-                    if (Array.isArray(snap.salesByDay) && snap.salesByDay.length === 7) state.salesByDay = snap.salesByDay;
+                    state.sales = numMap(snap.sales);
+                    if (Array.isArray(snap.salesByDay) && snap.salesByDay.length === 7) state.salesByDay = snap.salesByDay.map(v => window.virtusNum(v,0,1e9));
                     safeSetJSON(SALES_KEY, { sales: state.sales, salesByDay: state.salesByDay });
                     recovered = true;
                 }
 
                 const ct = safeGetJSON(CART_KEY, null);
-                if (Array.isArray(ct)) state.cart = ct;
+                if (Array.isArray(ct)) state.cart = ct.slice(0,200).filter(i => i && typeof i === 'object').map(i => ({ id: window.virtusJsId(i.id), qty: Math.max(1, Math.min(999, Math.round(window.virtusNum(i.qty,1,999)) || 1)) })).filter(i => i.id);
 
                 const b = safeGetJSON(BRANDING_KEY, null);
                 if (b && (b.profileUrl || b.bannerUrl || b.welcomeUrl || b.couponCode)) {
@@ -4200,14 +4203,15 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (m) { siteMeta = { ...DEFAULT_SITE_META, ...m }; if (/^v2\.5\b/.test(siteMeta.version||'')) { siteMeta.version='v1.0 — Ao Vivo'; safeSetJSON(SITE_META_KEY, siteMeta); } }
                 else if (snap && snap.siteMeta) { siteMeta = { ...DEFAULT_SITE_META, ...snap.siteMeta }; safeSetJSON(SITE_META_KEY, siteMeta); recovered = true; }
 
+                siteMeta = { version: window.virtusStr(siteMeta.version,40) || DEFAULT_SITE_META.version, level: Math.round(window.virtusNum(siteMeta.level,0,999)), percent: Math.round(window.virtusNum(siteMeta.percent,0,100)), statusText: window.virtusStr(siteMeta.statusText,120) };
                 const ls = safeGetJSON(LIVE_SYNC_KEY, null);
                 if (ls) liveSyncConfig = { ...DEFAULT_LIVE_SYNC, ...ls };
 
                 const log = safeGetJSON(CHANGELOG_KEY, null);
-                changeLog = Array.isArray(log) ? log : [];
+                changeLog = Array.isArray(log) ? log.slice(0,25).filter(i => i && typeof i === 'object').map(i => ({ id: window.virtusJsId(i.id), timestamp: window.virtusStr(i.timestamp,40), origem: window.virtusStr(i.origem,40), resumo: window.virtusStr(i.resumo,300) })) : [];
 
                 const c = safeGetJSON(CHAT_KEY, null);
-                chatHistory = Array.isArray(c) && c.length ? c : [
+                chatHistory = Array.isArray(c) && c.length ? c.slice(-100).filter(i => i && typeof i === 'object').map(i => ({ role: i.role === 'user' ? 'user' : 'ai', text: window.virtusStr(i.text,2000) })) : [
                     { role: 'ai', text: 'Olá! Sou o assistente da Virtus Shop. Como posso ajudar você hoje?' }
                 ];
 
@@ -4585,7 +4589,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (navigator.share) {
                     navigator.share({ title: p.name + ' | Virtus Shop', text: texto, url }).catch(() => {});
                 } else {
-                    window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank');
+                    window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank', 'noopener,noreferrer');
                 }
             };
 
@@ -4696,7 +4700,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <p class="text-xs font-black text-neonLight">${fmtBRL(p.price)}</p>
                             <div class="flex items-center gap-2 mt-1.5">
                                 <button type="button" onclick="window.updateCartQty('${window.virtusJsId(p.id)}', -1)" class="w-6 h-6 rounded-md bg-zinc-800 text-xs font-bold cursor-pointer">-</button>
-                                <span class="text-xs font-bold">${c.qty}</span>
+                                <span class="text-xs font-bold">${window.virtusNum(c.qty,0,999)}</span>
                                 <button type="button" onclick="window.updateCartQty('${window.virtusJsId(p.id)}', 1)" class="w-6 h-6 rounded-md bg-zinc-800 text-xs font-bold cursor-pointer">+</button>
                                 <a href="${esc(window.virtusSafeHref(p.url))}" target="_blank" rel="noopener noreferrer" onclick="window.trackClick('${window.virtusJsId(p.id)}')" class="ml-auto text-[10px] font-bold text-neonLight hover:underline">Comprar ↗</a>
                             </div>
@@ -5220,7 +5224,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         </form>
                         <section class="bg-card border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-2">
                             <h4 class="text-sm font-black text-white">Produtos da tua vitrine (${meusProdutos.length})</h4>
-                            ${meusProdutos.length ? meusProdutos.map(p => `<div class="flex items-center gap-3 border border-zinc-800 rounded-xl px-3 py-2"><span class="flex-1 min-w-0 text-xs font-bold text-white truncate">${esc(p.name)}</span><span class="text-xs font-black text-neonLight">${fmtBRL(p.price)}</span><span class="text-[10px] text-zinc-400">${state.clicks[p.id] || 0} cliques · ${state.sales[p.id] || 0} vendas</span><button type="button" onclick="window.removerProdutoVitrine('${window.virtusJsId(p.id)}')" class="text-[10px] font-black text-red-400 cursor-pointer">Remover</button></div>`).join('') : '<p class="text-xs text-zinc-500">Nenhum produto ainda. Adiciona o primeiro acima com o teu link de afiliado.</p>'}
+                            ${meusProdutos.length ? meusProdutos.map(p => `<div class="flex items-center gap-3 border border-zinc-800 rounded-xl px-3 py-2"><span class="flex-1 min-w-0 text-xs font-bold text-white truncate">${esc(p.name)}</span><span class="text-xs font-black text-neonLight">${fmtBRL(p.price)}</span><span class="text-[10px] text-zinc-400">${window.virtusNum(state.clicks[p.id],0,1e9)} cliques · ${window.virtusNum(state.sales[p.id],0,1e9)} vendas</span><button type="button" onclick="window.removerProdutoVitrine('${window.virtusJsId(p.id)}')" class="text-[10px] font-black text-red-400 cursor-pointer">Remover</button></div>`).join('') : '<p class="text-xs text-zinc-500">Nenhum produto ainda. Adiciona o primeiro acima com o teu link de afiliado.</p>'}
                         </section>`;
                     window.atualizarPreviaVitrine();
                     if (prefillUrl) setTimeout(() => window.detectarLinkML('vit', true), 80);
@@ -5374,8 +5378,8 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <input id="metaVersionInput" type="text" value="${esc(siteMeta.version)}" placeholder="Ex: v1.0 — Ao Vivo" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
-                                <input id="metaLevelInput" type="number" min="1" max="10" value="${siteMeta.level}" placeholder="Nível" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
-                                <input id="metaPercentInput" type="number" min="0" max="100" value="${siteMeta.percent}" placeholder="Progresso %" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <input id="metaLevelInput" type="number" min="1" max="10" value="${window.virtusNum(siteMeta.level,0,999)}" placeholder="Nível" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                <input id="metaPercentInput" type="number" min="0" max="100" value="${window.virtusNum(siteMeta.percent,0,100)}" placeholder="Progresso %" class="bg-obsidian border border-zinc-800 focus:border-emeraldNeon rounded-xl px-3 py-2 text-xs text-white outline-none">
                             </div>
                         </section>`;
                     renderChangeLogUI();
@@ -5417,10 +5421,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                             <div class="space-y-1.5">
                                 <div class="flex items-center justify-between text-xs">
                                     <span class="font-bold text-zinc-300">Nível de Atualização do Site</span>
-                                    <span class="font-black text-neonLight">Nível ${siteMeta.level} • ${siteMeta.percent}%</span>
+                                    <span class="font-black text-neonLight">Nível ${window.virtusNum(siteMeta.level,0,999)} • ${window.virtusNum(siteMeta.percent,0,100)}%</span>
                                 </div>
                                 <div class="h-2.5 w-full bg-black/70 border border-zinc-800 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-emeraldNeon to-neonLight rounded-full transition-all duration-300" style="width:${siteMeta.percent}%"></div>
+                                    <div class="h-full bg-gradient-to-r from-emeraldNeon to-neonLight rounded-full transition-all duration-300" style="width:${window.virtusNum(siteMeta.percent,0,100)}%"></div>
                                 </div>
                             </div>
                         </div>
@@ -5503,7 +5507,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 };
                 safeSetJSON(SITE_META_KEY, siteMeta);
                 salvarSnapshotAutomatico('Versão e nível atualizados');
-                registrarMudanca(`Versão ${siteMeta.version} • Nível ${siteMeta.level} (${siteMeta.percent}%)`, 'Versão');
+                registrarMudanca(`Versão ${siteMeta.version} • Nível ${window.virtusNum(siteMeta.level,0,999)} (${window.virtusNum(siteMeta.percent,0,100)}%)`, 'Versão');
                 showToast('Versão e Nível de Atualização atualizados!');
             };
 
@@ -5609,14 +5613,14 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <div class="h-3 bg-zinc-900 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emeraldNeon to-neonLight rounded-full" style="width:${metaPct}%"></div></div>
                         <h4 class="text-xs font-black text-white pt-1">Vendas durante os dias (últimos 7 dias)</h4>
                         <div class="flex items-end gap-2 h-28">
-                            ${state.salesByDay.map((v, i) => `<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end"><span class="text-[10px] font-black text-neonLight">${v}</span><div class="w-full bg-emeraldNeon/80 hover:bg-neonLight rounded-t-lg transition" style="height:${Math.max(6, Math.round((v / maxDay) * 100))}%" title="${v} vendas"></div><span class="text-[10px] text-zinc-400">${days[i]}</span></div>`).join('')}
+                            ${state.salesByDay.map((v, i) => `<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end"><span class="text-[10px] font-black text-neonLight" >${window.virtusNum(v,0,1e9)}</span><div class="w-full bg-emeraldNeon/80 hover:bg-neonLight rounded-t-lg transition" style="height:${Math.max(6, Math.round((v / maxDay) * 100))}%" title="${window.virtusNum(v,0,1e9)} vendas"></div><span class="text-[10px] text-zinc-400">${days[i]}</span></div>`).join('')}
                         </div>
                     </div>
                     <div class="overflow-x-auto bg-card border border-zinc-800 rounded-2xl">
                         <table class="w-full text-left text-xs">
                             <thead class="border-b border-zinc-800 text-zinc-400"><tr><th class="p-3">Produto</th><th class="p-3">Preço</th><th class="p-3">Cliques no link</th><th class="p-3">Vendas</th><th class="p-3">Ação</th></tr></thead>
                             <tbody>
-                                ${meus.length ? meus.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-neonLight font-bold">${fmtBRL(p.price)}</td><td class="p-3">${state.clicks[p.id] || 0}</td><td class="p-3 font-bold">${state.sales[p.id] || 0}</td><td class="p-3"><button type="button" onclick="window.registrarVenda('${window.virtusJsId(p.id)}')" class="px-3 py-1 rounded-lg bg-emeraldNeon/20 hover:bg-emeraldNeon/30 border border-emeraldNeon/40 text-neonLight font-bold cursor-pointer">+1 Venda</button></td></tr>`).join('') : `<tr><td colspan="5" class="p-4 text-center text-zinc-500">Nenhum produto na tua vitrine ainda. Adiciona em Minha Vitrine.</td></tr>`}
+                                ${meus.length ? meus.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-neonLight font-bold">${fmtBRL(p.price)}</td><td class="p-3">${window.virtusNum(state.clicks[p.id],0,1e9)}</td><td class="p-3 font-bold">${window.virtusNum(state.sales[p.id],0,1e9)}</td><td class="p-3"><button type="button" onclick="window.registrarVenda('${window.virtusJsId(p.id)}')" class="px-3 py-1 rounded-lg bg-emeraldNeon/20 hover:bg-emeraldNeon/30 border border-emeraldNeon/40 text-neonLight font-bold cursor-pointer">+1 Venda</button></td></tr>`).join('') : `<tr><td colspan="5" class="p-4 text-center text-zinc-500">Nenhum produto na tua vitrine ainda. Adiciona em Minha Vitrine.</td></tr>`}
                             </tbody>
                         </table>
                     </div>`;
@@ -6100,7 +6104,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         <img src="${esc(resolveAsset(p.image || ''))}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=.25">
                         <div class="min-w-0 flex-1">
                             <p class="text-[13px] font-black text-white truncate">${esc(p.name)}</p>
-                            <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${state.clicks[p.id] || 0} cliques · ${state.sales[p.id] || 0} vendas</span></p>
+                            <p class="flex flex-wrap items-center gap-1.5 mt-1"><span class="va-chip">${esc(p.category)}</span>${p.flash ? '<span class="va-chip flash">⚡ Relâmpago</span>' : ''}<span class="text-[11px] text-zinc-400">${window.virtusNum(state.clicks[p.id],0,1e9)} cliques · ${window.virtusNum(state.sales[p.id],0,1e9)} vendas</span></p>
                             <p class="text-sm font-black text-neonLight mt-1">${fmtBRL(p.price)}${p.oldPrice > p.price ? ` <span class="text-[11px] font-bold text-zinc-500 line-through">${fmtBRL(p.oldPrice)}</span>` : ''}</p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -6218,7 +6222,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 const html = `
                     <table class="w-full text-left text-xs">
                         <thead class="border-b border-zinc-800 text-zinc-400"><tr><th class="p-3">Produto</th><th class="p-3">Categoria</th><th class="p-3">Cliques</th><th class="p-3">Vendas</th></tr></thead>
-                        <tbody>${state.products.length ? state.products.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-zinc-400">${esc(p.category)}</td><td class="p-3 text-neonLight font-bold">${state.clicks[p.id] || 0}<span class="va-bar"><i style="width:${totalClicks ? Math.round(((state.clicks[p.id] || 0) / totalClicks) * 100) : 0}%"></i></span></td><td class="p-3">${state.sales[p.id] || 0}</td></tr>`).join('') : `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Sem métricas registradas ainda.</td></tr>`}</tbody>
+                        <tbody>${state.products.length ? state.products.map(p => `<tr class="border-b border-zinc-800/60"><td class="p-3 font-bold text-white">${esc(p.name)}</td><td class="p-3 text-zinc-400">${esc(p.category)}</td><td class="p-3 text-neonLight font-bold">${window.virtusNum(state.clicks[p.id],0,1e9)}<span class="va-bar"><i style="width:${totalClicks ? Math.round(((state.clicks[p.id] || 0) / totalClicks) * 100) : 0}%"></i></span></td><td class="p-3">${window.virtusNum(state.sales[p.id],0,1e9)}</td></tr>`).join('') : `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Sem métricas registradas ainda.</td></tr>`}</tbody>
                     </table>`;
                 const tabela = $('adminMetricsTable');
                 if (tabela && html !== adminMetricasHtmlCache) { tabela.innerHTML = html; adminMetricasHtmlCache = html; }
@@ -6532,7 +6536,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 } else if (navigator.clipboard) {
                     navigator.clipboard.writeText(texto + ' ' + url).then(() => showToast('Link do perfil copiado!')).catch(() => {});
                 } else {
-                    window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank');
+                    window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank', 'noopener,noreferrer');
                 }
             };
 
@@ -6739,7 +6743,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
             }
             function loadProfiles() {
                 const saved = safeGetJSON(PROFILES_KEY, null);
-                profiles = Array.isArray(saved) && saved.length ? saved : seedProfiles();
+                profiles = Array.isArray(saved) && saved.length ? saved.slice(0,200).filter(p => p && typeof p === 'object' && window.virtusJsId(p.userId)).map(p => ({ ...p, userId: window.virtusJsId(p.userId), name: window.virtusStr(p.name,60) || 'Membro', bio: window.virtusStr(p.bio,180), email: window.virtusStr(p.email,120), photoUrl: window.virtusSafeMedia(p.photoUrl), socialBanner: window.virtusSafeMedia(p.socialBanner), socialAvatarGif: window.virtusSafeMedia(p.socialAvatarGif), storeName: window.virtusStr(p.storeName,80), role: PROFILE_ROLES[p.role] ? p.role : 'user' })) : seedProfiles();
                 if (!profiles.some(p => p.userId === 'virtus')) profiles.unshift(seedProfiles()[0]);
                 profiles.forEach(p => {
                     if (p.userId === 'virtus') { p.role = 'owner'; p.plan = 'revendedor-pro'; p.socialPlan = 'verificado'; }
@@ -7580,7 +7584,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (whatsapp && profile && plan) {
                     const text = encodeURIComponent('Quero assinar o plano social ' + plan.name + ' (' + plan.price + plan.period + ') do Virtus Social. Ativação via Pix. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile));
                     const base = whatsapp.indexOf('http') === 0 ? whatsapp : 'https://wa.me/' + whatsapp.replace(/\D/g, '');
-                    window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener');
+                    window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener,noreferrer');
                     return;
                 }
                 if (window.fecharVirtusSocial) window.fecharVirtusSocial();
@@ -7663,7 +7667,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (whatsapp && profile && plan) {
                     const text = encodeURIComponent('Quero assinar o plano ' + plan.name + ' (' + plan.price + ' ' + plan.period + ') na Virtus Shop. Meu perfil: ' + profile.name + ' · ID ' + displayId(profile));
                     const base = whatsapp.indexOf('http') === 0 ? whatsapp : 'https://wa.me/' + whatsapp.replace(/\D/g, '');
-                    window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener');
+                    window.open(base + (base.indexOf('?') > -1 ? '&' : '?') + 'text=' + text, '_blank', 'noopener,noreferrer');
                     return;
                 }
                 window.fecharSistemaPerfil();
@@ -8529,6 +8533,7 @@ function seal(p){if(!p)return '';var out='';if(p.role==='owner'||p.role==='verif
  var pl=planOf(p);if(pl&&window.virtusPlanBadgeHtml)out+=' '+window.virtusPlanBadgeHtml(pl,true);out+=socialPill(p);return out;}
 function avatarHtml(p,cls){var u=photo(p);return '<span class="vsoc-ring '+(cls||'')+'" style="display:block">'+(u?'<img src="'+esc(u)+'" alt="">':'<span class="vsoc-initial">'+esc(String((p&&p.name)||'V').trim().charAt(0).toUpperCase())+'</span>')+'</span>';}
 function data(){var d=loadJSON(KEY,null);if(!d||typeof d!=='object')d={};['posts','reels','stories','highlights','activity'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});['likes','comments','saves','seenStories','messages','forYou','boosts','notes','chatReads'].forEach(function(k){if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={};});
+ ['posts','reels','highlights','activity'].forEach(function(k){d[k]=d[k].slice(0,500).filter(function(x){return x&&typeof x==='object';});});d.stories=d.stories.slice(0,200);['likes','comments','messages'].forEach(function(k){Object.keys(d[k]).slice(500).forEach(function(x){delete d[k][x];});});
  var cutoff=Date.now()-24*3600*1000;d.stories=d.stories.filter(function(s){return s.createdAt>cutoff;});Object.keys(d.notes).forEach(function(k){if(!d.notes[k]||!(d.notes[k].at>cutoff))delete d.notes[k];});return d;}
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true;}catch(e){toast('Não coube no armazenamento do navegador. Apaga mídia antiga ou usa uma URL. Nada foi fingido: não salvou.');return false;}}
 function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
@@ -8546,7 +8551,7 @@ function allPosts(){return sortForYou(annotateBoost(data().posts.concat(productP
 function findItem(id){var d=data();var it=d.posts.concat(d.reels).concat(productPosts()).find(function(x){return x.id===id;})||null;if(it)it.boost=!!(d.boosts&&d.boosts[it.id]);return it;}
 function likesOf(d,id){return d.likes[id]||[];}
 function timeAgo(ts){if(!ts)return '';var s=Math.max(1,Math.floor((Date.now()-ts)/1000));if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';return Math.floor(s/86400)+' d';}
-function mediaHtml(item,cls,auto){if(item.mediaType==='video')return '<video class="'+(cls||'')+'" src="'+esc(item.media)+'" '+(auto?'autoplay muted loop playsinline':'controls playsinline preload="metadata"')+'></video>';return '<img class="'+(cls||'')+'" src="'+esc(item.media)+'" alt="">';}
+function mediaHtml(item,cls,auto){if(item.mediaType==='video')return '<video class="'+(cls||'')+'" src="'+esc(window.virtusSafeMedia(item.media))+'" '+(auto?'autoplay muted loop playsinline':'controls playsinline preload="metadata"')+'></video>';return '<img class="'+(cls||'')+'" src="'+esc(window.virtusSafeMedia(item.media))+'" alt="">';}
 function followBtn(id){if(id===meId())return '';var on=isFollowing(id);return '<button type="button" class="vsoc-follow'+(on?' on':'')+'" onclick="window.vsocToggleFollow(\''+window.virtusJsId(id)+'\')">'+(on?'Seguindo':'Seguir')+'</button>';}
 function postCard(item){var d=data(),p=profile(item.authorId)||{name:'Membro',userId:item.authorId};var liked=likesOf(d,item.id).indexOf(meId())>-1;var saved=(d.saves[meId()]||[]).indexOf(item.id)>-1;var comments=d.comments[item.id]||[];
  return '<article class="vsoc-card"><div class="vsoc-posthead"><button type="button" class="vsoc-ava" onclick="window.vsocPerfil(\''+window.virtusJsId(item.authorId)+'\')">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').charAt(0).toUpperCase())+'</span>')+'</button>'
@@ -8558,7 +8563,7 @@ function postCard(item){var d=data(),p=profile(item.authorId)||{name:'Membro',us
  +'<button type="button" class="vsoc-act'+(saved?' saved':'')+'" style="margin-left:auto" onclick="window.vsocSave(\''+window.virtusJsId(item.id)+'\')">'+(saved?'🔖':'🏷')+'</button></div>'
  +'<div class="vsoc-meta"><div class="vsoc-likes">'+likesOf(d,item.id).length+' curtida(s)</div>'
  +(item.caption?'<div><strong>'+esc(username(p))+'</strong> '+esc(item.caption)+'</div>':'')
- +(item.product&&item.productUrl?'<div><a href="'+esc(window.virtusSafeHref(item.productUrl))+'" target="_blank" rel="noopener" style="color:#67ff86;font-weight:900">Ver produto na loja ↗</a></div>':'')
+ +(item.product&&item.productUrl?'<div><a href="'+esc(window.virtusSafeHref(item.productUrl))+'" target="_blank" rel="noopener noreferrer" style="color:#67ff86;font-weight:900">Ver produto na loja ↗</a></div>':'')
  +'<button type="button" class="vsoc-comments-link" onclick="window.vsocComentarios(\''+window.virtusJsId(item.id)+'\')">'+(comments.length?'Ver '+comments.length+' comentário(s)':'Comentar')+'</button>'
  +fyButtons(item)+'</div></article>';}
 function fyButtons(item){var own=item.authorId===meId();var html='<div class="vsoc-fy">';
@@ -8611,7 +8616,7 @@ function renderProfile(){var id=profileId||meId();var p=profile(id);if(!p){profi
   +'<span class="vsoc-rolechip" style="color:#ff9ec7">'+window.virtusCargoIcon(socialPlanOf(p),15)+'Social · '+esc(socialName)+'</span>'
   +(mktName?'<span class="vsoc-rolechip" style="color:#67ff86">'+window.virtusCargoIcon(mkt,15)+'Marketplace · '+esc(mktName)+'</span>':'');
  var html='<div class="vsoc-profile" style="--vsoc-accent:'+accent+'"><div class="vsoc-pcard">'
- +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(banner)+'" alt="">':'')
+ +'<div class="vsoc-pbanner">'+(banner?'<img src="'+esc(window.virtusSafeMedia(banner))+'" alt="">':'')
  +(own?'<button type="button" class="vsoc-plansbtn" onclick="window.vsocGo(\'planos\')">✦ Planos do Social</button>':'')+'</div>'
  +'<div class="vsoc-pbody"><div class="vsoc-pava-wrap"><div class="vsoc-pava">'+(photo(p)?'<img src="'+esc(photo(p))+'" alt="">':'<span class="vsoc-initial">'+esc(String(p.name||'V').trim().charAt(0).toUpperCase())+'</span>')+'</div>'
  +'<span class="vsoc-status'+(own?' on':'')+'" title="'+(own?'Online agora':'Membro Virtus')+'"></span></div>'
