@@ -2773,6 +2773,18 @@
 .vm-trust-icon{width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;background:rgba(4,20,10,.28);border:1px solid rgba(255,255,255,.28)}
 .vm-trust-icon svg{width:23px;height:23px}
 .vm-trust-banner strong{display:block;font-size:15px;line-height:1.25}.vm-trust-banner small{display:block;font-size:13px;opacity:.94;margin-top:2px}
+.vm-coupon{margin-top:14px;border:1.5px dashed rgba(103,255,134,.55);border-radius:18px;padding:16px;background:linear-gradient(140deg,rgba(103,255,134,.1),rgba(9,13,10,.92) 55%);color:#f4f7f3}
+.vm-coupon-head{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#67ff86}
+.vm-coupon-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}
+.vm-coupon-code strong{font-size:clamp(26px,7vw,38px);font-weight:900;letter-spacing:.06em;color:#fff;background:rgba(4,20,10,.65);border:1px solid rgba(103,255,134,.4);border-radius:13px;padding:6px 16px;word-break:break-all}
+.vm-coupon-copy{border:0;cursor:pointer;background:linear-gradient(135deg,#67ff86,#10b83c);color:#04140a;font-weight:900;font-size:14px;padding:13px 22px;border-radius:13px;transition:transform .15s,background .2s}
+.vm-coupon-copy:active{transform:scale(.96)}
+.vm-coupon-copy.copied{background:#fff}
+.vm-coupon-desc{margin-top:10px;font-size:14px;font-weight:700;color:#d7e5db}
+.vm-coupon-valid{margin-top:4px;font-size:12px;font-weight:800;color:#93a69a}
+.vm-coupon-note{margin-top:11px;font-size:12.5px;font-weight:800;color:#cfe8d6}
+.vm-coupon-expired{margin-top:4px;font-size:12.5px;font-weight:900;color:#ff3b4e}
+.vm-coupon-empty{margin-top:9px;font-size:14px;font-weight:800;color:#93a69a}
 .vm-trust-arrow{margin-left:auto;font-size:25px;font-weight:300;transition:transform .2s}.vm-trust-banner:hover .vm-trust-arrow{transform:translateX(4px)}
 .vm-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 13px}
 .vm-catalog-title{color:#fff;font-size:19px;font-weight:950;letter-spacing:-.02em}.vm-catalog-title span{color:#67ff86}
@@ -3049,6 +3061,12 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 <span><strong>Cuidamos de cada compra</strong><small>Devolução grátis, até 30 dias</small></span>
                 <span class="vm-trust-arrow" aria-hidden="true">›</span>
             </button>
+            <div class="vm-coupon" id="cupomSection" aria-label="Cupom de desconto">
+                <div class="vm-coupon-head"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>Cupom de desconto</div>
+                <div id="cupomBody"></div>
+                <p class="vm-coupon-note">Uso do cupom é apenas dentro do Mercado Livre.</p>
+                <p class="vm-coupon-expired">Está expirado? Atualizaremos por novos cupons recentes.</p>
+            </div>
         </section>
 
         <!-- ==================== 4. ORGANIZED CATEGORY BAR & PRODUCT GRID ==================== -->
@@ -3537,6 +3555,20 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         </div>
                     </div>
 
+                    <div class="bg-card border border-emeraldNeon/40 rounded-2xl p-4 space-y-3">
+                        <div>
+                            <h4 class="text-sm font-black text-white">🎟️ Cupom de Desconto</h4>
+                            <p class="text-[11px] text-zinc-400">Atualiza sempre que tiver cupom novo. Aparece na vitrine na hora, sem recarregar. Uso apenas dentro do Mercado Livre.</p>
+                        </div>
+                        <label class="va-field">Código do cupom<input id="cupomCodigoInput" type="text" maxlength="40" placeholder="Ex.: VIRTUS10" autocomplete="off"></label>
+                        <label class="va-field">Descrição curta<input id="cupomDescricaoInput" type="text" maxlength="90" placeholder="Ex.: 10% OFF em compras selecionadas" autocomplete="off"></label>
+                        <label class="va-field">Validade (opcional)<input id="cupomValidadeInput" type="text" maxlength="40" placeholder="Ex.: até 31/01 ou enquanto durar" autocomplete="off"></label>
+                        <div class="flex flex-wrap justify-end gap-2">
+                            <button type="button" onclick="window.limparCupomAdmin()" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">Limpar cupom</button>
+                            <button type="button" onclick="window.salvarCupomAdmin()" class="neon-btn px-5 py-2 rounded-xl text-xs font-black cursor-pointer">Salvar cupom</button>
+                        </div>
+                    </div>
+
                     <!-- Auto-Backup & Security Card -->
                     <div class="glass border border-emeraldNeon/40 rounded-2xl p-4 sm:p-5 space-y-3 shadow-[0_8px_28px_-14px_rgba(53,255,91,0.3)]">
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3652,7 +3684,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 profileUrl: '#asset-logo',
                 bannerUrl: '#asset-banner',
                 welcomeUrl: '#asset-logo',
-                visualLocked: true
+                visualLocked: true,
+                couponCode: '',
+                couponDesc: '',
+                couponValid: ''
             };
 
             // Assets embutidos neste unico arquivo (dicionario no fim do HTML)
@@ -3841,10 +3876,92 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     btn.classList.toggle('hidden', Boolean(branding.visualLocked));
                 });
 
+                renderCupom();
                 const lockBtn = $('toggleVisualLockBtn');
                 if (lockBtn) {
                     lockBtn.textContent = branding.visualLocked ? '🔒 Visual Trancado' : '🔓 Visual Destrancado';
                 }
+            }
+
+
+            // ===== CUPOM DE DESCONTO =====
+            function renderCupom() {
+                const body = $('cupomBody');
+                if (!body) return;
+                const code = String(branding.couponCode || '').trim();
+                if (!code) {
+                    body.innerHTML = '<p class="vm-coupon-empty">Nenhum cupom ativo no momento.</p>';
+                    return;
+                }
+                const desc = String(branding.couponDesc || '').trim();
+                const valid = String(branding.couponValid || '').trim();
+                body.innerHTML =
+                    '<div class="vm-coupon-code"><strong>' + esc(code) + '</strong>' +
+                    '<button type="button" class="vm-coupon-copy" id="cupomCopyBtn" onclick="window.copiarCupom(this)">Copiar</button></div>' +
+                    (desc ? '<p class="vm-coupon-desc">' + esc(desc) + '</p>' : '') +
+                    (valid ? '<p class="vm-coupon-valid">Validade: ' + esc(valid) + '</p>' : '');
+            }
+
+            window.copiarCupom = async function (btn) {
+                const code = String(branding.couponCode || '').trim();
+                if (!code) return;
+                let ok = false;
+                try {
+                    await navigator.clipboard.writeText(code);
+                    ok = true;
+                } catch (e) {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = code;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        ok = document.execCommand('copy');
+                        ta.remove();
+                    } catch (e2) { ok = false; }
+                }
+                if (btn) {
+                    const original = btn.textContent;
+                    btn.textContent = ok ? '✓ Copiado' : 'Copiar';
+                    btn.classList.toggle('copied', ok);
+                    window.setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 2200);
+                }
+                if (ok) showToast('Cupom copiado: ' + code);
+            };
+
+            window.salvarCupomAdmin = function () {
+                if (!IS_ADMIN) return;
+                branding.couponCode = String(($('cupomCodigoInput') || {}).value || '').trim().slice(0, 40);
+                branding.couponDesc = String(($('cupomDescricaoInput') || {}).value || '').trim().slice(0, 90);
+                branding.couponValid = String(($('cupomValidadeInput') || {}).value || '').trim().slice(0, 40);
+                pendingBranding = { ...branding };
+                saveBranding();
+                renderCupom();
+                salvarSnapshotAutomatico('Cupom atualizado');
+                registrarMudanca(branding.couponCode ? 'Cupom atualizado: ' + branding.couponCode : 'Cupom removido', 'Loja');
+                showToast(branding.couponCode ? 'Cupom salvo e já está na vitrine!' : 'Cupom removido da vitrine.');
+            };
+
+            window.limparCupomAdmin = function () {
+                if (!IS_ADMIN) return;
+                branding.couponCode = '';
+                branding.couponDesc = '';
+                branding.couponValid = '';
+                pendingBranding = { ...branding };
+                saveBranding();
+                renderCupom();
+                syncCupomInputs();
+                salvarSnapshotAutomatico('Cupom removido');
+                registrarMudanca('Cupom removido', 'Loja');
+                showToast('Cupom removido da vitrine.');
+            };
+
+            function syncCupomInputs() {
+                const c = $('cupomCodigoInput'), d = $('cupomDescricaoInput'), v = $('cupomValidadeInput');
+                if (c) c.value = branding.couponCode || '';
+                if (d) d.value = branding.couponDesc || '';
+                if (v) v.value = branding.couponValid || '';
             }
 
             // ===== AUTO-SNAPSHOT ENGINE =====
@@ -3869,7 +3986,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                     profileUrl: branding.profileUrl || prevB.profileUrl || DEFAULT_BRANDING.profileUrl,
                     bannerUrl: branding.bannerUrl || prevB.bannerUrl || DEFAULT_BRANDING.bannerUrl,
                     welcomeUrl: branding.welcomeUrl || prevB.welcomeUrl || DEFAULT_BRANDING.welcomeUrl,
-                    visualLocked: typeof branding.visualLocked === 'boolean' ? branding.visualLocked : DEFAULT_BRANDING.visualLocked
+                    visualLocked: typeof branding.visualLocked === 'boolean' ? branding.visualLocked : DEFAULT_BRANDING.visualLocked,
+                    couponCode: branding.couponCode || '',
+                    couponDesc: branding.couponDesc || '',
+                    couponValid: branding.couponValid || ''
                 };
                 const now = new Date().toISOString();
                 const snapshot = {
@@ -3912,7 +4032,10 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                         profileUrl: snap.branding.profileUrl || DEFAULT_BRANDING.profileUrl,
                         bannerUrl: snap.branding.bannerUrl || DEFAULT_BRANDING.bannerUrl,
                         welcomeUrl: snap.branding.welcomeUrl || DEFAULT_BRANDING.welcomeUrl,
-                        visualLocked: typeof snap.branding.visualLocked === 'boolean' ? snap.branding.visualLocked : true
+                        visualLocked: typeof snap.branding.visualLocked === 'boolean' ? snap.branding.visualLocked : true,
+                        couponCode: snap.branding.couponCode || '',
+                        couponDesc: snap.branding.couponDesc || '',
+                        couponValid: snap.branding.couponValid || ''
                     };
                     pendingBranding = { ...branding };
                     saveBranding();
@@ -3967,12 +4090,15 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (Array.isArray(ct)) state.cart = ct;
 
                 const b = safeGetJSON(BRANDING_KEY, null);
-                if (b && (b.profileUrl || b.bannerUrl || b.welcomeUrl)) {
+                if (b && (b.profileUrl || b.bannerUrl || b.welcomeUrl || b.couponCode)) {
                     branding = {
                         profileUrl: b.profileUrl || DEFAULT_BRANDING.profileUrl,
                         bannerUrl: b.bannerUrl || DEFAULT_BRANDING.bannerUrl,
                         welcomeUrl: b.welcomeUrl || b.profileUrl || DEFAULT_BRANDING.welcomeUrl,
-                        visualLocked: typeof b.visualLocked === 'boolean' ? b.visualLocked : DEFAULT_BRANDING.visualLocked
+                        visualLocked: typeof b.visualLocked === 'boolean' ? b.visualLocked : DEFAULT_BRANDING.visualLocked,
+                        couponCode: b.couponCode || '',
+                        couponDesc: b.couponDesc || '',
+                        couponValid: b.couponValid || ''
                     };
                 } else if (snap && snap.branding) {
                     branding = { ...DEFAULT_BRANDING, ...snap.branding };
@@ -4530,21 +4656,35 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 $('marketplaceSheet').hidden = false;
             }
             function abrirCuponsMarketplace() {
+                const code = String(branding.couponCode || '').trim();
                 const deals = state.products.filter(p => p.oldPrice && p.oldPrice > p.price)
                     .sort((a, b) => ((b.oldPrice - b.price) / b.oldPrice) - ((a.oldPrice - a.price) / a.oldPrice));
-                if (!deals.length) {
-                    abrirFolhaMarketplace('Cupons', 'Nenhum cupom ativo neste momento. Quando houver desconto real na vitrine, ele aparece aqui sem código inventado.',
-                        '<div class="vm-flash-empty"><strong>Sem cupons por enquanto</strong>Confere as ofertas da vitrine ou volta daqui a pouco.</div>');
-                    return;
+                let corpo = '';
+                if (code) {
+                    const desc = String(branding.couponDesc || '').trim();
+                    const valid = String(branding.couponValid || '').trim();
+                    corpo += '<div class="vm-coupon" style="margin-top:0"><div class="vm-coupon-head">Cupom ativo</div>' +
+                        '<div class="vm-coupon-code"><strong>' + esc(code) + '</strong>' +
+                        '<button type="button" class="vm-coupon-copy" onclick="window.copiarCupom(this)">Copiar</button></div>' +
+                        (desc ? '<p class="vm-coupon-desc">' + esc(desc) + '</p>' : '') +
+                        (valid ? '<p class="vm-coupon-valid">Validade: ' + esc(valid) + '</p>' : '') +
+                        '<p class="vm-coupon-note">Uso do cupom é apenas dentro do Mercado Livre.</p>' +
+                        '<p class="vm-coupon-expired">Está expirado? Atualizaremos por novos cupons recentes.</p></div>';
+                } else {
+                    corpo += '<div class="vm-flash-empty"><strong>Nenhum cupom ativo no momento</strong>Quando houver cupom novo, ele aparece aqui e na vitrine.</div>' +
+                        '<p class="vm-coupon-note">Uso do cupom é apenas dentro do Mercado Livre.</p>' +
+                        '<p class="vm-coupon-expired">Está expirado? Atualizaremos por novos cupons recentes.</p>';
                 }
-                abrirFolhaMarketplace('Cupons e descontos', 'Descontos reais dos produtos publicados na vitrine. Toca para abrir a oferta.',
-                    deals.map(p => {
+                if (deals.length) {
+                    corpo += deals.map(p => {
                         const disc = Math.round((1 - p.price / p.oldPrice) * 100);
                         return `<button type="button" class="vm-sheet-row" onclick="window.fecharFolhaMarketplace();window.abrirProduto('${p.id}')">
                             <img src="${esc(p.image || 'https://placehold.co/100x100/090d0a/67ff86?text=VS')}" alt="">
                             <span style="min-width:0"><strong>${esc(p.name)}</strong><small>${fmtBRL(p.oldPrice)} → ${fmtBRL(p.price)} no Pix</small></span>
                             <span class="vm-coupon-pct">${disc}% OFF</span></button>`;
-                    }).join(''));
+                    }).join('');
+                }
+                abrirFolhaMarketplace('Cupons', code ? 'Copia o código e usa dentro do Mercado Livre.' : 'Nenhum cupom ativo no momento.', corpo);
             }
             function abrirLojasMarketplace() {
                 let list = [];
@@ -5565,6 +5705,7 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
                 if (lUrl) lUrl.value = (branding.profileUrl && !branding.profileUrl.startsWith('data:') && branding.profileUrl !== DEFAULT_BRANDING.profileUrl) ? branding.profileUrl : '';
                 if (wUrl) wUrl.value = (branding.welcomeUrl && !branding.welcomeUrl.startsWith('data:') && branding.welcomeUrl !== DEFAULT_BRANDING.welcomeUrl) ? branding.welcomeUrl : '';
                 if (bUrl) bUrl.value = (branding.bannerUrl && !branding.bannerUrl.startsWith('data:') && branding.bannerUrl !== DEFAULT_BRANDING.bannerUrl) ? branding.bannerUrl : '';
+                syncCupomInputs();
                 updateBrandingPreview(true);
             }
 
@@ -5611,8 +5752,9 @@ return '<svg class="role-anim-icon role-anim-'+k.replace(/[^a-z0-9-]/g,'')+'" wi
 
             window.restaurarVisualPadrao = function () {
                 if (!IS_ADMIN) return;
-                branding = { ...DEFAULT_BRANDING };
-                pendingBranding = { ...DEFAULT_BRANDING };
+                const cupom = { couponCode: branding.couponCode || '', couponDesc: branding.couponDesc || '', couponValid: branding.couponValid || '' };
+                branding = { ...DEFAULT_BRANDING, ...cupom };
+                pendingBranding = { ...branding };
                 saveBranding();
                 syncBrandingInputs();
                 applyBranding();
